@@ -1,0 +1,87 @@
+# potato-skills · 土豆姐方法论技能包
+
+把 [Lauren Tan（@poteto，人称「土豆姐」）](https://x.com/poteto) 的 AI 协作方法论，固化成 6 个可复用的 Agent Skill。适用于 Claude Code、magpie、Cursor，以及任何读取 `SKILL.md` 的 Agent。
+
+> 模型越来越强之后，瓶颈不再是智能体，而是你能不能把自己的意图和目标清楚地表达出来。
+> —— 土豆姐（Grok Bot 工程负责人，前 Cursor / Meta / Netflix，React Compiler 核心成员）
+
+## 6 个能力
+
+| 技能 | 什么时候用 | 解决什么问题 |
+| --- | --- | --- |
+| [`/potato-restate`](skills/potato-restate/SKILL.md) | 交代有固定流程的任务 | 先复述理解再动手，拦住"我以为你懂了" |
+| [`/potato-blindspots`](skills/potato-blindspots/SKILL.md) | 准备把流程自动化之前 | 一次一问，挖出没说出口的判断依据、信息来源、验收方式 |
+| [`/potato-plain-first`](skills/potato-plain-first/SKILL.md) | 刚开始做、还没有稳定流程 | 先用最直接的步骤跑通，同一个错犯两次才固化成规则 |
+| [`/potato-no-patch`](skills/potato-no-patch/SKILL.md) | 流程靠临时绕过勉强运转 | 从底层结构重构，砍掉一半冗余步骤 |
+| [`/potato-interview`](skills/potato-interview/SKILL.md) | 有想法但说不清 | AI 反过来采访你，把想法整理成可执行的提示词 |
+| [`/potato-save-skill`](skills/potato-save-skill/SKILL.md) | 流程已经跑顺 | 把流程沉淀成标准 SKILL.md，下次一句话复用 |
+
+每个技能都保留一节「原始提示词」，可以单独复制到任何 AI 对话里直接使用，不依赖 Agent。
+
+## 推荐使用顺序
+
+```
+想清楚目标   /potato-interview     → 把模糊想法问清楚
+确认理解     /potato-restate       → 让 AI 复述，确认没跑偏
+开工前补盲区 /potato-blindspots    → 一次一问，补齐判断/信息/验收
+先跑通       /potato-plain-first   → 用最简单的方法做出来，记录翻车
+该重构时     /potato-no-patch      → 拒绝创可贴，从底层重梳
+沉淀复用     /potato-save-skill    → 跑顺的流程存成技能
+```
+
+## 安装
+
+### magpie
+
+Library → Skills → 从 GitHub 安装，填入：
+
+```
+Chee-0806/potato-skills
+```
+
+勾选 6 个 `potato-*` 技能，再在 Library → Skills 里选择要启用的 Agent。
+
+### Claude Code
+
+```
+/plugin marketplace add Chee-0806/potato-skills
+/plugin install potato-skills@potato-skills
+```
+
+### skills CLI
+
+```bash
+npx skills add Chee-0806/potato-skills
+```
+
+### 手动
+
+```bash
+git clone https://github.com/Chee-0806/potato-skills.git
+cp -r potato-skills/skills/* ~/.claude/skills/
+```
+
+## 原理
+
+土豆姐的核心方法可以概括成三条：
+
+1. **间接提示词**：不微操过程，只给目标、完成判定标准和要看的证据；先让 AI 用自己的话复述问题。
+2. **一次一问**：判断依据、信息来源、验收方式这些你觉得是常识的东西，得一条条挖出来；一次问十个问题只会稀释注意力。
+3. **规则固化**：同一个错误出现第二次，就把它焊进流程（skill、lint、测试），而不是反复口头提醒。
+
+这 6 个技能就是这三条在「接活 → 开工 → 执行 → 沉淀」四个阶段的具体落点。
+
+## 溯源与致谢
+
+方法论与原始提示词来自土豆姐（Lauren Tan，@poteto）的公开分享，本仓库只做中文结构化整理与技能封装：
+
+- [「AI 员工」养成指南（附提示词）](https://finance.sina.cn/tech/2026-11-27/detail-inkacksq7900228.d.html) —— 五步把活交给 Bot，restate / interview / blindspots 原始提示词出处
+- [土豆姐最全 Grok Bot 方法论](https://lingzhanskill.com/articles/github/hyafkya9th) —— 语音倾倒、复述确认、信任阶梯
+- [拆解土豆姐的 Agent 与 Lint 工程哲学](https://jia.baoyu2023.top/archives/jian-du-yi-ge-bi-ni-cong-ming-de-ren-chai-jie-tu-dou-jie-de-agent-yu-lint-gong-cheng-zhe-xue-chang-wen-shen-dian) —— 间接提示词、每次纠正写成 lint 规则
+- [Grok 土豆姐的 Agent 实战经验：pstack 开源](https://www.woshipm.com/ai/6490740.html) —— 58 个 Skills、/poteto-mode 单入口、先跑通再并行
+
+提示词内容的版权归原作者所有；本仓库的整理与封装部分以 MIT 协议发布。
+
+## License
+
+[MIT](LICENSE)

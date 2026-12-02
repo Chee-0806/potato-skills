@@ -1,0 +1,18 @@
+{
+  "name": "potato-skills",
+  "owner": {
+    "name": "Chee-0806"
+  },
+  "plugins": [
+    {
+      "name": "potato-skills",
+      "source": "./",
+      "description": "把土豆姐（Lauren Tan / @poteto）的 AI 协作方法论固化成 6 个可复用的 Agent Skill",
+      "version": "1.0.0",
+      "author": {
+        "name": "Chee-0806"
+      },
+      "keywords": ["skills", "prompts", "potato", "poteto", "workflow"]
+    }
+  ]
+}
