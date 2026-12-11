@@ -7,8 +7,8 @@
     {
       "name": "potato-skills",
       "source": "./",
-      "description": "把土豆姐（Lauren Tan / @poteto）的 AI 协作方法论固化成 7 个可复用的 Agent Skill",
-      "version": "1.1.0",
+      "description": "把土豆姐（Lauren Tan / @poteto）的 AI 协作方法论固化成 8 个可复用的 Agent Skill",
+      "version": "1.2.0",
       "author": {
         "name": "Chee-0806"
       },
