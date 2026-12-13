@@ -2,6 +2,8 @@
 
 把 [Lauren Tan（@poteto，人称「土豆姐」）](https://x.com/poteto) 的 AI 协作方法论，固化成 8 个可复用的 Agent Skill。适用于 Claude Code、magpie、Cursor，以及任何读取 `SKILL.md` 的 Agent。
 
+> **English**: 8 reusable agent skills that turn Lauren Tan (@poteto)'s AI collaboration method into checkable workflows — restate, blindspots, interview, reframe, plain-first, delusional, no-patch, save-skill. Works with Claude Code, magpie, Cursor, and any agent that reads `SKILL.md`. Every skill ships with reproducible tasks and checkable criteria; run `python3 bench/run.py bench --mode smoke` to reproduce the skill-vs-bare-model comparison.
+
 > 模型越来越强之后，瓶颈不再是智能体，而是你能不能把自己的意图和目标清楚地表达出来。
 > —— 土豆姐（Grok Bot 工程负责人，前 Cursor / Meta / Netflix，React Compiler 核心成员）
 
@@ -74,6 +76,33 @@ cp -r potato-skills/skills/* ~/.claude/skills/
 3. **规则固化**：同一个错误出现第二次，就把它焊进流程（skill、lint、测试），而不是反复口头提醒。
 
 这 8 个技能就是这三条在「接活 → 开工 → 执行 → 沉淀」四个阶段的具体落点。
+
+## 用数据自证（bench）
+
+每个技能都有一组真实任务和可核对的检查项：同一任务分「带技能」和「裸跑」两组执行，独立评委逐项判定，再按 9 维 rubric 读评。
+
+最近一次全量结果（2026-12-13，模型 `auto/deepseek-v4.1-flash`，API 模式执行组无文件工具，8 技能 × 3 任务 × 2 组）：
+
+| 技能 | 带技能通过 | 裸跑通过 | 对裸跑增益 | dim8 实测 |
+| --- | --- | --- | --- | --- |
+| potato-blindspots | 16/18 | 0/18 | 3胜0平0负 | 8.9 |
+| potato-delusional | 18/18 | 0/18 | 3胜0平0负 | 10.0 |
+| potato-interview | 17/18 | 5/18 | 3胜0平0负 | 9.4 |
+| potato-no-patch | 18/18 | 11/18 | 3胜0平0负 | 10.0 |
+| potato-plain-first | 12/18 | 11/18 | 2胜0平1负 | 6.7 |
+| potato-reframe | 21/21 | 5/21 | 3胜0平0负 | 10.0 |
+| potato-restate | 16/18 | 10/18 | 2胜0平1负 | 8.9 |
+| potato-save-skill | 18/18 | 11/18 | 3胜0平0负 | 10.0 |
+
+完整明细（含 9 维读评短板）见 [bench/RESULTS.md](bench/RESULTS.md)，触发测试见 [bench/trigger/RESULTS.md](bench/trigger/RESULTS.md)。`plain-first` 和 `restate` 各有一条任务带技能反而少通过一项——原始数据如实保留，这是 bench 应该发现的东西。
+
+```bash
+python3 bench/run.py bench --mode smoke   # 快速自查，5 分钟内
+python3 bench/run.py bench --mode full    # 全量：8 技能 × 3 任务 × 2 组
+python3 bench/run.py trigger              # 80 条触发用例，不达标退出码 1
+```
+
+> 评委是 LLM，结果有噪声；固定模型和 rubric，跨时间对比必须锁同一 judge 模型。
 
 ## 溯源与致谢
 

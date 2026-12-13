@@ -9,39 +9,24 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Validate SKILL.md frontmatter
-        run: |
-          python3 - <<'PY'
-          import re, sys
-          from pathlib import Path
+        with:
+          fetch-depth: 0
+      - name: Run repository checks
+        run: python3 scripts/validate.py
+      - name: Negative tests (breakage must be caught)
+        run: python3 scripts/negative_test.py
 
-          errors = []
-          skills = sorted(p for p in Path("skills").iterdir() if p.is_dir())
-          if not skills:
-              sys.exit("no skills found")
-
-          for skill in skills:
-              f = skill / "SKILL.md"
-              if not f.is_file():
-                  errors.append(f"{skill}: missing SKILL.md")
-                  continue
-              text = f.read_text(encoding="utf-8")
-              m = re.match(r"^---\n(.*?)\n---\n", text, re.S)
-              if not m:
-                  errors.append(f"{f}: missing YAML frontmatter")
-                  continue
-              fm = m.group(1)
-              name = re.search(r"^name:\s*(.+)$", fm, re.M)
-              desc = re.search(r"^description:\s*(.+)$", fm, re.M)
-              if not name:
-                  errors.append(f"{f}: missing name")
-              elif name.group(1).strip() != skill.name:
-                  errors.append(f"{f}: name {name.group(1).strip()!r} != folder {skill.name!r}")
-              if not desc or not desc.group(1).strip():
-                  errors.append(f"{f}: missing description")
-
-          if errors:
-              print("\n".join(errors))
-              sys.exit(1)
-          print(f"OK: {len(skills)} skills valid")
-          PY
+  trigger:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run trigger tests
+        if: env.ANTHROPIC_API_KEY != ''
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: python3 bench/run.py trigger
+      - name: Trigger tests skipped (no API key)
+        if: env.ANTHROPIC_API_KEY == ''
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: echo "::notice::ANTHROPIC_API_KEY 未配置，跳过触发测试。在 Settings → Secrets 里添加后即可启用。"

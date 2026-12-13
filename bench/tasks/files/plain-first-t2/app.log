@@ -1,0 +1,10 @@
+2026-12-13 10:01:02 INFO  server started
+2026-12-13 10:02:11 ERROR db timeout after 3000ms
+2026-12-13 10:02:12 WARN  retry 1/3 for query 8812
+2026-12-13 10:02:14 ERROR db timeout after 3000ms
+2026-12-13 10:03:01 INFO  request handled /api/search
+2026-12-13 10:03:07 ERROR db timeout after 3000ms
+2026-12-13 10:04:00 WARN  retry 2/3 for query 8813
+2026-12-13 10:05:30 ERROR disk usage above 90%
+2026-12-13 10:06:00 INFO  request handled /api/health
+2026-12-13 10:07:00 ERROR db timeout after 3000ms
