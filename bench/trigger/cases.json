@@ -76,6 +76,17 @@
   {"skill": "potato-reframe", "should_trigger": false, "query": "帮我把文件转个格式。"},
   {"skill": "potato-reframe", "should_trigger": false, "query": "这个接口慢，帮我优化。"},
 
+  {"skill": "potato-sharpen", "should_trigger": true, "query": "这个方案看着挺全，但我要的是更深，不是更多。"},
+  {"skill": "potato-sharpen", "should_trigger": true, "query": "你给我的结果一眼就是模板，帮我把要求挖深再改写。"},
+  {"skill": "potato-sharpen", "should_trigger": true, "query": "帮我重写这段提示词，把专家会做的事和能证明结果对的东西都写进去。"},
+  {"skill": "potato-sharpen", "should_trigger": true, "query": "别写得更长，写得更有料：一手材料、具体方法、外部验证都要有。"},
+  {"skill": "potato-sharpen", "should_trigger": true, "query": "我觉得自己要求写得太浅了，帮我按专家标准改写一版。"},
+  {"skill": "potato-sharpen", "should_trigger": false, "query": "这个接口太慢，帮我优化 100 倍。"},
+  {"skill": "potato-sharpen", "should_trigger": false, "query": "我有个想法但说不清，你采访我几个问题。"},
+  {"skill": "potato-sharpen", "should_trigger": false, "query": "我缺词描述需求，先教我几个专业术语。"},
+  {"skill": "potato-sharpen", "should_trigger": false, "query": "把刚才跑顺的流程存成技能。"},
+  {"skill": "potato-sharpen", "should_trigger": false, "query": "先复述一遍你的理解再动手。"},
+
   {"skill": "potato-save-skill", "should_trigger": true, "query": "刚才这套流程跑顺了，帮我存成技能。"},
   {"skill": "potato-save-skill", "should_trigger": true, "query": "把这个做法固化成 SKILL.md，下次一句话复用。"},
   {"skill": "potato-save-skill", "should_trigger": true, "query": "我们发版流程每次都一样，写成技能吧。"},

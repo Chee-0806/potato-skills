@@ -1,13 +1,13 @@
 # potato-skills · 土豆姐方法论技能包
 
-把 [Lauren Tan（@poteto，人称「土豆姐」）](https://x.com/poteto) 的 AI 协作方法论，固化成 8 个可复用的 Agent Skill。适用于 Claude Code、magpie、Cursor，以及任何读取 `SKILL.md` 的 Agent。
+把 [Lauren Tan（@poteto，人称「土豆姐」）](https://x.com/poteto) 的 AI 协作方法论，固化成 9 个可复用的 Agent Skill。适用于 Claude Code、magpie、Cursor，以及任何读取 `SKILL.md` 的 Agent。
 
-> **English**: 8 reusable agent skills that turn Lauren Tan (@poteto)'s AI collaboration method into checkable workflows — restate, blindspots, interview, reframe, plain-first, delusional, no-patch, save-skill. Works with Claude Code, magpie, Cursor, and any agent that reads `SKILL.md`. Every skill ships with reproducible tasks and checkable criteria; run `python3 bench/run.py bench --mode smoke` to reproduce the skill-vs-bare-model comparison.
+> **English**: 9 reusable agent skills that turn Lauren Tan (@poteto)'s AI collaboration method into checkable workflows — restate, blindspots, interview, reframe, plain-first, delusional, sharpen, no-patch, save-skill. Works with Claude Code, magpie, Cursor, and any agent that reads `SKILL.md`. Every skill ships with reproducible tasks and checkable criteria; run `python3 bench/run.py bench --mode smoke` to reproduce the skill-vs-bare-model comparison.
 
 > 模型越来越强之后，瓶颈不再是智能体，而是你能不能把自己的意图和目标清楚地表达出来。
 > —— 土豆姐（Grok Bot 工程负责人，前 Cursor / Meta / Netflix，React Compiler 核心成员）
 
-## 8 个能力
+## 9 个能力
 
 | 技能 | 什么时候用 | 解决什么问题 |
 | --- | --- | --- |
@@ -16,6 +16,7 @@
 | [`/potato-blindspots`](skills/potato-blindspots/SKILL.md) | 准备把流程自动化之前 | 一次一问，挖出没说出口的判断依据、信息来源、验收方式 |
 | [`/potato-plain-first`](skills/potato-plain-first/SKILL.md) | 刚开始做、还没有稳定流程 | 先用最直接的步骤跑通，同一个错犯两次才固化成规则 |
 | [`/potato-delusional`](skills/potato-delusional/SKILL.md) | 方案太保守、只改了皮毛 | 目标放大 10–100 倍，配上硬约束和验收标准 |
+| [`/potato-sharpen`](skills/potato-sharpen/SKILL.md) | 要求写得浅、结果像模板 | 四问挖深：专家会做什么、一手材料、方法工具、外部证据；实验能定的自己跑原型，偏好类选择留给人 |
 | [`/potato-no-patch`](skills/potato-no-patch/SKILL.md) | 流程靠临时绕过勉强运转 | 从底层结构重构，砍掉一半冗余步骤 |
 | [`/potato-interview`](skills/potato-interview/SKILL.md) | 有想法但说不清 | AI 反过来采访你，把想法整理成可执行的提示词 |
 | [`/potato-save-skill`](skills/potato-save-skill/SKILL.md) | 流程已经跑顺 | 把流程沉淀成标准 SKILL.md，下次一句话复用 |
@@ -31,6 +32,7 @@
 开工前补盲区 /potato-blindspots    → 一次一问，补齐判断/信息/验收
 先跑通       /potato-plain-first   → 用最简单的方法做出来，记录翻车
 想要量级     /potato-delusional    → 目标放大 100 倍，配硬约束和验收
+要挖深度     /potato-sharpen       → 四问挖深，实验定选择，偏好留给人
 该重构时     /potato-no-patch      → 拒绝创可贴，从底层重梳
 沉淀复用     /potato-save-skill    → 跑顺的流程存成技能
 ```
@@ -45,7 +47,7 @@ Library → Skills → 从 GitHub 安装，填入：
 Chee-0806/potato-skills
 ```
 
-勾选 8 个 `potato-*` 技能，再在 Library → Skills 里选择要启用的 Agent。
+勾选 9 个 `potato-*` 技能，再在 Library → Skills 里选择要启用的 Agent。
 
 ### Claude Code
 
@@ -75,7 +77,7 @@ cp -r potato-skills/skills/* ~/.claude/skills/
 2. **一次一问**：判断依据、信息来源、验收方式这些你觉得是常识的东西，得一条条挖出来；一次问十个问题只会稀释注意力。
 3. **规则固化**：同一个错误出现第二次，就把它焊进流程（skill、lint、测试），而不是反复口头提醒。
 
-这 8 个技能就是这三条在「接活 → 开工 → 执行 → 沉淀」四个阶段的具体落点。
+这 9 个技能就是这三条在「接活 → 开工 → 执行 → 沉淀」四个阶段的具体落点。
 
 ## 用数据自证（bench）
 
