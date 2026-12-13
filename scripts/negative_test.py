@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """负向测试：逐项故意破坏仓库副本，validate.py 必须抓到。6/6 才算通过。"""
+import re
 import shutil
 import subprocess
 import sys
@@ -55,7 +56,10 @@ def break_links(repo):
 
 def break_version(repo):
     path = repo / ".claude-plugin" / "marketplace.json"
-    write(path, read(path).replace('"version": "1.2.0"', '"version": "9.9.9"'))
+    write(
+        path,
+        re.sub(r'"version":\s*"[^"]+"', '"version": "9.9.9"', read(path), count=1),
+    )
 
 
 CASES = [
