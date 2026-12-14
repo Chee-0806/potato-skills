@@ -1,16 +1,17 @@
 # potato-skills · 土豆姐方法论技能包
 
-把 [Lauren Tan（@poteto，人称「土豆姐」）](https://x.com/poteto) 的 AI 协作方法论，固化成 9 个可复用的 Agent Skill。适用于 Claude Code、magpie、Cursor，以及任何读取 `SKILL.md` 的 Agent。
+把 [Lauren Tan（@poteto，人称「土豆姐」）](https://x.com/poteto) 的 AI 协作方法论，固化成 10 个可复用的 Agent Skill。适用于 Claude Code、magpie、Cursor，以及任何读取 `SKILL.md` 的 Agent。
 
-> **English**: 9 reusable agent skills that turn Lauren Tan (@poteto)'s AI collaboration method into checkable workflows — restate, blindspots, interview, reframe, plain-first, delusional, sharpen, no-patch, save-skill. Works with Claude Code, magpie, Cursor, and any agent that reads `SKILL.md`. Every skill ships with reproducible tasks and checkable criteria; run `python3 bench/run.py bench --mode smoke` to reproduce the skill-vs-bare-model comparison.
+> **English**: 10 reusable agent skills that turn Lauren Tan (@poteto)'s AI collaboration method into checkable workflows — router, restate, blindspots, interview, reframe, plain-first, delusional, sharpen, no-patch, save-skill. Works with Claude Code, magpie, Cursor, and any agent that reads `SKILL.md`. Every skill ships with reproducible tasks and checkable criteria; run `python3 bench/run.py bench --mode smoke` to reproduce the skill-vs-bare-model comparison.
 
 > 模型越来越强之后，瓶颈不再是智能体，而是你能不能把自己的意图和目标清楚地表达出来。
 > —— 土豆姐（Grok Bot 工程负责人，前 Cursor / Meta / Netflix，React Compiler 核心成员）
 
-## 9 个能力
+## 10 个能力
 
 | 技能 | 什么时候用 | 解决什么问题 |
 | --- | --- | --- |
+| [`/potato-router`](skills/potato-router/SKILL.md) | 拿不准现在该用哪个技能 | 用中文说处境，只推荐一条现成命令，不执行任务 |
 | [`/potato-reframe`](skills/potato-reframe/SKILL.md) | 知道想要什么却叫不出名字 | 教 8–12 个专业术语、从相邻领域借词，再用新词重写需求 |
 | [`/potato-restate`](skills/potato-restate/SKILL.md) | 交代有固定流程的任务 | 先复述理解再动手，拦住"我以为你懂了" |
 | [`/potato-blindspots`](skills/potato-blindspots/SKILL.md) | 准备把流程自动化之前 | 一次一问，挖出没说出口的判断依据、信息来源、验收方式 |
@@ -26,6 +27,7 @@
 ## 推荐使用顺序
 
 ```
+拿不准走哪步 /potato-router      → 用一句话说处境，它告诉你该走哪个
 叫出名字     /potato-reframe       → 缺专业词时，先补齐术语再重写需求
 想清楚目标   /potato-interview     → 把模糊想法问清楚
 确认理解     /potato-restate       → 让 AI 复述，确认没跑偏
@@ -47,7 +49,7 @@ Library → Skills → 从 GitHub 安装，填入：
 Chee-0806/potato-skills
 ```
 
-勾选 9 个 `potato-*` 技能，再在 Library → Skills 里选择要启用的 Agent。
+勾选 10 个 `potato-*` 技能，再在 Library → Skills 里选择要启用的 Agent。
 
 ### Claude Code
 
@@ -77,11 +79,11 @@ cp -r potato-skills/skills/* ~/.claude/skills/
 2. **一次一问**：判断依据、信息来源、验收方式这些你觉得是常识的东西，得一条条挖出来；一次问十个问题只会稀释注意力。
 3. **规则固化**：同一个错误出现第二次，就把它焊进流程（skill、lint、测试），而不是反复口头提醒。
 
-这 9 个技能就是这三条在「接活 → 开工 → 执行 → 沉淀」四个阶段的具体落点。
+这 10 个技能就是这三条在「接活 → 开工 → 执行 → 沉淀」四个阶段的具体落点。
 
 ## 用数据自证（bench）
 
-每个技能都有一组真实任务和可核对的检查项：同一任务分「带技能」和「裸跑」两组执行，独立评委逐项判定，再按 9 维 rubric 读评。
+每个技能都有一组真实任务和可核对的检查项（`potato-router` 是路由层，暂未纳入 bench）：同一任务分「带技能」和「裸跑」两组执行，独立评委逐项判定，再按 9 维 rubric 读评。
 
 最近一次全量结果（2026-12-13，模型 `auto/deepseek-v4.1-flash`，API 模式执行组无文件工具，8 技能 × 3 任务 × 2 组）：
 
@@ -100,8 +102,8 @@ cp -r potato-skills/skills/* ~/.claude/skills/
 
 ```bash
 python3 bench/run.py bench --mode smoke   # 快速自查，5 分钟内
-python3 bench/run.py bench --mode full    # 全量：8 技能 × 3 任务 × 2 组
-python3 bench/run.py trigger              # 80 条触发用例，不达标退出码 1
+python3 bench/run.py bench --mode full    # 全量：所有技能的 bench 任务 × 2 组
+python3 bench/run.py trigger              # 100 条触发用例，不达标退出码 1
 ```
 
 > 评委是 LLM，结果有噪声；固定模型和 rubric，跨时间对比必须锁同一 judge 模型。

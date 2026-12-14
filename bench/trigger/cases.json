@@ -96,5 +96,16 @@
   {"skill": "potato-save-skill", "should_trigger": false, "query": "先把这事用最笨的办法跑通。"},
   {"skill": "potato-save-skill", "should_trigger": false, "query": "帮我从底层重梳这个流程。"},
   {"skill": "potato-save-skill", "should_trigger": false, "query": "这个接口慢，帮我优化。"},
-  {"skill": "potato-save-skill", "should_trigger": false, "query": "帮我复述确认一下理解。"}
+  {"skill": "potato-save-skill", "should_trigger": false, "query": "帮我复述确认一下理解。"},
+
+  {"skill": "potato-router", "should_trigger": true, "query": "有个 bug 要查，我该走哪个技能？"},
+  {"skill": "potato-router", "should_trigger": true, "query": "这些技能太多了，现在该用哪个？"},
+  {"skill": "potato-router", "should_trigger": true, "query": "这个需求从哪开始比较好，你帮我选一条路。"},
+  {"skill": "potato-router", "should_trigger": true, "query": "我不知道现在该用哪个技能，你判断一下。"},
+  {"skill": "potato-router", "should_trigger": true, "query": "接下来走哪条路，你替我定一个。"},
+  {"skill": "potato-router", "should_trigger": false, "query": "帮我把这个 CSV 里的重复行去掉。"},
+  {"skill": "potato-router", "should_trigger": false, "query": "我有个想法但说不清，你采访我。"},
+  {"skill": "potato-router", "should_trigger": false, "query": "先复述一遍我刚才说的流程。"},
+  {"skill": "potato-router", "should_trigger": false, "query": "把刚才跑顺的流程存成技能。"},
+  {"skill": "potato-router", "should_trigger": false, "query": "这个接口太慢，帮我优化一下。"}
 ]
