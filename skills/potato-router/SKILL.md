@@ -36,7 +36,7 @@ description: 中文路由。用户输入 /potato-router，或说「不知道用�
 | 有想法，但说不清 | `/potato-interview` | AI 反过来采访，一次一问 |
 | 交代了流程，怕跑偏 | `/potato-restate` | 先复述理解，等确认再动手 |
 | 准备自动化、长期交给 AI | `/potato-blindspots` | 把没说的判断依据、验收方式问出来 |
-| 方案太保守，想要量级提升 | `/potato-delusional` | 放大 10–100 倍，配硬约束和验收 |
+| 方案太保守，想要量级提升 | `/potato-delusional` | 放大 100 倍起，配硬约束和证据地板 |
 | 还没稳定流程，想先试试 | `/potato-plain-first` | 用最笨的办法先跑通 |
 | 全靠临时绕过，越改越乱 | `/potato-no-patch` | 从底层结构重梳 |
 | 写得太浅，一眼是通用套路 | `/potato-sharpen` | 按领域专家会做的事做深 |

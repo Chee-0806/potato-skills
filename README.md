@@ -16,7 +16,7 @@
 | [`/potato-restate`](skills/potato-restate/SKILL.md) | 交代有固定流程的任务 | 先复述理解再动手，拦住"我以为你懂了" |
 | [`/potato-blindspots`](skills/potato-blindspots/SKILL.md) | 准备把流程自动化之前 | 一次一问，挖出没说出口的判断依据、信息来源、验收方式 |
 | [`/potato-plain-first`](skills/potato-plain-first/SKILL.md) | 刚开始做、还没有稳定流程 | 先用最直接的步骤跑通，同一个错犯两次才固化成规则 |
-| [`/potato-delusional`](skills/potato-delusional/SKILL.md) | 方案太保守、只改了皮毛 | 目标放大 10–100 倍，配上硬约束和验收标准 |
+| [`/potato-delusional`](skills/potato-delusional/SKILL.md) | 方案太保守、只改了皮毛 | 目标放大 100 倍起，替用户选定一种放大方式，配硬约束和证据地板 |
 | [`/potato-sharpen`](skills/potato-sharpen/SKILL.md) | 要求写得浅、结果像模板 | 四问挖深：专家会做什么、一手材料、方法工具、外部证据；实验能定的自己跑原型，偏好类选择留给人 |
 | [`/potato-no-patch`](skills/potato-no-patch/SKILL.md) | 流程靠临时绕过勉强运转 | 从底层结构重构，砍掉一半冗余步骤 |
 | [`/potato-interview`](skills/potato-interview/SKILL.md) | 有想法但说不清 | AI 反过来采访你，把想法整理成可执行的提示词 |
@@ -33,7 +33,7 @@
 确认理解     /potato-restate       → 让 AI 复述，确认没跑偏
 开工前补盲区 /potato-blindspots    → 一次一问，补齐判断/信息/验收
 先跑通       /potato-plain-first   → 用最简单的方法做出来，记录翻车
-想要量级     /potato-delusional    → 目标放大 100 倍，配硬约束和验收
+想要量级     /potato-delusional    → 目标放大 100 倍起，配硬约束和证据地板
 要挖深度     /potato-sharpen       → 四问挖深，实验定选择，偏好留给人
 该重构时     /potato-no-patch      → 拒绝创可贴，从底层重梳
 沉淀复用     /potato-save-skill    → 跑顺的流程存成技能
@@ -85,20 +85,21 @@ cp -r potato-skills/skills/* ~/.claude/skills/
 
 每个技能都有一组真实任务和可核对的检查项（`potato-router` 是路由层，暂未纳入 bench）：同一任务分「带技能」和「裸跑」两组执行，独立评委逐项判定，再按 9 维 rubric 读评。
 
-最近一次全量结果（2026-12-13，模型 `auto/deepseek-v4.1-flash`，API 模式执行组无文件工具，8 技能 × 3 任务 × 2 组）：
+最近一次全量结果（2026-12-17，模型 `auto/deepseek-v4.1-flash`，API 模式执行组无文件工具，9 技能 × 2 组；8 个技能各 3 条任务，sharpen 2 条）：
 
 | 技能 | 带技能通过 | 裸跑通过 | 对裸跑增益 | dim8 实测 |
 | --- | --- | --- | --- | --- |
-| potato-blindspots | 16/18 | 0/18 | 3胜0平0负 | 8.9 |
-| potato-delusional | 18/18 | 0/18 | 3胜0平0负 | 10.0 |
-| potato-interview | 17/18 | 5/18 | 3胜0平0负 | 9.4 |
-| potato-no-patch | 18/18 | 11/18 | 3胜0平0负 | 10.0 |
-| potato-plain-first | 12/18 | 11/18 | 2胜0平1负 | 6.7 |
+| potato-blindspots | 16/18 | 5/18 | 3胜0平0负 | 8.9 |
+| potato-delusional | 21/21 | 0/21 | 3胜0平0负 | 10.0 |
+| potato-interview | 18/18 | 7/18 | 3胜0平0负 | 10.0 |
+| potato-no-patch | 14/18 | 8/18 | 3胜0平0负 | 7.8 |
+| potato-plain-first | 16/18 | 12/18 | 2胜0平1负 | 8.9 |
 | potato-reframe | 21/21 | 5/21 | 3胜0平0负 | 10.0 |
-| potato-restate | 16/18 | 10/18 | 2胜0平1负 | 8.9 |
-| potato-save-skill | 18/18 | 11/18 | 3胜0平0负 | 10.0 |
+| potato-restate | 18/18 | 13/18 | 2胜1平0负 | 10.0 |
+| potato-save-skill | 18/18 | 9/18 | 3胜0平0负 | 10.0 |
+| potato-sharpen | 11/11 | 2/11 | 2胜0平0负 | 10.0 |
 
-完整明细（含 9 维读评短板）见 [bench/RESULTS.md](bench/RESULTS.md)，触发测试见 [bench/trigger/RESULTS.md](bench/trigger/RESULTS.md)。`plain-first` 和 `restate` 各有一条任务带技能反而少通过一项——原始数据如实保留，这是 bench 应该发现的东西。
+完整明细（含 9 维读评短板）见 [bench/RESULTS.md](bench/RESULTS.md)，触发测试见 [bench/trigger/RESULTS.md](bench/trigger/RESULTS.md)。`plain-first` 有一条任务带技能反而少通过一项（5/6 vs 6/6），`restate` 有一条与裸跑打平（6/6 vs 6/6）——原始数据如实保留，这是 bench 应该发现的东西。
 
 ```bash
 python3 bench/run.py bench --mode smoke   # 快速自查，5 分钟内
