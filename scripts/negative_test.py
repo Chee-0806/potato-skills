@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""负向测试：逐项故意破坏仓库副本，validate.py 必须抓到。6/6 才算通过。"""
+"""负向测试：逐项故意破坏仓库副本，validate.py 必须抓到。7/7 才算通过。"""
 import re
 import shutil
 import subprocess
@@ -62,12 +62,18 @@ def break_version(repo):
     )
 
 
+def break_bench_coverage(repo):
+    path = repo / "bench" / "tasks" / "potato-plain-first.json"
+    path.unlink()
+
+
 CASES = [
     ("frontmatter", break_frontmatter),
     ("structure", break_structure),
     ("trigger-phrase", break_trigger),
     ("readme-table", break_readme_table),
     ("relative-links", break_links),
+    ("bench-coverage", break_bench_coverage),
     ("version-tag", break_version),
 ]
 

@@ -5,8 +5,8 @@
 ## 提交前必须通过
 
 ```bash
-python3 scripts/validate.py       # 6 项一致性检查
-python3 scripts/negative_test.py  # 负向测试必须 6/6
+python3 scripts/validate.py       # 一致性检查（清单见脚本 CHECKS）
+python3 scripts/negative_test.py  # 负向测试必须全过
 ```
 
 改动了 description 或新增技能时，再跑触发测试（需要模型调用）：
@@ -21,8 +21,8 @@ python3 bench/run.py trigger
 2. description 必须写清：做什么、什么时候用、含触发短语 `/potato-<name>`。
 3. 正文必须含 `## 做法` 和 `## 原始提示词` 两节。
 4. 在 README 的能力表和推荐使用顺序里各加一行。
-5. 在 `bench/tasks/potato-<name>.json` 加至少 2 条真实任务（带可核对的检查项），
-   在 `bench/trigger/cases.json` 加至少 5 条正例和 5 条反例。
+5. 补齐 `bench/tasks/potato-<name>.json` 和 `bench/trigger/cases.json`，跑
+   `python3 scripts/validate.py --only bench-coverage` 直到通过；数量门槛以该检查为准。
 6. `marketplace.json` 升 minor 版本，README 顶部数字同步。
 
 ## 改技能内容

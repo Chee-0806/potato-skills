@@ -107,5 +107,16 @@
   {"skill": "potato-router", "should_trigger": false, "query": "我有个想法但说不清，你采访我。"},
   {"skill": "potato-router", "should_trigger": false, "query": "先复述一遍我刚才说的流程。"},
   {"skill": "potato-router", "should_trigger": false, "query": "把刚才跑顺的流程存成技能。"},
-  {"skill": "potato-router", "should_trigger": false, "query": "这个接口太慢，帮我优化一下。"}
+  {"skill": "potato-router", "should_trigger": false, "query": "这个接口太慢，帮我优化一下。"},
+
+  {"skill": "potato-no-prose", "should_trigger": true, "query": "AGENTS.md 越写越长，很多规矩其实用 lint 就能拦住，帮我删掉重复的、补上检查。"},
+  {"skill": "potato-no-prose", "should_trigger": true, "query": "同一个错误我已经跟 AI 说过五次，它还在靠提示词里的注意事项记着，能不能改成自动检查？"},
+  {"skill": "potato-no-prose", "should_trigger": true, "query": "帮我审计一下仓库里给 AI 看的规则文档，哪些该删、哪些能落成类型或测试、哪些才值得留？"},
+  {"skill": "potato-no-prose", "should_trigger": true, "query": "用 no-prose 那套方法把这份 SKILL.md 的说明压缩一下，留下的规则做一次盲测验证。"},
+  {"skill": "potato-no-prose", "should_trigger": true, "query": "这些注意事项写成文字没人看，帮我转成能执行、会报错的检查，再删掉原文。"},
+  {"skill": "potato-no-prose", "should_trigger": false, "query": "这个缓存实验太慢太贵了，帮我优化到 100 倍快。"},
+  {"skill": "potato-no-prose", "should_trigger": false, "query": "我有个想法但完全说不清，你逐轮采访我，帮我问清楚。"},
+  {"skill": "potato-no-prose", "should_trigger": false, "query": "帮我把 CSV 里的重复行去掉。"},
+  {"skill": "potato-no-prose", "should_trigger": false, "query": "先复述一遍我刚才说的流程，确认理解再动手。"},
+  {"skill": "potato-no-prose", "should_trigger": false, "query": "今天日报数字不对，帮我看下哪里出 bug 了。"}
 ]

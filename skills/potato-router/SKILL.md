@@ -40,6 +40,7 @@ description: 中文路由。用户输入 /potato-router，或说「不知道用�
 | 还没稳定流程，想先试试 | `/potato-plain-first` | 用最笨的办法先跑通 |
 | 全靠临时绕过，越改越乱 | `/potato-no-patch` | 从底层结构重梳 |
 | 写得太浅，一眼是通用套路 | `/potato-sharpen` | 按领域专家会做的事做深 |
+| 给 AI 的规则文档越写越长、同一个错反复纠正 | `/potato-no-prose` | 三类判定，能机械化的落成检查，盲测后删文字 |
 | 流程跑顺了，想以后复用 | `/potato-save-skill` | 存成标准 SKILL.md |
 | 想被追问、压力测试方案 | `/grilling`（Matt） | 追问式设计树 |
 | 修 bug、加功能、重构、性能 | `/poteto-mode`（pstack） | 唯一执行入口，它从 playbook 里选 |

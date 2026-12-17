@@ -7,6 +7,7 @@
   trigger-phrase   description 含「/potato-<name>」触发短语
   readme-table     README 能力表与 skills/ 目录一一对应
   relative-links   README 与 SKILL.md 中的相对链接目标存在
+  bench-coverage   bench 任务与触发用例数量达标（router 只查触发用例）
   version-tag      marketplace.json 版本 == 最新 v* tag
 """
 import argparse
@@ -123,12 +124,56 @@ def check_version_tag():
     return []
 
 
+def check_bench_coverage():
+    errors = []
+    try:
+        cases = json.loads(read(ROOT / "bench" / "trigger" / "cases.json"))
+    except (OSError, json.JSONDecodeError) as exc:
+        return [f"bench/trigger/cases.json invalid: {exc}"]
+    for path in skill_files():
+        skill = path.parent.name
+        positive = sum(
+            1 for c in cases if c.get("skill") == skill and c.get("should_trigger") is True
+        )
+        negative = sum(
+            1 for c in cases if c.get("skill") == skill and c.get("should_trigger") is False
+        )
+        if positive < 5 or negative < 5:
+            errors.append(
+                f"{skill}: trigger cases need >=5 positive and >=5 negative (got {positive}/{negative})"
+            )
+        if skill == "potato-router":
+            continue
+        task_file = ROOT / "bench" / "tasks" / f"{skill}.json"
+        if not task_file.exists():
+            errors.append(f"{skill}: missing {task_file.relative_to(ROOT)}")
+            continue
+        try:
+            tasks = json.loads(read(task_file))
+        except json.JSONDecodeError as exc:
+            errors.append(f"{task_file.relative_to(ROOT)}: invalid JSON: {exc}")
+            continue
+        if not isinstance(tasks, list) or len(tasks) < 2:
+            errors.append(
+                f"{task_file.relative_to(ROOT)}: need >=2 tasks (got {len(tasks) if isinstance(tasks, list) else 0})"
+            )
+            continue
+        for task in tasks:
+            checks = task.get("checks") or []
+            if len(checks) < 4:
+                errors.append(
+                    f"{task_file.relative_to(ROOT)}/{task.get('id', '?')}: need >=4 checks (got {len(checks)})"
+                )
+    return errors
+
+
 CHECKS = {
     "frontmatter": check_frontmatter,
     "structure": check_structure,
     "trigger-phrase": check_trigger_phrase,
     "readme-table": check_readme_table,
     "relative-links": check_relative_links,
+    "bench-coverage": check_bench_coverage,
     "version-tag": check_version_tag,
 }
 

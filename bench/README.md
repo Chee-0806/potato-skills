@@ -15,19 +15,17 @@
 ```bash
 python3 bench/run.py bench --mode smoke   # 每技能 1 条任务，目标 5 分钟内
 python3 bench/run.py bench --mode full    # 每技能 3 条任务，48 组
-python3 bench/run.py trigger              # 触发测试（100 条），不达标退出码 1
+python3 bench/run.py trigger              # 触发测试（110 条），不达标退出码 1
 ```
-
-结果写入 `bench/RESULTS.md` 和 `bench/trigger/RESULTS.md`；原始产出在 `bench/runs/`（已 gitignore）。
 
 ## 目录
 
 ```
 bench/
   run.py              编排与判分
-  tasks/              26 条任务（8 技能各 3 条 + sharpen 2 条），带可核对的检查项
+  tasks/              29 条任务（9 技能各 3 条 + sharpen 2 条），带可核对的检查项
   tasks/files/        任务需要的输入文件
-  trigger/cases.json  100 条触发测试（每技能 5 正 5 反）
+  trigger/cases.json  110 条触发测试（每技能 5 正 5 反）
   RESULTS.md          最近一次实跑结果（提交进仓库）
 ```
 
