@@ -109,6 +109,10 @@ python3 bench/run.py trigger              # 100 条触发用例，不达标退�
 
 > 评委是 LLM，结果有噪声；固定模型和 rubric，跨时间对比必须锁同一 judge 模型。
 
+## 反馈与建议
+
+用着不顺手、技能没触发，或者想加新技能：欢迎[开个 issue](https://github.com/Chee-0806/potato-skills/issues) 说一声，中文就行。
+
 ## 溯源与致谢
 
 方法论与原始提示词来自土豆姐（Lauren Tan，@poteto）的公开分享，本仓库只做中文结构化整理与技能封装：
