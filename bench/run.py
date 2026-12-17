@@ -109,6 +109,13 @@ def extract_json(text):
     return obj
 
 
+def excerpt(text, limit):
+    """截取前 limit 字；超长时明确标注，避免评委把截断当成产出中断。"""
+    if len(text) <= limit:
+        return text
+    return text[:limit] + "\n\n…（节选止；后续内容因长度省略，不代表产出中断）"
+
+
 # ---------------------------------------------------------------- 实跑
 
 
@@ -171,7 +178,7 @@ def judge_checks(task, run):
 {checks}
 
 ## agent 产出
-{run["answer"][:12000]}
+{excerpt(run["answer"], 12000)}
 
 ## agent 调用过的工具
 {tools}
@@ -200,7 +207,10 @@ RUBRIC = """维度与权重：
 
 def judge_rubric(skill, samples):
     skill_md = (ROOT / "skills" / skill / "SKILL.md").read_text(encoding="utf-8")
-    joined = "\n\n---\n\n".join(samples)[:12000]
+    joined = "\n\n".join(
+        f"### 样本 {i}/{len(samples)}\n{excerpt(s, 8000)}"
+        for i, s in enumerate(samples, 1)
+    )
     prompt = f"""你是独立评委，按 9 维 rubric 给这个技能做读评。
 
 {RUBRIC}
@@ -208,7 +218,7 @@ def judge_rubric(skill, samples):
 ## SKILL.md
 {skill_md}
 
-## 带技能执行的产出摘录
+## 带技能执行的产出摘录（每个样本最多 8000 字，超长会标注「节选止」，节选止不代表产出中断）
 {joined}
 
 只输出 JSON：{{"1":8,"2":7,"3":6,"4":5,"5":8,"6":7,"7":7,"9":6,"notes":"最大短板一句话"}}"""

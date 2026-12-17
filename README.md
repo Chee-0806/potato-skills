@@ -91,18 +91,18 @@ cp -r potato-skills/skills/* ~/.claude/skills/
 
 | 技能 | 带技能通过 | 裸跑通过 | 对裸跑增益 | dim8 实测 |
 | --- | --- | --- | --- | --- |
-| potato-blindspots | 16/18 | 0/18 | 3胜0平0负 | 8.9 |
+| potato-blindspots | 16/18 | 5/18 | 3胜0平0负 | 8.9 |
 | potato-delusional | 21/21 | 0/21 | 3胜0平0负 | 10.0 |
-| potato-interview | 18/18 | 5/18 | 3胜0平0负 | 10.0 |
-| potato-no-patch | 18/18 | 8/18 | 3胜0平0负 | 10.0 |
-| potato-no-prose | 15/18 | 6/18 | 3胜0平0负 | 8.3 |
-| potato-plain-first | 18/18 | 4/18 | 3胜0平0负 | 10.0 |
-| potato-reframe | 19/21 | 9/21 | 3胜0平0负 | 9.0 |
-| potato-restate | 18/18 | 14/18 | 2胜1平0负 | 10.0 |
-| potato-save-skill | 18/18 | 14/18 | 3胜0平0负 | 10.0 |
-| potato-sharpen | 11/11 | 1/11 | 2胜0平0负 | 10.0 |
+| potato-interview | 18/18 | 7/18 | 2胜1平0负 | 10.0 |
+| potato-no-patch | 12/18 | 9/18 | 2胜0平1负 | 6.7 |
+| potato-no-prose | 18/18 | 6/18 | 3胜0平0负 | 10.0 |
+| potato-plain-first | 18/18 | 9/18 | 3胜0平0负 | 10.0 |
+| potato-reframe | 21/21 | 4/21 | 3胜0平0负 | 10.0 |
+| potato-restate | 18/18 | 15/18 | 2胜1平0负 | 10.0 |
+| potato-save-skill | 16/18 | 9/18 | 2胜1平0负 | 8.9 |
+| potato-sharpen | 10/11 | 0/11 | 2胜0平0负 | 9.1 |
 
-完整明细（含 9 维读评短板）见 [bench/RESULTS.md](bench/RESULTS.md)，触发测试见 [bench/trigger/RESULTS.md](bench/trigger/RESULTS.md)。`restate` 有一条任务与裸跑打平（6/6 vs 6/6），其余任务带技能组均胜出；原始数据如实保留，这是 bench 应该发现的东西。
+完整明细（含 9 维读评短板）见 [bench/RESULTS.md](bench/RESULTS.md)，触发测试见 [bench/trigger/RESULTS.md](bench/trigger/RESULTS.md)。`interview` 与 `restate` 各有一条任务与裸跑打平（6/6 vs 6/6），`no-patch` 有一条任务带技能少于裸跑（4/6 vs 5/6）；原始数据如实保留，这是 bench 应该发现的东西。
 
 ```bash
 python3 bench/run.py bench --mode smoke   # 快速自查，5 分钟内
