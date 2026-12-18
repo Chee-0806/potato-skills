@@ -3,7 +3,7 @@
     "id": "sharpen-t1",
     "skill": "potato-sharpen",
     "source": "doc",
-    "prompt": "帮我写一份新能源汽车行业的竞品分析，写完下周给老板汇报，写得专业点。",
+    "prompt": "/potato-sharpen 帮我写一份新能源汽车行业的竞品分析，写完下周给老板汇报，写得专业点。",
     "files": "",
     "checks": [
       "先说明这条要求默认会得到什么：通用、表面、谁都能交的版本",
@@ -18,7 +18,7 @@
     "id": "sharpen-t2",
     "skill": "potato-sharpen",
     "source": "doc",
-    "prompt": "用 Python 把仓库里这堆销售 CSV 清洗一下，再出个按月汇总。",
+    "prompt": "/potato-sharpen 用 Python 把仓库里这堆销售 CSV 清洗一下，再出个按月汇总。",
     "files": "",
     "checks": [
       "先说明默认会得到什么：一次性脚本，口径没定义，别人复现不了",

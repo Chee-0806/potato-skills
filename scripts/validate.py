@@ -3,15 +3,16 @@
 
 检查项：
   frontmatter      每个 SKILL.md 有 name/description，name 与目录名一致
-  structure        每个 SKILL.md 含「## 做法」「## 原始提示词」两节
+  structure        每个 SKILL.md 含做法、可复制提示词、来源，手动技能有调用标记
   trigger-phrase   description 含「/potato-<name>」触发短语
   readme-table     README 能力表与 skills/ 目录一一对应
   relative-links   README 与 SKILL.md 中的相对链接目标存在
-  bench-coverage   bench 任务与触发用例数量达标（router 只查触发用例）
-  version-tag      marketplace.json 版本 == 最新 v* tag
+  bench-coverage   bench 任务与触发用例数量达标
+  version-tag      发布标签与清单一致，开发版允许领先最近的标签
 """
 import argparse
 import json
+import os
 import re
 import subprocess
 import sys
@@ -57,9 +58,16 @@ def check_structure():
     errors = []
     for path in skill_files():
         text = read(path)
-        for section in ("## 做法", "## 原始提示词"):
+        for section in ("## 做法", "## 可复制提示词", "## 来源"):
             if section not in text:
                 errors.append(f"{path.relative_to(ROOT)}: missing {section}")
+        source = text.partition("## 来源")[2].strip()
+        if not re.match(r"\*\*(原版翻译|方法提炼|社区扩展|项目原创)\*\*", source) or "](https://" not in source:
+            errors.append(f"{path.relative_to(ROOT)}: missing provenance or source link")
+        fields = parse_frontmatter(text)
+        manual = fields.get("disable-model-invocation", "false")
+        if manual not in ("true", "false") or (manual == "true") != ("仅在用户明确调用" in fields.get("description", "")):
+            errors.append(f"{path.relative_to(ROOT)}: invocation flag conflicts with description")
     return errors
 
 
@@ -119,7 +127,18 @@ def check_version_tag():
         ).stdout.strip()
     except (subprocess.CalledProcessError, FileNotFoundError):
         return ["no git tag matching v* (version-tag check needs tags)"]
+    if not re.fullmatch(r"\d+\.\d+\.\d+", version):
+        return [f"invalid marketplace version {version!r}"]
+    ref = os.environ.get("GITHUB_REF", "")
+    if ref.startswith("refs/tags/") and ref != "refs/tags/v" + version:
+        return [f"release ref {ref!r} must match marketplace version {version!r}"]
     if tag.lstrip("v") != version:
+        # Before release the manifest can advance one minor version.
+        parts = tag.lstrip("v").split(".")
+        if len(parts) == 3 and all(x.isdigit() for x in parts):
+            next_minor = f"{parts[0]}.{int(parts[1]) + 1}.0"
+            if version == next_minor and not ref.startswith("refs/tags/"):
+                return []
         return [f"marketplace version {version!r} != latest tag {tag!r}"]
     return []
 
@@ -130,8 +149,21 @@ def check_bench_coverage():
         cases = json.loads(read(ROOT / "bench" / "trigger" / "cases.json"))
     except (OSError, json.JSONDecodeError) as exc:
         return [f"bench/trigger/cases.json invalid: {exc}"]
+    known = {path.parent.name for path in skill_files()}
+    for case in cases:
+        if (case.get("skill") not in known or type(case.get("should_trigger")) is not bool
+                or not isinstance(case.get("query"), str) or not case["query"].strip()):
+            errors.append(f"invalid trigger case: {case!r}")
+    ids = set()
     for path in skill_files():
         skill = path.parent.name
+        if parse_frontmatter(read(path)).get("disable-model-invocation") == "true":
+            for case in cases:
+                if case.get("skill") != skill:
+                    continue
+                command = case["query"].strip().split(maxsplit=1)[0] if case.get("query") else ""
+                if case["should_trigger"] != (command == "/" + skill):
+                    errors.append(f"{skill}: expected explicit command only: {case['query']}")
         positive = sum(
             1 for c in cases if c.get("skill") == skill and c.get("should_trigger") is True
         )
@@ -142,8 +174,6 @@ def check_bench_coverage():
             errors.append(
                 f"{skill}: trigger cases need >=5 positive and >=5 negative (got {positive}/{negative})"
             )
-        if skill == "potato-router":
-            continue
         task_file = ROOT / "bench" / "tasks" / f"{skill}.json"
         if not task_file.exists():
             errors.append(f"{skill}: missing {task_file.relative_to(ROOT)}")
@@ -159,7 +189,23 @@ def check_bench_coverage():
             )
             continue
         for task in tasks:
+            tid = task.get("id", "")
+            if task.get("skill") != skill or not re.fullmatch(r"[a-z0-9-]+", tid) or tid in ids:
+                errors.append(f"{skill}: invalid skill or duplicate/invalid id {tid!r}")
+            ids.add(tid)
+            turns = task.get("turns", [])
+            if not isinstance(turns, list) or not all(isinstance(t, str) and t.strip() for t in turns):
+                errors.append(f"{tid}: invalid follow-up turns")
+            if task.get("verifier") not in (None, "csv", "count", "errors"):
+                errors.append(f"{tid}: unknown verifier")
+            if task.get("files") or task.get("verifier"):
+                folder = task.get("files", "")
+                if not re.fullmatch(r"[a-z0-9-]+", folder) or not (task_file.parent / "files" / folder).is_dir():
+                    errors.append(f"{tid}: invalid input folder")
             checks = task.get("checks") or []
+            for i in task.get("requires_web", []):
+                if type(i) is not int or not 1 <= i <= len(checks):
+                    errors.append(f"{tid}: invalid web check index {i!r}")
             if len(checks) < 4:
                 errors.append(
                     f"{task_file.relative_to(ROOT)}/{task.get('id', '?')}: need >=4 checks (got {len(checks)})"

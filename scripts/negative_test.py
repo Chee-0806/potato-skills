@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""负向测试：逐项故意破坏仓库副本，validate.py 必须抓到。7/7 才算通过。"""
+"""负向测试：逐项故意破坏仓库副本，validate.py 必须抓到。每种破坏都应被捕获。"""
 import re
 import shutil
 import subprocess
@@ -26,7 +26,17 @@ def break_frontmatter(repo):
 
 def break_structure(repo):
     path = repo / "skills" / "potato-restate" / "SKILL.md"
-    write(path, read(path).replace("## 原始提示词", "## 原始提示"))
+    write(path, read(path).replace("## 可复制提示词", "## 原始提示"))
+
+
+def break_policy(repo):
+    path = repo / "skills" / "potato-reframe" / "SKILL.md"
+    write(path, read(path).replace("disable-model-invocation: true", "disable-model-invocation: false"))
+
+
+def break_provenance(repo):
+    path = repo / "skills" / "potato-router" / "SKILL.md"
+    write(path, read(path).split("## 来源")[0])
 
 
 def break_trigger(repo):
@@ -70,6 +80,8 @@ def break_bench_coverage(repo):
 CASES = [
     ("frontmatter", break_frontmatter),
     ("structure", break_structure),
+    ("structure", break_policy),
+    ("structure", break_provenance),
     ("trigger-phrase", break_trigger),
     ("readme-table", break_readme_table),
     ("relative-links", break_links),
@@ -92,7 +104,7 @@ def main():
             )
             if proc.returncode != 0:
                 passed += 1
-                print(f"OK   {name}: breakage caught")
+                print(f"OK   {name} ({breaker.__name__}): breakage caught")
             else:
                 print(f"FAIL {name}: breakage NOT caught")
                 print(proc.stdout)
