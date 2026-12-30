@@ -1,7 +1,9 @@
-# potato-skills bench results
+# 2026-12-18 · plain-first 对照（历史）
+
+本页分数对应当时的题库。各版适用范围见[验证记录](VALIDATION.md)。
 
 - 日期：2026-12-18
-- 模型：sonnet
+- 请求模型别名：sonnet
 - 模式：full（3 条含重复，每题 1 次，带技能 s0 vs 裸跑 x）
 - 后端：claude CLI，文件工具 False
 - 原始产出：`bench/runs/full-20261218-143025-803074/`

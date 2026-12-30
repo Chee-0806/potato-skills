@@ -1,6 +1,8 @@
 # 评测使用说明
 
-Python 3.10+，只用标准库。先运行无网络测试。版本标签和故意破坏测试需在带 Git 标签的仓库中运行，源码压缩包可直接运行单元测试和手动命令检查。
+使用 Python 3.10+，脚本只依赖标准库。在带标签的 Git 仓库根目录运行下列命令。GitHub 的源码压缩包可以跑单元测试和手动命令检查。只含技能的安装包不含评测脚本。
+
+想看各版本测了什么，先读[验证记录](VALIDATION.md)。`tasks/files/` 下的 README 等文件是给模型的题目材料，可能刻意包含过时说法。
 
 ```bash
 python3 -m unittest discover -s bench -p 'test_*.py'
@@ -12,7 +14,7 @@ python3 bench/run.py trigger --policy-only
 ## 分开看三种结果
 
 1. 方法忠实度：手动技能看显式命令和相似普通问题是否被区别对待。离线模式只检查标签与调用标记。带模型的触发测试分开标注显式命令和自然请求。
-2. 实际结果：看程序验证器、逐项理由和未满足的条件。技能专属流程题会把命令同时展示给两组，只有 s0 提供技能全文。两组都没有网页工具，requires_web 指定的检查项（序号从 1 开始）一律记未通过，单列原因为 capability。
+2. 实际结果：看程序验证器、逐项理由和未满足的条件。技能专属流程题会把命令同时展示给两组，只有 s0 附上对应的 `SKILL.md` 全文。它不会自动展开 `references/`，也不会扫描真实项目。两组都没有网页工具，requires_web 指定的检查项（序号从 1 开始）一律记未通过，单列原因为 capability。
 3. 成本：看时间、token 和工具调用，不能用便宜替代结果或规定步骤。
 
 ## 独立判分（可选）
@@ -29,6 +31,7 @@ python3 bench/run.py trigger --policy-only
 
 ```bash
 python3 bench/run.py bench --mode smoke --skills potato-interview potato-verify
+python3 bench/run.py bench --mode full --skills potato-router
 python3 bench/run.py bench --mode full
 python3 bench/run.py bench --skills potato-plain-first --mode full --repeat 3
 python3 bench/run.py trigger
@@ -38,7 +41,7 @@ python3 bench/run.py trigger
 - CLI 需要支持 --safe-mode 和 --strict-mcp-config，避免加载本地个性化内容。默认将题目文件内联，两组均禁用内置工具和 CLI 自动技能。CLI 设置 BENCH_FILE_TOOLS=1 可在可信测试环境中允许读写题目副本，只开放 Read、Write、Edit。目录隔离不等于系统沙箱。
 - 触发测试逐题让模型在清单中选一个技能或无。每技能正例至少 80%，反例误触至多 20%。非法选择单独判错。测试的是描述选择，无法保证真实客户端一定调用。
 - 任务按带技能 s0、裸跑 x 分组。turns 中每条是固定后续消息，逐轮重放历史。轮次由样本预设，不能据此估算真实用户纠正次数。
-- 每次生成独立的 runs/ 子目录。RESULTS.md 为汇总，transcript.json 为逐轮记录，ANSWER.md 为最后答复，meta.json 记录执行成本，checks.json 保留逐项证据。触发测试的 cases.json 可查看误选。原始记录不提交。
+- 每次新运行在 `bench/runs/` 下生成独立子目录。RESULTS.md 为汇总，transcript.json 为逐轮记录，ANSWER.md 为最后答复，meta.json 记录执行成本，checks.json 保留逐项证据。触发测试的 cases.json 可查看误选。原始记录不提交。
 - 全项通过要求所有检查同时通过。plain-first 的程序检查单独核对结果块，不运行生成的命令。其余检查默认由同一后端另开请求判定。评委返回缺项、重复序号、错误类型时只重试一次，仍不合格就中止，不能视作零分或通过。
 - 一致性统计各轮逐项判定完全相同的任务数，稳定失败也算一致。token 统计输入、输出、缓存写入与读取，含重放，不含评委。工具次数仅统计模型提出的调用。实际计费以服务为准。
 - 比较不同后端时分别指定 BENCH_MODEL 运行同一命令，核查报告中的实际模型。执行后端若将不同别名映射到同一模型，只能报告同模型重复。读评模型会随执行模型变化，跨模型优先比较程序检查。

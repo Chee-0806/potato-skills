@@ -1,8 +1,10 @@
-# potato-skills bench results
+# 2026-12-17 技能对照结果（历史）
+
+当时共 10 个技能，未包含 Router。以下按原始明细核对题数，保留原分数。其他版本见[验证记录](VALIDATION.md)。
 
 - 日期：2026-12-17
 - 模型：auto/deepseek-v4.1-flash
-- 模式：full（每技能 3 条任务，带技能 s0 vs 裸跑 x）
+- 模式：full（共 29 条任务，sharpen 2 条，其余各 3 条，带技能 s0 vs 裸跑 x）
 - 后端：API（执行组无工具）
 - 原始产出：`bench/runs/full-20261217-1523/`
 
