@@ -4,13 +4,13 @@
 
 我们根据 [Lauren Tan（@poteto）](https://x.com/poteto) 的公开文章和 [pstack](https://github.com/cursor/plugins/tree/aa9d1dfec8a1e0a24e6cd71fb4f85d8ce66e75cb/pstack) 整理了 16 个中文技能。你也可以按 [Matt Pocock 的开发流程](skills/potato-router/references/matt-guide.md) 选择他的原版技能。项目独立维护。每份 SKILL.md 都标明来源，并附一条可直接使用的中文提示词。
 
-> [v1.7.0 正式版](https://github.com/Chee-0806/potato-skills/releases/tag/v1.7.0) · [下载 13 个技能](https://github.com/Chee-0806/potato-skills/releases/download/v1.7.0/potato-skills-only-1.7.0.zip) · [验证记录](bench/VALIDATION.md)
+> [v1.8.0 正式版](https://github.com/Chee-0806/potato-skills/releases/tag/v1.8.0) · [下载 16 个技能](https://github.com/Chee-0806/potato-skills/releases/download/v1.8.0/potato-skills-only-1.8.0.zip) · [验证记录](bench/VALIDATION.md)
 
-开发版更新了 Router，并依据 [Lauren Tan 的公开说明](https://x.com/poteto/status/2137630422595231887) 独立编写了三个项目决策技能。上面的 v1.7.0 下载包不含这些更新。
+v1.8.0 的 Router 可以结合项目约定推荐技能，随包附 Matt Pocock 的三篇中文工作流资料。我们还依据 [Lauren Tan 的公开说明](https://x.com/poteto/status/2137630422595231887) 独立编写了三个技能，帮助你明确项目目标、判断设计取舍和验证新想法。
 
 ## 不知道用哪个技能？先问 Router
 
-把本地 [`skills/potato-router/`](skills/potato-router/) 整个目录连同 `references/` 安装到 Agent 的技能目录，按宿主要求重新加载。打开要处理的项目，用宿主显示的命令名提问，无需运行 Python。
+解压下载包，把 [`potato-router/`](skills/potato-router/) 整个目录连同 `references/` 安装到 Agent 的技能目录，按宿主要求重新加载。打开要处理的项目，用宿主显示的命令名提问，无需运行 Python。
 
 > /potato-router 我想重构这个项目，但不知道先动哪块。结合最近改动和测试，帮我选一个入口。先别改代码。
 
