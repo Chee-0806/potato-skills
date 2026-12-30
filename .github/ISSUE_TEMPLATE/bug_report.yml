@@ -5,7 +5,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        先自查：`python3 scripts/validate.py` 和 `python3 scripts/negative_test.py` 是否通过。
+        请先去掉密钥、个人信息和私有代码。反馈 Router 选错技能时，请附上当时可用的技能和它给出的推荐。
   - type: input
     id: skill
     attributes:
@@ -30,4 +30,4 @@ body:
     id: runtime
     attributes:
       label: 使用的 agent / 模型
-      placeholder: Claude Code + claude-sonnet-5-5
+      placeholder: 助手名称、模型名称和 Potato Skills 版本

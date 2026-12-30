@@ -1,5 +1,5 @@
-name: 新技能 / 改进建议
-description: 提议新增一个 potato 技能，或改进现有技能
+name: 技能、工作流或指南建议
+description: 建议收录专家原作、补充中文案例或改进现有技能
 labels: ["enhancement"]
 body:
   - type: textarea
@@ -12,11 +12,11 @@ body:
   - type: textarea
     id: current
     attributes:
-      label: 现在裸模型会怎么处理，哪里不够
+      label: 你现在怎么做，卡在哪一步
     validations:
       required: true
   - type: textarea
     id: proposal
     attributes:
-      label: 你想要的技能行为（如果已经想好）
-      description: 可以是步骤草稿；没想好就留空，我们先用 /potato-interview 问一轮。
+      label: 你希望获得什么帮助（选填）
+      description: 如果有现成的专家方法，欢迎附上作者和原文链接。

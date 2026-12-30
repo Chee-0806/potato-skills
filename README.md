@@ -1,103 +1,58 @@
-# Potato Skills · 用中文选 AI 编程方法
+# Potato Skills
 
-用中文说出你在做什么、手里有什么、卡在哪里。Potato Skills 帮你选下一步，说明为什么合适，给你一句可以直接发给 Agent 的开场话。
+**不知道该用哪个 Skill？用中文说说你卡在哪一步。**
 
-我们根据 [Lauren Tan（@poteto）](https://x.com/poteto) 的公开文章和 [pstack](https://github.com/cursor/plugins/tree/aa9d1dfec8a1e0a24e6cd71fb4f85d8ce66e75cb/pstack) 整理了 16 个中文技能。你也可以按 [Matt Pocock 的开发流程](skills/potato-router/references/matt-guide.md) 选择他的原版技能。项目独立维护。每份 SKILL.md 都标明来源，并附一条可直接使用的中文提示词。
+Potato Skills 把 Lauren Tan（土豆姐）和 Matt Pocock 的 AI 编程方法整理成中文技能和工作流指南。
 
-> [v1.8.0 正式版](https://github.com/Chee-0806/potato-skills/releases/tag/v1.8.0) · [下载 16 个技能](https://github.com/Chee-0806/potato-skills/releases/download/v1.8.0/potato-skills-only-1.8.0.zip) · [验证记录](bench/VALIDATION.md)
+不用先读完一堆英文说明。把你的问题交给 **`/potato-router`**，它会结合当前项目推荐一个技能，告诉你为什么适合、是否已安装，以及第一句话怎么说。
 
-v1.8.0 的 Router 可以结合项目约定推荐技能，随包附 Matt Pocock 的三篇中文工作流资料。我们还依据 [Lauren Tan 的公开说明](https://x.com/poteto/status/2137630422595231887) 独立编写了三个技能，帮助你明确项目目标、判断设计取舍和验证新想法。
+[下载 v1.8.0 技能包](https://github.com/Chee-0806/potato-skills/releases/download/v1.8.0/potato-skills-only-1.8.0.zip) · [安装](#安装) · [按问题找技能](#按问题找技能) · [读专家工作流](#读专家工作流)
 
-## 不知道用哪个技能？先问 Router
+## 测试都过了，能交付了吗？
 
-解压下载包，把 [`potato-router/`](skills/potato-router/) 整个目录连同 `references/` 安装到 Agent 的技能目录，按宿主要求重新加载。打开要处理的项目，用宿主显示的命令名提问，无需运行 Python。
+假设你刚修完课程复制功能，拿不准该让助手审查代码，还是再测一遍。直接告诉 Router 你的顾虑。
 
-> /potato-router 我想重构这个项目，但不知道先动哪块。结合最近改动和测试，帮我选一个入口。先别改代码。
-
-Router 会在可读范围内查看相关代码、CLAUDE.md、README 和近期提交，告诉你**推荐哪一个、为什么、怎么开始**。没有项目也可以直接描述处境。它会标明能否直接用，只推荐，不自动安装或执行。只想用现成工具时加一句「只在已装技能里选」。
-
-假设你已配置 Matt 的工程技能，准备做课程复制功能。
-
-> /potato-router 规格 #120 已确认，得分几次交付，还没拆任务，下一步用什么？
-
-**推荐 Matt Pocock 的 `/to-tickets`。** 规格已经写好，还缺可以逐项验收的任务和它们之间的依赖。先核对工单位置，再把下面这句发给 Agent。
-
-> /to-tickets 按规格 #120 把课程复制拆成可以独立演示的任务。每张写出验收条件、前置依赖和验证方法，等我核对后再发布。
-
-如果已经有一张就绪票，本轮只做这一张，推荐会变为 `/implement`。示例中的 #120 是教学用编号。
-
-## Matt Pocock 的开发流程
-
-| 你想弄清什么 | 从哪里读起 |
-| --- | --- |
-| 哪些决定要先问，什么时候可以直接实现？ | [从草稿试读链接看完整工作流](skills/potato-router/references/matt-workflow.md) |
-| 已有方案、规格或任务票，到底从哪一步开始？ | [按开发场景选入口](skills/potato-router/references/matt-guide.md) |
-| 真实项目如何从规格走到提交，为什么测试通过仍会漏掉故障？ | [Course Video Manager 的课程复制案例](skills/potato-router/references/matt-course-video-manager.md) |
-
-这三篇是 Potato Skills 的中文解读，保留原作链接和适用条件。Matt 的技能和 Lauren 的 pstack 需要单独安装。安装 Router 就能查看指南。
-
-## 选一个入口
-
-- **明确调用**　需要拓展词汇、提升专业深度、挑战目标或审计规则时，主动发送对应命令。例如 `/potato-reframe 从这份搜索失败记录出发，帮我把需求讲准确`。
-- **按需协作**　先看用户卡在哪一步。已有清楚指令就直接做。只有不知道选哪个技能时才需要 router。
-- **工程原则**　修根因、查实物和删冗余可随任务自然落实。需要专项分析时再调用对应技能。例如交付 CSV 时本就要检查行数和顺序，无需等待用户输入 verify。
-
-## 16 个技能
-
-| 技能 | 适用场景 | 来源 | 调用方式 |
-| --- | --- | --- | --- |
-| [`/potato-reframe`](skills/potato-reframe/SKILL.md) | 辨别问题，教 8–12 个术语，向 2–3 个领域借词后重写需求 | 原版翻译 | 明确调用 |
-| [`/potato-sharpen`](skills/potato-sharpen/SKILL.md) | 用专家四问深化要求，分清可实验的选择与人的偏好 | 原版翻译 | 明确调用 |
-| [`/potato-delusional`](skills/potato-delusional/SKILL.md) | 提出足以改变做法的大胆挑战，给出约束和验证方法 | 社区扩展 | 明确调用 |
-| [`/potato-no-prose`](skills/potato-no-prose/SKILL.md) | 把规则转成检查，仅对需要比较的剩余文字做盲测 | 方法提炼 | 明确调用 |
-| [`/potato-router`](skills/potato-router/SKILL.md) | 结合项目约定、工作阶段和可用技能，推荐一个入口并给出中文开场话 | 项目原创 | 按需协作 |
-| [`/potato-interview`](skills/potato-interview/SKILL.md) | 目标模糊时逐个提问，直到用户认可目标或要求收尾 | 方法提炼 | 按需协作 |
-| [`/potato-restate`](skills/potato-restate/SKILL.md) | 用自己的话复述问题，接管流程前核对做法 | 方法提炼 | 按需协作 |
-| [`/potato-blindspots`](skills/potato-blindspots/SKILL.md) | 自动化前查漏，拿真实案例推演并修正规则 | 方法提炼 | 按需协作 |
-| [`/potato-plain-first`](skills/potato-plain-first/SKILL.md) | 希望先用现成工具试通一次，再决定是否固化流程 | 方法提炼 | 按需协作 |
-| [`/potato-save-skill`](skills/potato-save-skill/SKILL.md) | 将已经跑顺的流程沉淀为可复用的技能 | 项目原创 | 按需协作 |
-| [`/potato-project-goals`](skills/potato-project-goals/SKILL.md) | 明确项目整体和各子系统如何衡量成功 | 方法提炼 | 按需协作 |
-| [`/potato-design-principles`](skills/potato-design-principles/SKILL.md) | 提炼长期适用的设计原则，用于具体取舍 | 方法提炼 | 按需协作 |
-| [`/potato-empirical-research`](skills/potato-empirical-research/SKILL.md) | 结合原则和已有技能，用实证检验新想法 | 方法提炼 | 按需协作 |
-| [`/potato-no-patch`](skills/potato-no-patch/SKILL.md) | 定位首个错误决策，排查同类路径后做最小充分修复 | 方法提炼 | 工程原则 |
-| [`/potato-verify`](skills/potato-verify/SKILL.md) | 逐项核验真实交付物，列出失败和未验证项 | 方法提炼 | 工程原则 |
-| [`/potato-simplify`](skills/potato-simplify/SKILL.md) | 优先删除有证据表明多余的复杂度，说明代价 | 方法提炼 | 工程原则 |
-
-## 怎么组合
-
-普通问词如「页面滚动时一直贴在顶部叫什么」直接回答即可。显式调用 reframe 则按原方法完整展开。四个主动技能写入了 `disable-model-invocation: true`，同时在描述里注明边界。宿主能否强制执行该字段及命令前缀，以实际安装环境为准。
-
-同一对话沿用已确认的上下文。跨会话时只交接有内容的字段，后续以用户最新纠正为准。不会自动读写外部记忆或启动其他技能。
-
-```yaml
-goal: 去掉订单文件中完全相同的重复行
-constraints: 保留表头和第一次出现的顺序
-decisions: 不按订单号合并不同金额
-assumptions: 输入为 UTF-8
-acceptance: 6 行数据应保留 4 行，逐列核对
-evidence: bench/tasks/files/plain-first-t1/orders.csv
-open_questions: []
+```text
+/potato-router 我修好了课程复制，测试都过了。
+我想确认用户打开副本后还能看到原来的视频。该用哪个技能？先别改代码。
 ```
 
-以仓库这份 CSV 为例，先用 plain-first 去重，再交给 verify 对照原文件验证。若输出顺序为 1001、1003、1002、1004，条数正确但顺序不通过。重复使用且流程稳定后，再按需用 save-skill 保存。
+**Router 的建议示例**
+
+> 推荐 **`/potato-verify`**，按用户的实际操作验收。
+>
+> 弹窗关闭只能说明复制任务已提交。还要等后台完成，打开副本，核对视频有没有跟过来。
+
+如果认同这个建议，就把它给出的开场话发给助手。
+
+```text
+/potato-verify 在隔离环境里，选一门主线为空、草稿里有一个视频的课程。
+从页面发起复制，等任务完成后打开副本，核对视频名称和数量。
+附上证据，没法验证的地方请标明。先别改代码。
+```
+
+这个例子改编自 Matt Pocock 的 [Course Video Manager](skills/potato-router/references/matt-course-video-manager.md#gap)。当时，测试工具替用户选好了草稿分支，真实的后台任务却读到了空主线。
 
 ## 安装
 
-解压技能包，把需要的 `potato-*` 目录放进宿主的技能目录，保留子目录。以下 GitHub 安装方式获取远端版本。
+第一次试用，可以先装负责推荐的 Router 和负责验收的 Verify。
 
-### magpie
+1. [下载技能包](https://github.com/Chee-0806/potato-skills/releases/download/v1.8.0/potato-skills-only-1.8.0.zip)，解压后找到 `potato-router/` 和 `potato-verify/`。
+2. 把这两个文件夹完整放进助手的技能目录（例如 Claude Code 的 `~/.claude/skills/`），保留 `references/`。重新加载后确认能看到这两个技能。
+3. 打开自己的项目，输入 `/potato-router`，接着用中文说你做到了哪一步、还有什么拿不准。命令前缀以助手里显示的为准。
 
-Library → Skills → 从 GitHub 安装，填入：
-
+```text
+/potato-router 我想重构这个项目，但不知道先动哪块。结合最近改动和测试，帮我选一个起点。
 ```
-Chee-0806/potato-skills
-```
 
-勾选需要的 `potato-*` 技能，再在 Library → Skills 里选择要启用的 Agent。
+Router 在权限允许时会查看相关代码、README、CLAUDE.md 和近期提交。它只给建议，**不会替你安装技能或动手改项目**。如果推荐的是尚未安装的专家原作，它会给出来源和使用前提。想沿用现有工具，就加一句「只从已装技能里选」。
 
-### Claude Code
+<details>
+<summary>其他安装方式（Claude Code、skills CLI、Magpie、Git）</summary>
 
-```
+### Claude Code 插件
+
+```text
 /plugin marketplace add Chee-0806/potato-skills
 /plugin install potato-skills@potato-skills
 ```
@@ -108,40 +63,84 @@ Chee-0806/potato-skills
 npx skills add Chee-0806/potato-skills
 ```
 
-### 手动
+### Magpie
+
+在 Library → Skills 中选择从 GitHub 安装，填入 `Chee-0806/potato-skills`，勾选需要的技能并为对应的 Agent 启用。
+
+### 用 Git 获取后手动安装
+
+以下示例只安装 Router 和 Verify。若已有同名技能，先保留自己的修改。
 
 ```bash
 git clone https://github.com/Chee-0806/potato-skills.git
-cp -r potato-skills/skills/* ~/.claude/skills/
+mkdir -p ~/.claude/skills
+cp -R potato-skills/skills/potato-router potato-skills/skills/potato-verify ~/.claude/skills/
 ```
 
-## 怎么验证
+</details>
 
-16 个技能都有对照任务，包括路由推荐。分别测试触发、交付质量和执行成本。[版本验证记录](bench/VALIDATION.md) · [评测说明](bench/README.md) · [社区交叉核对](bench/COMMUNITY.md)
+## 按问题找技能
 
-```bash
-python3 scripts/validate.py
-python3 -m unittest discover -s bench -p 'test_*.py'
-python3 bench/run.py bench --mode smoke
-python3 bench/run.py bench --mode full --repeat 3
-python3 bench/run.py trigger
-```
+包里有 16 个中文技能。知道想解决什么时，可以直接调用对应命令。点开技能名就能看到具体做法、中文提示词和来源。
 
-[旧版对照结果](bench/RESULTS.md) 和 [旧版触发结果](bench/trigger/RESULTS.md) 仅作历史记录。新版修正了权重和判分并更换了部分题目，不应直接比较旧总分。新报告按运行目录保存。
+### 需求还没说清楚
 
-## 反馈与建议
+| 我遇到的问题 | 用哪个技能 | 来源 | 调用方式 |
+| --- | --- | --- | --- |
+| 不知道该从哪个技能开始 | [`/potato-router`](skills/potato-router/SKILL.md) | 项目原创 | 按需协作 |
+| 只有个模糊的想法，希望助手一次问我一个问题 | [`/potato-interview`](skills/potato-interview/SKILL.md) | 方法提炼 | 按需协作 |
+| 知道想要的效果，叫不出专业名称 | [`/potato-reframe`](skills/potato-reframe/SKILL.md) | 原版翻译 | 明确调用 |
+| 已经写了要求，得到的总是泛泛而谈的回答 | [`/potato-sharpen`](skills/potato-sharpen/SKILL.md) | 原版翻译 | 明确调用 |
+| 任务步骤多，想先听助手复述它打算怎么做 | [`/potato-restate`](skills/potato-restate/SKILL.md) | 方法提炼 | 按需协作 |
 
-用着不顺手、技能没触发，或者想加新技能：欢迎[开个 issue](https://github.com/Chee-0806/potato-skills/issues) 说一声，中文就行。
+### 项目需要做决定
 
-## 溯源与致谢
+| 我遇到的问题 | 用哪个技能 | 来源 | 调用方式 |
+| --- | --- | --- | --- |
+| 做了很多功能，怎么判断项目有没有进展？ | [`/potato-project-goals`](skills/potato-project-goals/SKILL.md) | 方法提炼 | 按需协作 |
+| 速度和准确性总有冲突，以后优先保哪个？ | [`/potato-design-principles`](skills/potato-design-principles/SKILL.md) | 方法提炼 | 按需协作 |
+| 这个新需求值得做吗？用什么证据判断？ | [`/potato-empirical-research`](skills/potato-empirical-research/SKILL.md) | 方法提炼 | 按需协作 |
+| 如果目标提高一个数量级，做法会怎么变？ | [`/potato-delusional`](skills/potato-delusional/SKILL.md) | 社区扩展 | 明确调用 |
 
-- **原版翻译** 保留上游工作流程，中文示例由本项目撰写。见作者的 [reframe 初版](https://github.com/cursor/plugins/pull/1324) 与[歧义辨别补充](https://github.com/cursor/plugins/pull/1326)。
-- **方法提炼** 根据[作者文章](https://x.com/poteto/status/2123159537016533493)、[全文镜像](https://nitter.cf/poteto/article/2123159537016533493)或已合并的 pstack 技能进行改编。独立命令与本地工具属于项目实现。
-- **社区扩展** 以作者的方法为起点，吸收社区设计。见 [delusional 提案 #1376](https://github.com/cursor/plugins/issues/1376)，不把提案等同上游实现。
-- **项目原创** 由本项目设计工作流、模板或跨包推荐逻辑。相关灵感在相应技能末尾标明。
+### 已经动手，想检查结果
 
-每个「可复制提示词」都是本项目的使用示例。具体出处和取舍见[方法对照](bench/COMMUNITY.md)。
+| 我遇到的问题 | 用哪个技能 | 来源 | 调用方式 |
+| --- | --- | --- | --- |
+| 同一类故障反复出现，每次都在加例外 | [`/potato-no-patch`](skills/potato-no-patch/SKILL.md) | 方法提炼 | 工程原则 |
+| 方案越做越复杂，想知道哪些可以删掉 | [`/potato-simplify`](skills/potato-simplify/SKILL.md) | 方法提炼 | 工程原则 |
+| 助手说做完了，我想逐项核对实际结果 | [`/potato-verify`](skills/potato-verify/SKILL.md) | 方法提炼 | 工程原则 |
 
-## License
+### 想把重复工作交给 AI
 
-[MIT](LICENSE)
+| 我遇到的问题 | 用哪个技能 | 来源 | 调用方式 |
+| --- | --- | --- | --- |
+| 还没跑通过，想先用手头的工具试一次 | [`/potato-plain-first`](skills/potato-plain-first/SKILL.md) | 方法提炼 | 按需协作 |
+| 准备交给 AI，但很多判断标准只在我脑子里 | [`/potato-blindspots`](skills/potato-blindspots/SKILL.md) | 方法提炼 | 按需协作 |
+| 规则文档越写越长，助手还在犯同样的错 | [`/potato-no-prose`](skills/potato-no-prose/SKILL.md) | 方法提炼 | 明确调用 |
+| 这次配合得很好，想把做法存成技能 | [`/potato-save-skill`](skills/potato-save-skill/SKILL.md) | 项目原创 | 按需协作 |
+
+「明确调用」需要你主动输入命令。「按需协作」可以由助手根据需求选用。「工程原则」也适用于日常开发，想专项检查时可以直接调用。
+
+## 读专家工作流
+
+### Lauren Tan（土豆姐，[@poteto](https://x.com/poteto)）
+
+什么时候应该让 AI 先采访你？交给它独立处理之前，还得说清哪些判断？从 [Lauren 的文章](https://x.com/poteto/status/2123159537016533493) 和 [pstack](https://github.com/cursor/plugins/tree/aa9d1dfec8a1e0a24e6cd71fb4f85d8ce66e75cb/pstack) 可以看到这些做法的出处。[方法对照](bench/COMMUNITY.md) 说明了哪些内容来自原作、哪些是社区扩展或 Potato 自己的设计。
+
+### Matt Pocock
+
+同样是开发课程复制功能，如果你已经写好规格，要分几次交付，先用 `/to-tickets` 拆出能单独验收的任务。如果手里已经有一张可以开工的任务票，想一次只做这一张，可以从 `/implement` 开始。
+
+| 想了解什么 | 中文解读 |
+| --- | --- |
+| 一句模糊的需求怎样变成能验收的代码？ | [从草稿试读链接看完整开发流程](skills/potato-router/references/matt-workflow.md) |
+| 有了规格，还要不要追问？什么时候拆任务？ | [根据手头的材料选下一步](skills/potato-router/references/matt-guide.md) |
+| 开头那个复制故障，为什么测试没发现？ | [从课程复制的规格、任务票追到代码和测试](skills/potato-router/references/matt-course-video-manager.md) |
+
+三篇文章随 Router 一起提供，也可以直接在线阅读。要调用专家的原版命令，请分别查看 [Matt 的安装说明](https://github.com/mattpocock/skills/blob/558baad362af1352fb24c7998d758ba15ed8d581/README.md#installation-30-second-setup) 和 [pstack 的安装说明](https://github.com/cursor/plugins/tree/aa9d1dfec8a1e0a24e6cd71fb4f85d8ce66e75cb/pstack#install)。
+
+## 验证与反馈
+
+想知道推荐是否靠谱，可以看 [Router 的 7 个对照场景](bench/tasks/potato-router.json) 和 [版本验证记录](bench/VALIDATION.md)。如果推荐不合适，欢迎[告诉我们](https://github.com/Chee-0806/potato-skills/issues/new/choose)你当时怎么问、手里有什么材料、为什么用不上那条建议。请先去掉敏感信息。
+
+[发布记录](https://github.com/Chee-0806/potato-skills/releases) · [评测方法](bench/README.md) · [参与贡献](CONTRIBUTING.md) · [MIT 许可证](LICENSE)
