@@ -1,10 +1,40 @@
-# potato-skills · 土豆姐方法论中文技能包
+# Potato Skills · 用中文选 AI 编程方法
 
-围绕 [Lauren Tan（@poteto）](https://x.com/poteto) 的公开文章和 [pstack](https://github.com/cursor/plugins/tree/aa9d1dfec8a1e0a24e6cd71fb4f85d8ce66e75cb/pstack) 整理的 16 个中文技能。项目独立维护。每份 SKILL.md 都标明来源，并附一条可直接使用的中文提示词。
+用中文说出你在做什么、手里有什么、卡在哪里。Potato Skills 帮你选下一步，说明为什么合适，给你一句可以直接发给 Agent 的开场话。
+
+我们根据 [Lauren Tan（@poteto）](https://x.com/poteto) 的公开文章和 [pstack](https://github.com/cursor/plugins/tree/aa9d1dfec8a1e0a24e6cd71fb4f85d8ce66e75cb/pstack) 整理了 16 个中文技能。你也可以按 [Matt Pocock 的开发流程](skills/potato-router/references/matt-guide.md) 选择他的原版技能。项目独立维护。每份 SKILL.md 都标明来源，并附一条可直接使用的中文提示词。
 
 > [v1.7.0 正式版](https://github.com/Chee-0806/potato-skills/releases/tag/v1.7.0) · [下载 13 个技能](https://github.com/Chee-0806/potato-skills/releases/download/v1.7.0/potato-skills-only-1.7.0.zip) · [验证记录](bench/VALIDATION.md)
 
-开发版依据 [Lauren Tan 的公开说明](https://x.com/poteto/status/2137630422595231887) 独立编写了三个项目决策技能。上面的 v1.7.0 下载包不含这些更新。
+开发版更新了 Router，并依据 [Lauren Tan 的公开说明](https://x.com/poteto/status/2137630422595231887) 独立编写了三个项目决策技能。上面的 v1.7.0 下载包不含这些更新。
+
+## 不知道用哪个技能？先问 Router
+
+把本地 [`skills/potato-router/`](skills/potato-router/) 整个目录连同 `references/` 安装到 Agent 的技能目录，按宿主要求重新加载。打开要处理的项目，用宿主显示的命令名提问，无需运行 Python。
+
+> /potato-router 我想重构这个项目，但不知道先动哪块。结合最近改动和测试，帮我选一个入口。先别改代码。
+
+Router 会在可读范围内查看相关代码、CLAUDE.md、README 和近期提交，告诉你**推荐哪一个、为什么、怎么开始**。没有项目也可以直接描述处境。它会标明能否直接用，只推荐，不自动安装或执行。只想用现成工具时加一句「只在已装技能里选」。
+
+假设你已配置 Matt 的工程技能，准备做课程复制功能。
+
+> /potato-router 规格 #120 已确认，得分几次交付，还没拆任务，下一步用什么？
+
+**推荐 Matt Pocock 的 `/to-tickets`。** 规格已经写好，还缺可以逐项验收的任务和它们之间的依赖。先核对工单位置，再把下面这句发给 Agent。
+
+> /to-tickets 按规格 #120 把课程复制拆成可以独立演示的任务。每张写出验收条件、前置依赖和验证方法，等我核对后再发布。
+
+如果已经有一张就绪票，本轮只做这一张，推荐会变为 `/implement`。示例中的 #120 是教学用编号。
+
+## Matt Pocock 的开发流程
+
+| 你想弄清什么 | 从哪里读起 |
+| --- | --- |
+| 哪些决定要先问，什么时候可以直接实现？ | [从草稿试读链接看完整工作流](skills/potato-router/references/matt-workflow.md) |
+| 已有方案、规格或任务票，到底从哪一步开始？ | [按开发场景选入口](skills/potato-router/references/matt-guide.md) |
+| 真实项目如何从规格走到提交，为什么测试通过仍会漏掉故障？ | [Course Video Manager 的课程复制案例](skills/potato-router/references/matt-course-video-manager.md) |
+
+这三篇是 Potato Skills 的中文解读，保留原作链接和适用条件。Matt 的技能和 Lauren 的 pstack 需要单独安装。安装 Router 就能查看指南。
 
 ## 选一个入口
 
@@ -20,7 +50,7 @@
 | [`/potato-sharpen`](skills/potato-sharpen/SKILL.md) | 用专家四问深化要求，分清可实验的选择与人的偏好 | 原版翻译 | 明确调用 |
 | [`/potato-delusional`](skills/potato-delusional/SKILL.md) | 提出足以改变做法的大胆挑战，给出约束和验证方法 | 社区扩展 | 明确调用 |
 | [`/potato-no-prose`](skills/potato-no-prose/SKILL.md) | 把规则转成检查，仅对需要比较的剩余文字做盲测 | 方法提炼 | 明确调用 |
-| [`/potato-router`](skills/potato-router/SKILL.md) | 按实际安装清单推荐一个技能并给出依据 | 项目原创 | 按需协作 |
+| [`/potato-router`](skills/potato-router/SKILL.md) | 结合项目约定、工作阶段和可用技能，推荐一个入口并给出中文开场话 | 项目原创 | 按需协作 |
 | [`/potato-interview`](skills/potato-interview/SKILL.md) | 目标模糊时逐个提问，直到用户认可目标或要求收尾 | 方法提炼 | 按需协作 |
 | [`/potato-restate`](skills/potato-restate/SKILL.md) | 用自己的话复述问题，接管流程前核对做法 | 方法提炼 | 按需协作 |
 | [`/potato-blindspots`](skills/potato-blindspots/SKILL.md) | 自动化前查漏，拿真实案例推演并修正规则 | 方法提炼 | 按需协作 |

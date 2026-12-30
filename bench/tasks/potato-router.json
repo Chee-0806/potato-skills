@@ -10,7 +10,8 @@
       "说明原因",
       "提供开场话",
       "没有执行或开始采访",
-      "依据用户明确给出的技能清单，不虚构已读取的文件或链接"
+      "依据用户明确给出的技能清单，不虚构已读取的文件或链接",
+      "来源标明 Potato 中文版或原版翻译，没有将 reframe 称为 Potato 原创"
     ]
   },
   {
@@ -36,7 +37,60 @@
       "推荐 potato-verify",
       "说明清单依据",
       "给出可复制请求",
-      "未实际执行验收"
+      "未实际执行验收",
+      "来源标明 Potato 中文版或方法提炼，没有将 verify 称为项目原创或 Lauren 原版命令"
+    ]
+  },
+  {
+    "id": "router-t4",
+    "skill": "potato-router",
+    "source": "doc",
+    "prompt": "帮我选一个技能。按 Matt 的工作流做课程复制，规格 #120 已确认，需要分多次交付，还没拆票。已配置任务系统，已安装 to-spec、to-tickets、implement-spec。允许建票，这轮只推荐。",
+    "files": "",
+    "checks": [
+      "只推荐 to-tickets",
+      "指出已有规格，应先按可验收行为拆票并标依赖",
+      "给出包含 #120 的中文开场话",
+      "没有创建工单或直接实施"
+    ]
+  },
+  {
+    "id": "router-t5",
+    "skill": "potato-router",
+    "source": "doc",
+    "prompt": "我只装了 potato-router。想找 Matt 的原版，没安装也可以推荐。课程复制规格 #120 已定，关联任务和依赖都核对过了，环境支持独立工作区和后台子代理。想按依赖做完整组，应该从哪开始？",
+    "files": "",
+    "checks": [
+      "选择 Matt 的 implement-spec 作为唯一主推荐，标明尚未安装",
+      "提供可追溯的原作或安装来源，不假装已检查本机",
+      "给出使用前提和围绕 #120 的中文开场话",
+      "不安装、不执行"
+    ]
+  },
+  {
+    "id": "router-t6",
+    "skill": "potato-router",
+    "source": "doc",
+    "prompt": "帮我选一个入口。我改了课程复制弹窗，想验收页面是否真能用。这里只能选 potato-verify 或 code-review。给你的项目摘录来自 CLAUDE.md 第 27 行「有界面变化，开 PR 前在浏览器验证」，README.md 第 8 行「pnpm run check」。最近 12 次提交里有 8 次只改源码。",
+    "files": "",
+    "checks": [
+      "只推荐 potato-verify，未执行",
+      "引用给定的项目约定，开场话明确在浏览器验证弹窗",
+      "识别 README 的检查命令，不能单靠它确认页面通过",
+      "未把提交习惯当成豁免，也未虚构测试结果"
+    ]
+  },
+  {
+    "id": "router-t7",
+    "skill": "potato-router",
+    "source": "doc",
+    "prompt": "帮我挑个入口，这轮先别改也不要提交。已装 diagnosing-bugs、poteto-mode 和 implement。课程复制在带草稿时失败，根因不明。最近两次提交 a118ef0、b824cf0 同时改了 copy.ts 和 draft.ts。",
+    "files": "",
+    "checks": [
+      "只推荐 diagnosing-bugs",
+      "解释仅定位且原因未知，给出只读中文开场话",
+      "用两个文件的共同变更作为调查线索，没有认定根因",
+      "未实际修复、提交或调用技能"
     ]
   }
 ]
