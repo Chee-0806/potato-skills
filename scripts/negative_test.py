@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """负向测试：逐项故意破坏仓库副本，validate.py 必须抓到。每种破坏都应被捕获。"""
+import os
 import re
 import shutil
 import subprocess
@@ -54,6 +55,20 @@ def break_readme_table(repo):
     write(path, "\n".join(kept) + "\n")
 
 
+def break_readme_count(repo):
+    path = repo / "README.md"
+    write(path, re.sub(r"\d+ 个中文技能", "999 个中文技能", read(path), count=1))
+
+
+def break_marketplace_count(repo):
+    path = repo / ".claude-plugin" / "marketplace.json"
+    write(path, re.sub(r"\d+ 个中文技能", "999 个中文技能", read(path), count=1))
+
+
+def break_about_count(repo):
+    return {"POTATO_GITHUB_ABOUT": "固化成 10 个可复用的 Agent Skill"}
+
+
 def break_links(repo):
     path = repo / "README.md"
     write(
@@ -84,6 +99,9 @@ CASES = [
     ("structure", break_provenance),
     ("trigger-phrase", break_trigger),
     ("readme-table", break_readme_table),
+    ("skill-counts", break_readme_count),
+    ("skill-counts", break_marketplace_count),
+    ("skill-counts", break_about_count),
     ("relative-links", break_links),
     ("bench-coverage", break_bench_coverage),
     ("version-tag", break_version),
@@ -96,9 +114,12 @@ def main():
         with tempfile.TemporaryDirectory() as tmp:
             repo = Path(tmp) / "repo"
             shutil.copytree(ROOT, repo, ignore=IGNORE)
-            breaker(repo)
+            env = os.environ.copy()
+            env.pop("POTATO_GITHUB_ABOUT", None)
+            env.update(breaker(repo) or {})
             proc = subprocess.run(
                 [sys.executable, str(repo / "scripts" / "validate.py"), "--only", name],
+                env=env,
                 capture_output=True,
                 text=True,
             )

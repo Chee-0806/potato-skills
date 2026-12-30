@@ -6,6 +6,7 @@
   structure        每个 SKILL.md 含做法、可复制提示词、来源，手动技能有调用标记
   trigger-phrase   description 含「/potato-<name>」触发短语
   readme-table     README 能力表与 skills/ 目录一一对应
+  skill-counts     首页、插件市场和传入的 GitHub About 中的技能总数与目录一致
   relative-links   README 与 SKILL.md 中的相对链接目标存在
   bench-coverage   bench 任务与触发用例数量达标
   version-tag      发布标签与清单一致，开发版允许领先最近的标签
@@ -92,6 +93,32 @@ def check_readme_table():
         errors.append(f"README.md: skill {missing!r} missing from ability table")
     for extra in sorted(linked - actual):
         errors.append(f"README.md: table lists {extra!r} but its SKILL.md is missing")
+    return errors
+
+
+def check_skill_counts():
+    """核对公开介绍中的技能总数，不检查历史评测记录。"""
+    try:
+        manifest = json.loads(read(ROOT / ".claude-plugin" / "marketplace.json"))
+        description = manifest["plugins"][0]["description"]
+    except (KeyError, IndexError, TypeError, json.JSONDecodeError) as exc:
+        return [f"marketplace.json invalid: {exc}"]
+    sources = {
+        "README.md": re.sub(r"```.*?```", "", read(ROOT / "README.md"), flags=re.S),
+        "marketplace.json": description,
+    }
+    if "POTATO_GITHUB_ABOUT" in os.environ:
+        sources["GitHub About"] = os.environ["POTATO_GITHUB_ABOUT"]
+    expected = len(skill_files())
+    errors = []
+    pattern = r"(\d+)\s*个\s*(?:可复用的\s*)?(?:中文\s*)?(?:技能|Agent\s*Skills?|Skills?)"
+    for source, text in sources.items():
+        if not isinstance(text, str) or not text.strip():
+            errors.append(f"{source}: empty description")
+            continue
+        for count in re.findall(pattern, text, re.I):
+            if int(count) != expected:
+                errors.append(f"{source}: says {count} skills, found {expected} in skills/")
     return errors
 
 
@@ -218,6 +245,7 @@ CHECKS = {
     "structure": check_structure,
     "trigger-phrase": check_trigger_phrase,
     "readme-table": check_readme_table,
+    "skill-counts": check_skill_counts,
     "relative-links": check_relative_links,
     "bench-coverage": check_bench_coverage,
     "version-tag": check_version_tag,

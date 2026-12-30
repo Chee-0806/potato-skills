@@ -10,7 +10,7 @@ python3 scripts/negative_test.py  # 负向测试必须全过
 python3 -m unittest discover -s bench -p 'test_*.py'
 ```
 
-改动了 description 或新增技能时，再跑触发测试（需要模型调用）：
+改动了 SKILL.md 的 description 或新增技能时，再跑触发测试（需要模型调用）：
 
 ```bash
 python3 bench/run.py trigger
@@ -25,6 +25,16 @@ python3 bench/run.py trigger
 5. 补齐 `bench/tasks/potato-<name>.json` 和 `bench/trigger/cases.json`，跑
    `python3 scripts/validate.py --only bench-coverage` 直到通过；数量门槛以该检查为准。
 6. `marketplace.json` 升 minor 版本，README 顶部数字同步。开发分支允许清单领先最近标签一个 minor。发布时标签必须与清单完全一致。
+
+## 发布前核对
+
+- 核对 README 的安装示例、技能索引和版本下载链接。方法来源有变化时，更新 [方法对照](bench/COMMUNITY.md)，保留历史评测的版本和原始数字。
+- 核对 `.claude-plugin/marketplace.json` 和 GitHub 仓库首页的 About。About 由 GitHub 单独保存，推送 README 不会更新它。发布标签前可在已登录 GitHub CLI 的仓库中执行以下检查。
+
+```bash
+about=$(gh repo view --json description --jq .description) &&
+  POTATO_GITHUB_ABOUT="$about" python3 scripts/validate.py --only skill-counts
+```
 
 ## 改技能内容
 

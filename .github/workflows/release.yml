@@ -16,8 +16,12 @@ jobs:
         with:
           fetch-depth: 0
       - name: Verify release metadata and offline tests
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
-          python3 scripts/validate.py
+          about=$(gh api "repos/$GITHUB_REPOSITORY" --jq '.description // ""')
+          unset GH_TOKEN
+          POTATO_GITHUB_ABOUT="$about" python3 scripts/validate.py
           python3 -m unittest discover -s bench -p 'test_*.py'
       - name: Create GitHub release
         env:
