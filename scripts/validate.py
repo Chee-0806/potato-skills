@@ -7,7 +7,7 @@
   trigger-phrase   description 含「/potato-<name>」触发短语
   readme-table     README 能力表与 skills/ 目录一一对应
   skill-counts     首页、插件市场和传入的 GitHub About 中的技能总数与目录一致
-  relative-links   README 与 SKILL.md 中的相对链接目标存在
+  relative-links   文档中的相对链接、标题和显式锚点可达
   bench-coverage   bench 任务与触发用例数量达标
   version-tag      发布标签与清单一致，开发版允许领先最近的标签
 """
@@ -18,6 +18,7 @@ import re
 import subprocess
 import sys
 from pathlib import Path
+from urllib.parse import unquote
 
 ROOT = Path(__file__).resolve().parent.parent
 SKILLS = ROOT / "skills"
@@ -101,11 +102,13 @@ def check_skill_counts():
     try:
         manifest = json.loads(read(ROOT / ".claude-plugin" / "marketplace.json"))
         description = manifest["plugins"][0]["description"]
+        market_description = manifest["metadata"]["description"]
     except (KeyError, IndexError, TypeError, json.JSONDecodeError) as exc:
         return [f"marketplace.json invalid: {exc}"]
     sources = {
         "README.md": re.sub(r"```.*?```", "", read(ROOT / "README.md"), flags=re.S),
-        "marketplace.json": description,
+        "marketplace.json plugin": description,
+        "marketplace.json metadata": market_description,
     }
     if "POTATO_GITHUB_ABOUT" in os.environ:
         sources["GitHub About"] = os.environ["POTATO_GITHUB_ABOUT"]
@@ -122,19 +125,37 @@ def check_skill_counts():
     return errors
 
 
+def documentation_files():
+    # 评测输入可能故意写错路径，运行产物也不属于项目文档。
+    for folder in (ROOT, ROOT / ".github", ROOT / "bench", ROOT / "bench/trigger"):
+        yield from folder.glob("*.md")
+    yield from SKILLS.rglob("*.md")
+
+
+def markdown_anchors(text):
+    """覆盖仓库当前使用的独立 HTML 锚点及普通 Markdown 标题。"""
+    anchors = set(re.findall(r"""<a\s+(?:id|name)=["']([^"']+)["']""", text, re.I))
+    for title in re.findall(r"^#{1,6}[ \t]+(.+)$", text, re.M):
+        slug = re.sub(r"[^\w -]", "", title.strip().lower()).replace(" ", "-")
+        anchors.add(slug)
+    return anchors
+
+
 def check_relative_links():
     errors = []
-    for path in [ROOT / "README.md", *skill_files()]:
-        for target in re.findall(r"\]\(([^)\s]+)\)", read(path)):
-            if target.startswith(("http://", "https://", "#", "mailto:")):
+    docs = {path: re.sub(r"```.*?```", "", read(path), flags=re.S)
+            for path in documentation_files()}
+    anchors = {path: markdown_anchors(text) for path, text in docs.items()}
+    for path, text in docs.items():
+        for target in re.findall(r"\]\(([^)\s]+)\)", text):
+            if target.startswith(("http://", "https://", "mailto:")):
                 continue
-            relative = target.split("#")[0]
-            if not relative:
-                continue
-            if not (path.parent / relative).resolve().exists() and not (
-                ROOT / relative
-            ).resolve().exists():
+            relative, _, fragment = target.partition("#")
+            dest = (path.parent / unquote(relative)).resolve() if relative else path
+            if not dest.exists():
                 errors.append(f"{path.relative_to(ROOT)}: broken link {target!r}")
+            elif fragment and dest in anchors and unquote(fragment) not in anchors[dest]:
+                errors.append(f"{path.relative_to(ROOT)}: missing anchor {target!r}")
     return errors
 
 

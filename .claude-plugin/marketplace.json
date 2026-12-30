@@ -3,6 +3,9 @@
   "owner": {
     "name": "Chee-0806"
   },
+  "metadata": {
+    "description": "用中文选用 AI 编程技能，了解 Lauren Tan 的协作方法和 Matt Pocock 的开发流程。"
+  },
   "plugins": [
     {
       "name": "potato-skills",

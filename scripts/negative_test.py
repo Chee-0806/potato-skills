@@ -65,6 +65,11 @@ def break_marketplace_count(repo):
     write(path, re.sub(r"\d+ 个中文技能", "999 个中文技能", read(path), count=1))
 
 
+def break_marketplace_intro(repo):
+    path = repo / ".claude-plugin" / "marketplace.json"
+    write(path, read(path).replace('"metadata":', '"missing":', 1))
+
+
 def break_about_count(repo):
     return {"POTATO_GITHUB_ABOUT": "固化成 10 个可复用的 Agent Skill"}
 
@@ -77,6 +82,17 @@ def break_links(repo):
             "skills/potato-restate/SKILL.md", "skills/potato-does-not-exist/SKILL.md"
         ),
     )
+
+
+def break_guide_anchor(repo):
+    path = repo / "skills/potato-router/references/matt-guide.md"
+    write(path, read(path) + "\n[失效章节](matt-workflow.md#missing-section)\n")
+
+
+def break_bench_link(repo):
+    path = repo / "bench/README.md"
+    # 根目录有 LICENSE，当前文档目录没有。
+    write(path, read(path) + "\n[错误的相对路径](LICENSE)\n")
 
 
 def break_version(repo):
@@ -101,8 +117,11 @@ CASES = [
     ("readme-table", break_readme_table),
     ("skill-counts", break_readme_count),
     ("skill-counts", break_marketplace_count),
+    ("skill-counts", break_marketplace_intro),
     ("skill-counts", break_about_count),
     ("relative-links", break_links),
+    ("relative-links", break_guide_anchor),
+    ("relative-links", break_bench_link),
     ("bench-coverage", break_bench_coverage),
     ("version-tag", break_version),
 ]
