@@ -1,6 +1,6 @@
 # 版本验证记录
 
-## 主分支 · Compound Engineering 推荐（2026-12-30）
+## v1.9.0 · Compound Engineering 推荐（2026-12-30）
 
 [独立会话实验](ce-history.md)检验的是历史记录能否改变开发计划。下面单独检验 Router 能否正确选入口，两个实验不能混为一谈。
 

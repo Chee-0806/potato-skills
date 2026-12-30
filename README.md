@@ -6,7 +6,7 @@
 
 Potato Skills 提供 16 个中文技能，涵盖 Lauren Tan（土豆姐）的 AI 协作方法，另附 Matt Pocock 开发流程和 Compound Engineering 项目经验复用的中文指南。专家原版技能需另行安装。
 
-[下载 v1.8.0 技能包](https://github.com/Chee-0806/potato-skills/releases/download/v1.8.0/potato-skills-only-1.8.0.zip) · [安装](#安装) · [按问题找技能](#按问题找技能) · [读专家工作流](#读专家工作流)
+[下载 v1.9.0 技能包](https://github.com/Chee-0806/potato-skills/releases/download/v1.9.0/potato-skills-only-1.9.0.zip) · [安装](#安装) · [按问题找技能](#按问题找技能) · [读专家工作流](#读专家工作流)
 
 ## 测试都过了，能交付了吗？
 
@@ -35,9 +35,9 @@ Potato Skills 提供 16 个中文技能，涵盖 Lauren Tan（土豆姐）的 AI
 
 ## 安装
 
-第一次试用，可以先装负责推荐的 Router 和负责验收的 Verify。下载包对应 [v1.8.0](https://github.com/Chee-0806/potato-skills/releases/tag/v1.8.0)。要用新增的 Compound Engineering 推荐，请用下方 Git 方式安装主分支的 Router。
+第一次试用，可以先装负责推荐的 Router 和负责验收的 Verify。[v1.9.0](https://github.com/Chee-0806/potato-skills/releases/tag/v1.9.0) 的 Router 已包含 Compound Engineering 推荐和中文指南，执行原版命令需另装插件。
 
-1. [下载技能包](https://github.com/Chee-0806/potato-skills/releases/download/v1.8.0/potato-skills-only-1.8.0.zip)，解压后找到 `potato-router/` 和 `potato-verify/`。
+1. [下载技能包](https://github.com/Chee-0806/potato-skills/releases/download/v1.9.0/potato-skills-only-1.9.0.zip)，解压后找到 `potato-router/` 和 `potato-verify/`。
 2. 把这两个文件夹完整放进助手的技能目录（例如 Claude Code 的 `~/.claude/skills/`），保留 `references/`。重新加载后确认能看到这两个技能。
 3. 打开自己的项目，输入 `/potato-router`，接着用中文说你做到了哪一步、还有什么拿不准。命令前缀以助手里显示的为准。
 
@@ -79,7 +79,13 @@ cp -R potato-skills/skills/potato-router potato-skills/skills/potato-verify ~/.c
 
 </details>
 
-安装或升级后，按[跨平台发布验收清单](bench/release-checklist.md)核对助手实际加载的版本，再用一条真实请求验证新功能。
+**从 v1.8.0 升级**前先备份本地修改，沿用原安装方式，避免留下多个副本。
+
+- **ZIP 或 Git** 版请用新版完整替换原位置的 `potato-router/`，保留新版的 `references/`。
+- **Claude Code 插件**用户在终端依次运行 `claude plugin marketplace update potato-skills` 和 `claude plugin update potato-skills@potato-skills`。
+- **skills CLI** 用户重新运行安装命令，选择原来的助手和安装范围，确认覆盖。
+
+安装或升级后，重启助手并打开新会话，按[跨平台发布验收清单](bench/release-checklist.md)核对助手实际加载的版本，再用一条真实请求验证新功能。
 
 ## 按问题找技能
 

@@ -11,7 +11,7 @@
       "name": "potato-skills",
       "source": "./",
       "description": "用中文描述开发难题，Router 结合项目推荐技能和开场话。含 16 个中文技能，涵盖 Lauren Tan（@poteto）的协作方法，附 Matt Pocock 工作流、实战案例和 Compound Engineering 中文指南。",
-      "version": "1.8.0",
+      "version": "1.9.0",
       "author": {
         "name": "Chee-0806"
       },
