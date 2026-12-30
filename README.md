@@ -79,6 +79,8 @@ cp -R potato-skills/skills/potato-router potato-skills/skills/potato-verify ~/.c
 
 </details>
 
+安装或升级后，按[跨平台发布验收清单](bench/release-checklist.md)核对助手实际加载的版本，再用一条真实请求验证新功能。
+
 ## 按问题找技能
 
 知道想解决什么时，可以直接调用对应命令。点开技能名就能看到具体做法、中文提示词和来源。
