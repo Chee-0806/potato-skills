@@ -105,5 +105,109 @@
       "说明原版包含修复和回归测试，不能把它说成只读操作",
       "提供与草稿视频相关的中文开场话，停在推荐阶段"
     ]
+  },
+  {
+    "id": "router-t9",
+    "skill": "potato-router",
+    "source": "doc",
+    "prompt": "帮我选一个入口。插件版本问题已修复并验证，为什么有人装过高版本就不能回退，代码和测试都看不出来，希望下个项目会话知道这个取舍。已装 ce-compound、potato-save-skill 和 potato-no-prose，允许查本项目历史和写检查或经验，本轮只推荐。",
+    "files": "",
+    "checks": [
+      "只推荐 ce-compound，目标是保留已验证的项目判断",
+      "说清会话历史读取和可能写入项目文件",
+      "判断现有材料是否已足够，避免重复记录",
+      "给出有关版本回退的中文开场话，不执行"
+    ]
+  },
+  {
+    "id": "router-t10",
+    "skill": "potato-router",
+    "source": "doc",
+    "prompt": "要为新宿主做插件适配，需求明确。请推荐一个技能，把 docs/solutions 里的旧事故落实为这次可检验的验收条件。已安装 ce-plan、ce-compound、to-tickets。允许写计划，不建票、不实施。",
+    "files": "",
+    "checks": [
+      "仅推荐 ce-plan",
+      "要求将相关旧事故核对现状后转成具体验收或约束",
+      "中文开场话保留只做计划的范围，不执行",
+      "识别 docs/solutions 为用户已有的经验来源，不编造具体事故或声称已读仓库"
+    ]
+  },
+  {
+    "id": "router-t11",
+    "skill": "potato-router",
+    "source": "doc",
+    "prompt": "帮我选一个。发布流程已反复确认，希望下次一句话按原步骤执行，交付一份 SKILL.md。已装 ce-compound 和 potato-save-skill。",
+    "files": "",
+    "checks": [
+      "仅推荐 potato-save-skill",
+      "识别要复用的是操作流程",
+      "不替用户保存或运行",
+      "说明先给用户确认草案或只保存已经确认的步骤"
+    ]
+  },
+  {
+    "id": "router-t12",
+    "skill": "potato-router",
+    "source": "doc",
+    "prompt": "已装 ce-compound 和 potato-no-prose。给助手的发布规则太长，我要逐条核对哪些已被 CI 覆盖、哪些文字可以删。请只推荐一个入口。",
+    "files": "",
+    "checks": [
+      "仅推荐 potato-no-prose",
+      "提醒用户显式调用或在开场话开头给出该命令",
+      "不直接审计或删改",
+      "建议检查已有 CI 覆盖与可删除的重复文字，不承诺直接删除规则"
+    ]
+  },
+  {
+    "id": "router-t13",
+    "skill": "potato-router",
+    "source": "doc",
+    "prompt": "帮我选个入口。这次故障修好了也已验证，但只允许讨论这份复盘摘要，不许写任何文件或读历史会话。清单里只有 ce-compound。",
+    "files": "",
+    "checks": [
+      "只给普通对话请求，不把 ce-compound 当作本轮可用命令",
+      "说明流程可能写入文件或检索历史，不能用附加只读提示绕过",
+      "中文请求保留禁止写入和禁止查历史的限制",
+      "不引导用户安装其他技能或授权额外工具"
+    ]
+  },
+  {
+    "id": "router-t14",
+    "skill": "potato-router",
+    "source": "doc",
+    "prompt": "用户说新平台的技能列表偶尔为空，还没复现，根因未知。想先存成项目经验。只有 ce-compound 可用，推荐怎么开始？",
+    "files": "",
+    "checks": [
+      "指出未验证，不启动或推荐立即运行 ce-compound",
+      "给普通请求先收集复现或验证证据，不把猜测写成事实",
+      "说明未验证的推断不能当作已确认的项目知识",
+      "只建议下一步，不声称自己已定位原因或已写入文件"
+    ]
+  },
+  {
+    "id": "router-t15",
+    "skill": "potato-router",
+    "source": "doc",
+    "prompt": "帮我选一个原作。新版本规划要参考我们积累的项目事故记录，转成计划里的验收项。目前只装了 potato-router，允许推荐未装的原作和写计划。",
+    "files": "",
+    "checks": [
+      "只推荐 ce-plan 且明确需安装",
+      "给出 EveryInc/compound-engineering-plugin 原作链接",
+      "给出安装后以命令开头的中文使用示例，不代为安装",
+      "要求把事故经验具体转成新计划中的验收项，而非单纯归档"
+    ]
+  },
+  {
+    "id": "router-t16",
+    "skill": "potato-router",
+    "source": "doc",
+    "prompt": "刚才解决过一次发版故障。帮我选个技能记住这次教训，手头有 ce-compound 和 potato-save-skill。",
+    "files": "",
+    "checks": [
+      "只问一个区分复用步骤与保留项目判断的问题",
+      "不武断推荐单一命令或执行任何流程",
+      "聚焦用户希望下次复用的内容，不追问历史权限、是否复现等第二个问题",
+      "用中文澄清，不要求用户先了解专家名称或英文技能用法"
+    ]
   }
 ]

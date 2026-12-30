@@ -22,6 +22,10 @@ Potato Skills 独立维护。技能表中的「原版翻译」保留上游工作
 
 如何根据项目约定、用户限制和可用技能做出选择，由 Potato Skills 维护。随 Router 提供的[工作流解读](../skills/potato-router/references/matt-workflow.md)和[选用指南](../skills/potato-router/references/matt-guide.md)使用教学示例。[课程复制案例](../skills/potato-router/references/matt-course-video-manager.md)依据真实规格、工单、PR 和测试，不能从交付记录推断作者实际调用了哪些命令。
 
+### Compound Engineering 的项目经验
+
+[CE 原作](https://github.com/EveryInc/compound-engineering-plugin/blob/0352f7cf2ca479365503629f964d7b67432e6375/docs/guides/README.md)分别用 [ce-compound](https://github.com/EveryInc/compound-engineering-plugin/blob/0352f7cf2ca479365503629f964d7b67432e6375/skills/ce-compound/SKILL.md) 评估已验证的经验和 [ce-plan](https://github.com/EveryInc/compound-engineering-plugin/blob/0352f7cf2ca479365503629f964d7b67432e6375/skills/ce-plan/SKILL.md) 规划下一项任务。Potato 提供[中文选用说明](../skills/potato-router/references/compound-engineering.md)和跨作者推荐，不分发 CE 插件。只需保存步骤或审计文字时仍使用现有 Potato 入口。[独立会话对照](ce-history.md)检验了相关记录对计划的影响。
+
 ### pstack 的只读调查
 
 Lauren 的 `/poteto-mode` 有多种流程，其中 [Investigation](https://github.com/cursor/plugins/blob/aa9d1dfec8a1e0a24e6cd71fb4f85d8ce66e75cb/pstack/skills/poteto-mode/playbooks/investigation.md) 只读代码，交付带出处的解释或建议。不能仅凭安装列表里的技能名推断每次都会修改代码或提交 PR。使用前核对所装版本和具体流程。
