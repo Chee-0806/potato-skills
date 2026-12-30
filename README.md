@@ -1,8 +1,10 @@
 # potato-skills · 土豆姐方法论中文技能包
 
-围绕 [Lauren Tan（@poteto）](https://x.com/poteto) 的公开文章和 [pstack](https://github.com/cursor/plugins/tree/aa9d1dfec8a1e0a24e6cd71fb4f85d8ce66e75cb/pstack) 整理的 13 个中文技能。项目独立维护。每份 SKILL.md 都标明来源，并附一条可直接使用的中文提示词。
+围绕 [Lauren Tan（@poteto）](https://x.com/poteto) 的公开文章和 [pstack](https://github.com/cursor/plugins/tree/aa9d1dfec8a1e0a24e6cd71fb4f85d8ce66e75cb/pstack) 整理的 16 个中文技能。项目独立维护。每份 SKILL.md 都标明来源，并附一条可直接使用的中文提示词。
 
 > [v1.7.0 正式版](https://github.com/Chee-0806/potato-skills/releases/tag/v1.7.0) · [下载 13 个技能](https://github.com/Chee-0806/potato-skills/releases/download/v1.7.0/potato-skills-only-1.7.0.zip) · [验证记录](bench/VALIDATION.md)
+
+开发版依据 [Lauren Tan 的公开说明](https://x.com/poteto/status/2137630422595231887) 独立编写了三个项目决策技能。上面的 v1.7.0 下载包不含这些更新。
 
 ## 选一个入口
 
@@ -10,7 +12,7 @@
 - **按需协作**　先看用户卡在哪一步。已有清楚指令就直接做。只有不知道选哪个技能时才需要 router。
 - **工程原则**　修根因、查实物和删冗余可随任务自然落实。需要专项分析时再调用对应技能。例如交付 CSV 时本就要检查行数和顺序，无需等待用户输入 verify。
 
-## 13 个技能
+## 16 个技能
 
 | 技能 | 适用场景 | 来源 | 调用方式 |
 | --- | --- | --- | --- |
@@ -24,6 +26,9 @@
 | [`/potato-blindspots`](skills/potato-blindspots/SKILL.md) | 自动化前查漏，拿真实案例推演并修正规则 | 方法提炼 | 按需协作 |
 | [`/potato-plain-first`](skills/potato-plain-first/SKILL.md) | 希望先用现成工具试通一次，再决定是否固化流程 | 方法提炼 | 按需协作 |
 | [`/potato-save-skill`](skills/potato-save-skill/SKILL.md) | 将已经跑顺的流程沉淀为可复用的技能 | 项目原创 | 按需协作 |
+| [`/potato-project-goals`](skills/potato-project-goals/SKILL.md) | 明确项目整体和各子系统如何衡量成功 | 方法提炼 | 按需协作 |
+| [`/potato-design-principles`](skills/potato-design-principles/SKILL.md) | 提炼长期适用的设计原则，用于具体取舍 | 方法提炼 | 按需协作 |
+| [`/potato-empirical-research`](skills/potato-empirical-research/SKILL.md) | 结合原则和已有技能，用实证检验新想法 | 方法提炼 | 按需协作 |
 | [`/potato-no-patch`](skills/potato-no-patch/SKILL.md) | 定位首个错误决策，排查同类路径后做最小充分修复 | 方法提炼 | 工程原则 |
 | [`/potato-verify`](skills/potato-verify/SKILL.md) | 逐项核验真实交付物，列出失败和未验证项 | 方法提炼 | 工程原则 |
 | [`/potato-simplify`](skills/potato-simplify/SKILL.md) | 优先删除有证据表明多余的复杂度，说明代价 | 方法提炼 | 工程原则 |
@@ -58,7 +63,7 @@ Library → Skills → 从 GitHub 安装，填入：
 Chee-0806/potato-skills
 ```
 
-勾选 13 个 `potato-*` 技能，再在 Library → Skills 里选择要启用的 Agent。
+勾选需要的 `potato-*` 技能，再在 Library → Skills 里选择要启用的 Agent。
 
 ### Claude Code
 
@@ -82,7 +87,7 @@ cp -r potato-skills/skills/* ~/.claude/skills/
 
 ## 怎么验证
 
-13 个技能都有对照任务，包括路由推荐。分别测试触发、交付质量和执行成本。[版本验证记录](bench/VALIDATION.md) · [评测说明](bench/README.md) · [社区交叉核对](bench/COMMUNITY.md)
+16 个技能都有对照任务，包括路由推荐。分别测试触发、交付质量和执行成本。[版本验证记录](bench/VALIDATION.md) · [评测说明](bench/README.md) · [社区交叉核对](bench/COMMUNITY.md)
 
 ```bash
 python3 scripts/validate.py

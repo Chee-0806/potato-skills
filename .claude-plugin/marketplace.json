@@ -7,8 +7,8 @@
     {
       "name": "potato-skills",
       "source": "./",
-      "description": "参考 Lauren Tan（@poteto）的公开分享与 pstack，整理 13 个中文技能，逐项标明来源和项目扩展",
-      "version": "1.7.0",
+      "description": "参考 Lauren Tan（@poteto）的公开分享与 pstack，整理 16 个中文技能，逐项标明来源和项目扩展",
+      "version": "1.8.0",
       "author": {
         "name": "Chee-0806"
       },
