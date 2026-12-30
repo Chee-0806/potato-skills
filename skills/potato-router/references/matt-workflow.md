@@ -150,7 +150,7 @@ Matt 通常让追问、规格和拆票留在同一次会话里。等关键决定
 
 **整组执行**　把规格和关联票交给 [`/implement-spec`](https://github.com/mattpocock/skills/blob/558baad362af1352fb24c7998d758ba15ed8d581/skills/engineering/implement-spec/SKILL.md)。协调者先安排 A。A 合入集成分支后，B 和 C 都满足前提，可以在独立的 Git 工作区里分别实现。最后合并结果，审查整个集成分支。若任务本来就得依次做，并行安排也省不掉这些等待。
 
-后一条路依赖宿主能调度子代理并管理分支和工作区。两种实现命令都可能实际改代码、提交或更新工单。只想讨论方案时，先说明停在哪一步。
+后一条路依赖宿主能调度子代理并管理分支和工作区。两种实现命令都会改代码。单票实现会提交，整组实施还会创建工作区和分支，按配置或用户要求可能开草稿 PR。只想讨论方案时，用普通对话核对计划。
 
 ### 看一个能抓到真错误的测试
 
@@ -213,13 +213,15 @@ Matt 通常让追问、规格和拆票留在同一次会话里。等关键决定
 
 [`/triage`](https://github.com/mattpocock/skills/blob/558baad362af1352fb24c7998d758ba15ed8d581/skills/engineering/triage/SKILL.md) 处理别人送来的原始反馈，核实问题、补齐信息、判断下一步归谁。自己用 `/to-tickets` 拆好的可执行任务通常不需要再分流。
 
-[`/diagnosing-bugs`](https://github.com/mattpocock/skills/blob/558baad362af1352fb24c7998d758ba15ed8d581/skills/engineering/diagnosing-bugs/SKILL.md) 处理难以解释的故障。先建立能重复观察失败的办法，缩小复现条件，再检验假设、修复并补回归测试。若始终无法复现，说明试过什么、还缺什么。
+[`/diagnosing-bugs`](https://github.com/mattpocock/skills/blob/558baad362af1352fb24c7998d758ba15ed8d581/skills/engineering/diagnosing-bugs/SKILL.md) 处理难以解释的故障。先建立能重复观察失败的办法，缩小复现条件，再检验假设。若有合适的行为测试入口，先补一个能抓到故障的失败测试，再修复、回归并清理调试痕迹。只读调查时不要启动完整流程。若始终无法复现，说明试过什么、还缺什么。
 
 ### 维护代码库，或者只想弄清楚下一步
 
 [`/improve-codebase-architecture`](https://github.com/mattpocock/skills/blob/558baad362af1352fb24c7998d758ba15ed8d581/skills/engineering/improve-codebase-architecture/SKILL.md) 帮你发现哪些模块难以理解或测试。选定方向后再澄清取舍。[`/codebase-design`](https://github.com/mattpocock/skills/blob/558baad362af1352fb24c7998d758ba15ed8d581/skills/engineering/codebase-design/SKILL.md) 提供讨论模块接口、内部复杂度和可测试性的共同词汇。
 
 已有 Matt 的技能包但不确定该从哪一步接手，先用 [`/ask-matt`](https://github.com/mattpocock/skills/blob/558baad362af1352fb24c7998d758ba15ed8d581/docs/engineering/ask-matt.md)。它讲解自己这套技能，不负责替你执行整条流程。
+
+[下一篇 · 根据场景选入口](matt-guide.md) · [实战 · 课程复制案例](matt-course-video-manager.md)
 
 **继续阅读**　[Matt 本人演示，8 分 23 秒起](https://www.youtube.com/watch?v=M6mYodf0dJM&t=503s) · [交接时遗漏决定的用户反馈](https://github.com/mattpocock/skills/issues/341) · [确认需求后提前开工的用户反馈](https://github.com/mattpocock/skills/issues/975)。后两项为使用者报告，不代表问题的出现频率。
 

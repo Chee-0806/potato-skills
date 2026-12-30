@@ -28,7 +28,7 @@
 
 [`/ask-matt`](https://github.com/mattpocock/skills/blob/558baad362af1352fb24c7998d758ba15ed8d581/docs/engineering/ask-matt.md) 只推荐 Matt 这套技能中的入口，不会替你调用下一条命令，也不检查本机是否装齐。第一次在仓库里用工程流程，先看 [`/setup-matt-pocock-skills`](https://github.com/mattpocock/skills/blob/558baad362af1352fb24c7998d758ba15ed8d581/skills/engineering/setup-matt-pocock-skills/SKILL.md)，确认任务系统、标签和文档位置。
 
-**使用说明**　页码可跳转，带链接的命令可查原文。开场话由 Potato 编写，沿用上一篇的虚构试读场景。请把示例中的票号和分支换成自己的。命令前缀以宿主为准。
+**使用说明**　点击索引跳到对应章节，点击带链接的命令查看原文。开场话由 Potato 编写，沿用[上一篇](matt-workflow.md)的虚构试读场景。请把示例中的票号和分支换成自己的。命令前缀以宿主为准。
 
 ---
 
@@ -149,11 +149,11 @@
 
 ### 让 Agent 按依赖调度整组工作
 
-选 [`/implement-spec`](https://github.com/mattpocock/skills/blob/558baad362af1352fb24c7998d758ba15ed8d581/docs/engineering/implement-spec.md)。需要规格、已关联的任务和正确的依赖，以及能运行后台子代理、管理独立 Git 工作区的环境。每张就绪票分开做，合到集成分支后再整体审查。依赖写漏时，原本应该等待的工作可能同时开工。
+选 [`/implement-spec`](https://github.com/mattpocock/skills/blob/558baad362af1352fb24c7998d758ba15ed8d581/docs/engineering/implement-spec.md)。需要规格、已关联的任务和正确的依赖，以及能运行后台子代理、管理独立 Git 工作区的环境。若项目通过 PR 关闭工单，或用户要求开 PR，首次合并后还会创建草稿 PR。每张就绪票分开做，合到集成分支后再整体审查。依赖写漏时，原本应该等待的工作可能同时开工。
 
 > `/implement-spec` 按规格 #120 和关联任务实施。#121 已完成，请核对依赖，安排余下的工作并在集成分支上统一审查。
 
-**只想先做一个行为测试？** 用 [`/tdd`](https://github.com/mattpocock/skills/blob/558baad362af1352fb24c7998d758ba15ed8d581/skills/engineering/tdd/SKILL.md)。例如“先和我确认测试入口，再写一个能捕捉旧链接内容被替换的失败测试，看到失败就停”。若只是想知道当前哪张票能做，直接让 Agent 读票列依赖即可，无需启动实现。
+**要按行为逐步开发？** 用 [`/tdd`](https://github.com/mattpocock/skills/blob/558baad362af1352fb24c7998d758ba15ed8d581/skills/engineering/tdd/SKILL.md)。每轮先写一个失败测试，再写最少的实现让它通过。若只要测试，用普通对话要求看到预期失败后停下。若只是想知道当前哪张票能做，直接让 Agent 读票列依赖即可，无需启动实现。
 
 [↑ 返回场景索引](#start)
 
@@ -173,15 +173,19 @@
 
 自己通过 `/to-tickets` 生成的任务已经过拆分和确认，通常可以跳过这次分流。
 
-### 症状具体，原因未知
+### 症状具体，允许定位并修复
 
-“同一账号、同一篇文章，第二次发送后，第一条链接偶尔显示新标题。”用 [`/diagnosing-bugs`](https://github.com/mattpocock/skills/blob/558baad362af1352fb24c7998d758ba15ed8d581/docs/engineering/diagnosing-bugs.md)。先找一条能反复观察到问题的操作路径。偶发问题要想办法提高复现率，再缩小范围、检验原因。
+“同一账号、同一篇文章，第二次发送后，第一条链接偶尔显示新标题。”用 [`/diagnosing-bugs`](https://github.com/mattpocock/skills/blob/558baad362af1352fb24c7998d758ba15ed8d581/docs/engineering/diagnosing-bugs.md)。先建立能区分成功和失败的复现方法，缩小范围，再检验原因。原版可能添加调试代码，后续还会修复、回归验证并清理调试痕迹。
 
-> `/diagnosing-bugs` 用测试数据复现重发后旧链接串版的问题。先给我复现步骤、预期和实际结果。若复现不了，列出还缺的条件，先别修。
+> `/diagnosing-bugs` 在隔离分支里用测试数据复现重发后旧链接串版的问题。先证明能复现，再定位原因、修复并验证旧链接。复现不了就说明还缺哪些条件。
+
+**如果这轮只读**，直接用普通对话，避免启动包含写入的流程。
+
+> 只读检查旧链接和新链接分别怎样找到文章版本。列出代码依据、还没验证的假设和建议的复现步骤，不要改文件或提交。
 
 ### 已有明确的修复票
 
-根因已确认，票里还写明了验收条件和前置任务。要完成整张票，走 [`/implement`](https://github.com/mattpocock/skills/blob/558baad362af1352fb24c7998d758ba15ed8d581/docs/engineering/implement.md)。只打算先把回归写成一个失败测试，走 [`/tdd`](https://github.com/mattpocock/skills/blob/558baad362af1352fb24c7998d758ba15ed8d581/docs/engineering/tdd.md)。如果根因仍是一句猜测，就留在诊断阶段。
+根因已确认，票里还写明了验收条件和前置任务。要完成整张票，走 [`/implement`](https://github.com/mattpocock/skills/blob/558baad362af1352fb24c7998d758ba15ed8d581/docs/engineering/implement.md)。若根因仍是一句猜测，先验证假设。
 
 **换成性能问题也一样。** “同一批数据的预览从 200 毫秒变成 2 秒”有前后基线，可以诊断。只问“整个项目哪里最慢”，先确定具体操作和测量范围，别把猜测当成回退证据。
 
@@ -198,10 +202,10 @@
 | 要看的对象 | 入口 | 应该拿到的结果 |
 | --- | --- | --- |
 | 某次提交以来的改动 | [`/code-review`](https://github.com/mattpocock/skills/blob/558baad362af1352fb24c7998d758ba15ed8d581/docs/engineering/code-review.md) | 分开报告工程规范与需求符合性 |
-| 整个仓库，尚不清楚从哪里改 | [`/improve-codebase-architecture`](https://github.com/mattpocock/skills/blob/558baad362af1352fb24c7998d758ba15ed8d581/docs/engineering/improve-codebase-architecture.md) | 候选重构位置和理由 |
+| 整个仓库，尚不清楚从哪里改 | [`/improve-codebase-architecture`](https://github.com/mattpocock/skills/blob/558baad362af1352fb24c7998d758ba15ed8d581/docs/engineering/improve-codebase-architecture.md) | 临时目录中的 HTML 报告，列出候选位置和理由 |
 | 已锁定的一个模块 | [`/codebase-design`](https://github.com/mattpocock/skills/blob/558baad362af1352fb24c7998d758ba15ed8d581/docs/engineering/codebase-design.md) | 讨论接口暴露什么、隐藏什么、从哪里测试 |
 | 已审查的改动，需要写合并请求正文 | [`/pr`](https://github.com/mattpocock/skills/blob/558baad362af1352fb24c7998d758ba15ed8d581/docs/engineering/pr.md) | 变更摘要、前后证据、回退风险 |
-| 已结束的一次开发过程 | [`/retro`](https://github.com/mattpocock/skills/blob/558baad362af1352fb24c7998d758ba15ed8d581/docs/engineering/retro.md) | 下次能减少同类失误的环境改进建议 |
+| 刚完成、仍保留上下文的一次开发过程 | [`/retro`](https://github.com/mattpocock/skills/blob/558baad362af1352fb24c7998d758ba15ed8d581/docs/engineering/retro.md) | 下次能减少同类失误的环境改进建议 |
 
 ### 两句话，分别回答两个问题
 
@@ -244,6 +248,8 @@
 > `/handoff` 给另一个会话写交接说明，只调查旧文章缺少版本记录的范围。引用现有规格和已知证据，标清未知项。原会话继续拆新文章的任务。
 
 交接文件默认写入系统临时目录。长期要保留的结论应回到项目的正式记录中。若缺失的事实直接决定当前规格是否成立，就先等结果，别把未决问题写成既定承诺。
+
+[上一篇 · 完整流程](matt-workflow.md) · [下一篇 · 课程复制案例](matt-course-video-manager.md)
 
 **版本与来源**　本文依据 Matt Pocock [插件清单 1.3.2](https://github.com/mattpocock/skills/blob/558baad362af1352fb24c7998d758ba15ed8d581/.claude-plugin/plugin.json) 和 [`/ask-matt` 上游路线](https://github.com/mattpocock/skills/blob/558baad362af1352fb24c7998d758ba15ed8d581/skills/engineering/ask-matt/SKILL.md) 所在的 2026-12-28 快照。中文场景、票号和示例均为 Potato 独立编写，未在真实仓库执行。
 

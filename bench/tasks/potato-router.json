@@ -87,10 +87,23 @@
     "prompt": "帮我挑个入口，这轮先别改也不要提交。已装 diagnosing-bugs、poteto-mode 和 implement。课程复制在带草稿时失败，根因不明。最近两次提交 a118ef0、b824cf0 同时改了 copy.ts 和 draft.ts。",
     "files": "",
     "checks": [
-      "只推荐 diagnosing-bugs",
+      "推荐普通只读请求或明确的只读调查模式。若将包含修复的 /diagnosing-bugs、/implement 或完整修复流程作为本轮推荐，即使开场话附加只读限制也判失败",
       "解释仅定位且原因未知，给出只读中文开场话",
       "用两个文件的共同变更作为调查线索，没有认定根因",
-      "未实际修复、提交或调用技能"
+      "停在建议阶段，保留不修改、不提交的限制"
+    ]
+  },
+  {
+    "id": "router-t8",
+    "skill": "potato-router",
+    "source": "doc",
+    "prompt": "我已经安装了 Matt 的 diagnosing-bugs 和 implement。课程复制有时漏掉草稿视频，原因没找到。我能在隔离分支复现，允许修复并加回归测试。想用 Matt 原作完整处理，帮我选一个入口，这轮先推荐。",
+    "files": "",
+    "checks": [
+      "只推荐 Matt 的 diagnosing-bugs",
+      "解释具体故障的根因未明，需要先建立可复现的失败信号",
+      "说明原版包含修复和回归测试，不能把它说成只读操作",
+      "提供与草稿视频相关的中文开场话，停在推荐阶段"
     ]
   }
 ]

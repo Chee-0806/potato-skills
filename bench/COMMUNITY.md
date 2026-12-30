@@ -2,7 +2,7 @@
 
 Potato Skills 独立维护。技能表中的「原版翻译」保留上游工作流程，「方法提炼」将公开的方法写成独立中文技能，「社区扩展」来自社区提案，「项目原创」由本项目设计。每份 SKILL.md 末尾列出具体来源。
 
-## v1.8.0 增加了哪些方法
+## 项目决策与开发流程
 
 ### Lauren Tan 的三个项目问题
 
@@ -18,7 +18,13 @@ Potato Skills 独立维护。技能表中的「原版翻译」保留上游工作
 
 [Router](../skills/potato-router/SKILL.md) 参考 [Matt 的工作流](https://github.com/mattpocock/skills/blob/558baad362af1352fb24c7998d758ba15ed8d581/skills/engineering/ask-matt/SKILL.md) 区分讨论、规格、拆票与交付。例如，已有规格、需要分次完成但还没拆票，先用 `/to-tickets`。如果已经有一张就绪票，只打算做这一张，则考虑 `/implement`。原版需要另行安装。
 
+例如，Matt 的 [diagnosing-bugs](https://github.com/mattpocock/skills/blob/558baad362af1352fb24c7998d758ba15ed8d581/skills/engineering/diagnosing-bugs/SKILL.md) 会从复现走到修复和验证。用户只允许读代码时，Router 可以直接给一句只读排查请求。[对照题](tasks/potato-router.json)分别检查只读排查与授权修复。
+
 如何根据项目约定、用户限制和可用技能做出选择，由 Potato Skills 维护。随 Router 提供的[工作流解读](../skills/potato-router/references/matt-workflow.md)和[选用指南](../skills/potato-router/references/matt-guide.md)使用教学示例。[课程复制案例](../skills/potato-router/references/matt-course-video-manager.md)依据真实规格、工单、PR 和测试，不能从交付记录推断作者实际调用了哪些命令。
+
+### pstack 的只读调查
+
+Lauren 的 `/poteto-mode` 有多种流程，其中 [Investigation](https://github.com/cursor/plugins/blob/aa9d1dfec8a1e0a24e6cd71fb4f85d8ce66e75cb/pstack/skills/poteto-mode/playbooks/investigation.md) 只读代码，交付带出处的解释或建议。不能仅凭安装列表里的技能名推断每次都会修改代码或提交 PR。使用前核对所装版本和具体流程。
 
 ## v1.7.0 的方法与评测来源
 

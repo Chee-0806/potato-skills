@@ -2,15 +2,15 @@
 
 **不知道该用哪个 Skill？用中文说说你卡在哪一步。**
 
-Potato Skills 把 Lauren Tan（土豆姐）和 Matt Pocock 的 AI 编程方法整理成中文技能和工作流指南。
+把问题交给 **`/potato-router`**。它会结合你的项目，推荐一个适合当前阶段的技能，解释为什么选它，再给你一句可以直接发给助手的中文指令。如果已装技能都不合适，也能用普通对话继续。
 
-不用先读完一堆英文说明。把你的问题交给 **`/potato-router`**，它会结合当前项目推荐一个技能，告诉你为什么适合、是否已安装，以及第一句话怎么说。
+Potato Skills 提供 16 个中文技能，涵盖 Lauren Tan（土豆姐）的 AI 协作方法，另附 Matt Pocock 开发流程的中文指南和真实案例。专家原版技能需另行安装。
 
 [下载 v1.8.0 技能包](https://github.com/Chee-0806/potato-skills/releases/download/v1.8.0/potato-skills-only-1.8.0.zip) · [安装](#安装) · [按问题找技能](#按问题找技能) · [读专家工作流](#读专家工作流)
 
 ## 测试都过了，能交付了吗？
 
-假设你刚修完课程复制功能，拿不准该让助手审查代码，还是再测一遍。直接告诉 Router 你的顾虑。
+假设你刚修完课程复制功能，已安装 Router 和 Verify，拿不准该让助手审查代码，还是再测一遍。直接告诉 Router 你的顾虑。
 
 ```text
 /potato-router 我修好了课程复制，测试都过了。
@@ -21,13 +21,13 @@ Potato Skills 把 Lauren Tan（土豆姐）和 Matt Pocock 的 AI 编程方法�
 
 > 推荐 **`/potato-verify`**，按用户的实际操作验收。
 >
-> 弹窗关闭只能说明复制任务已提交。还要等后台完成，打开副本，核对视频有没有跟过来。
+> 这个项目中，提交后弹窗关闭只说明任务已入队。还要等后台完成，打开副本，核对视频有没有跟过来。
 
 如果认同这个建议，就把它给出的开场话发给助手。
 
 ```text
-/potato-verify 在隔离环境里，选一门主线为空、草稿里有一个视频的课程。
-从页面发起复制，等任务完成后打开副本，核对视频名称和数量。
+/potato-verify 在隔离环境里，选一门主线为空、开放的 draft 分支里有一个视频的课程。
+从主线页面发起复制，等任务完成后打开副本，确认只有一个视频，名称和原视频一致。
 附上证据，没法验证的地方请标明。先别改代码。
 ```
 
@@ -35,7 +35,7 @@ Potato Skills 把 Lauren Tan（土豆姐）和 Matt Pocock 的 AI 编程方法�
 
 ## 安装
 
-第一次试用，可以先装负责推荐的 Router 和负责验收的 Verify。
+第一次试用，可以先装负责推荐的 Router 和负责验收的 Verify。下载包对应 [v1.8.0](https://github.com/Chee-0806/potato-skills/releases/tag/v1.8.0)。想用主分支上的最新修订，可用下方 Git 安装方式。
 
 1. [下载技能包](https://github.com/Chee-0806/potato-skills/releases/download/v1.8.0/potato-skills-only-1.8.0.zip)，解压后找到 `potato-router/` 和 `potato-verify/`。
 2. 把这两个文件夹完整放进助手的技能目录（例如 Claude Code 的 `~/.claude/skills/`），保留 `references/`。重新加载后确认能看到这两个技能。
@@ -45,7 +45,7 @@ Potato Skills 把 Lauren Tan（土豆姐）和 Matt Pocock 的 AI 编程方法�
 /potato-router 我想重构这个项目，但不知道先动哪块。结合最近改动和测试，帮我选一个起点。
 ```
 
-Router 在权限允许时会查看相关代码、README、CLAUDE.md 和近期提交。它只给建议，**不会替你安装技能或动手改项目**。如果推荐的是尚未安装的专家原作，它会给出来源和使用前提。想沿用现有工具，就加一句「只从已装技能里选」。
+Router 在权限允许时会查看相关代码、README、CLAUDE.md 和近期提交。它只给建议，**不会替你安装技能或动手改项目**。无法确认安装情况时，它会标明状态未知。如果推荐的是尚未安装的专家原作，它会给出来源和使用前提。想沿用现有工具，就加一句「只从已装技能里选」。
 
 <details>
 <summary>其他安装方式（Claude Code、skills CLI、Magpie、Git）</summary>
@@ -81,7 +81,7 @@ cp -R potato-skills/skills/potato-router potato-skills/skills/potato-verify ~/.c
 
 ## 按问题找技能
 
-包里有 16 个中文技能。知道想解决什么时，可以直接调用对应命令。点开技能名就能看到具体做法、中文提示词和来源。
+知道想解决什么时，可以直接调用对应命令。点开技能名就能看到具体做法、中文提示词和来源。
 
 ### 需求还没说清楚
 
@@ -119,7 +119,7 @@ cp -R potato-skills/skills/potato-router potato-skills/skills/potato-verify ~/.c
 | 规则文档越写越长，助手还在犯同样的错 | [`/potato-no-prose`](skills/potato-no-prose/SKILL.md) | 方法提炼 | 明确调用 |
 | 这次配合得很好，想把做法存成技能 | [`/potato-save-skill`](skills/potato-save-skill/SKILL.md) | 项目原创 | 按需协作 |
 
-「明确调用」需要你主动输入命令。「按需协作」可以由助手根据需求选用。「工程原则」也适用于日常开发，想专项检查时可以直接调用。
+「明确调用」需要你在请求开头输入对应命令。「按需协作」可以由助手根据需求选用。「工程原则」也适用于日常开发，想专项检查时可以直接调用。
 
 ## 读专家工作流
 
@@ -141,6 +141,6 @@ cp -R potato-skills/skills/potato-router potato-skills/skills/potato-verify ~/.c
 
 ## 验证与反馈
 
-想知道推荐是否靠谱，可以看 [Router 的 7 个对照场景](bench/tasks/potato-router.json) 和 [版本验证记录](bench/VALIDATION.md)。如果推荐不合适，欢迎[告诉我们](https://github.com/Chee-0806/potato-skills/issues/new/choose)你当时怎么问、手里有什么材料、为什么用不上那条建议。请先去掉敏感信息。
+想知道推荐是否靠谱，可以看 [Router 的对照场景](bench/tasks/potato-router.json) 和 [版本验证记录](bench/VALIDATION.md)。如果推荐不合适，欢迎[告诉我们](https://github.com/Chee-0806/potato-skills/issues/new/choose)你当时怎么问、手里有什么材料、为什么用不上那条建议。请先去掉敏感信息。
 
 [发布记录](https://github.com/Chee-0806/potato-skills/releases) · [评测方法](bench/README.md) · [参与贡献](CONTRIBUTING.md) · [MIT 许可证](LICENSE)

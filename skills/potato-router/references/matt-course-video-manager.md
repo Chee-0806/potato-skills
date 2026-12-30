@@ -8,7 +8,7 @@
 
 **空的是主线。视频还在草稿里。**
 
-要解释这次失败，得回到 12 月 16 日的一份规格。Matt 想让几个人和各自的 AI 同时编辑一门课，还能决定哪些改动可以发布。这就引出了一个新问题。有人想复制这门课时，应该给他哪一版？
+要解释这次失败，得回到 2026 年 12 月 16 日的一份规格。Matt 想让几个人和各自的 AI 同时编辑一门课，还能决定哪些改动可以发布。这就引出了一个新问题。有人想复制这门课时，应该给他哪一版？
 
 ## 从一条决定，读到两份代码改动
 
@@ -47,7 +47,7 @@
 
 规格末尾 Further Notes 记下了 12 月 16 日的讨论。第 15 问（Q15）留下的决定是，命令行写入课程时必须显式传 `--branch`。同一处还标出哪些旧决定已经被取代。接手的人可以从这里分辨哪些结论仍然有效。
 
-> 对照前两篇的 [`/grill-with-docs`](https://github.com/mattpocock/skills/blob/558baad362af1352fb24c7998d758ba15ed8d581/skills/engineering/grill-with-docs/SKILL.md) 和 [`/to-spec`](https://github.com/mattpocock/skills/blob/558baad362af1352fb24c7998d758ba15ed8d581/skills/engineering/to-spec/SKILL.md)，这里能看到的是追问留下的决定及其写进规格后的样子。公开材料没有逐句问答，也无法据此还原 Matt 调用了哪些命令。
+> 对照[工作流解读](matt-workflow.md)和[选用指南](matt-guide.md)里的 [`/grill-with-docs`](https://github.com/mattpocock/skills/blob/558baad362af1352fb24c7998d758ba15ed8d581/skills/engineering/grill-with-docs/SKILL.md) 和 [`/to-spec`](https://github.com/mattpocock/skills/blob/558baad362af1352fb24c7998d758ba15ed8d581/skills/engineering/to-spec/SKILL.md)，这里能看到的是追问留下的决定及其写进规格后的样子。公开材料没有逐句问答，也无法据此还原 Matt 调用了哪些命令。
 
 [↑ 返回案例索引](#start)
 
@@ -87,7 +87,7 @@
 
 ## 04　从第 15 问追到一次视频改名
 
-[实现 PR #3140](https://github.com/mattpocock/course-video-manager/pull/3140) 改了 191 个文件。先挑一个能看见结果的动作。Agent 从主线读到了一个视频的 ID，想把它从 `intro.mp4` 改名。它没说要改哪一版，系统应该替它选吗？
+[实现 PR #3140](https://github.com/mattpocock/course-video-manager/pull/3140) 改了 191 个文件。先挑一个能看见结果的动作。Agent 从主线读到了一个视频的 ID，想把它从 `intro.mp4` 改为 `renamed.mp4`。它没说要改哪一版，系统应该替它选吗？
 
 ### 沿着 Q15 看三种结果
 
@@ -143,7 +143,7 @@
 
 ## 06　测试替用户多选了一次分支
 
-[缺陷票 #3141](https://github.com/mattpocock/course-video-manager/issues/3141) 写明，负责 #3040 的 Agent 在实现时发现了复制故障。按 12 月 28 日的记录（UTC），12:51 提交 [#3140](https://github.com/mattpocock/course-video-manager/pull/3140)，14:23 开出缺陷票，16:23 Matt 合并原改动，16:39 才有[修复 PR](https://github.com/mattpocock/course-video-manager/pull/3142)。
+[缺陷票 #3141](https://github.com/mattpocock/course-video-manager/issues/3141) 写明，负责 #3040 的 Agent 在实现时发现了复制故障。按 12 月 28 日的记录（UTC），12:51 开出 [#3140](https://github.com/mattpocock/course-video-manager/pull/3140)，14:23 开出缺陷票，16:23 Matt 合并原改动，16:39 才有[修复 PR](https://github.com/mattpocock/course-video-manager/pull/3142)。
 
 也就是说，合并之前问题就已经记录在案。新票还明确写了它依赖 #3140。至于为什么决定拆成两个 PR，公开记录里没有完整的讨论。
 
@@ -209,7 +209,7 @@
 
 ### 开头那个视频，最后复制成功了吗？
 
-[修复 PR #3142](https://github.com/mattpocock/course-video-manager/pull/3142) 报告在验证环境成功了。但它仍是草稿，[#3141](https://github.com/mattpocock/course-video-manager/issues/3141) 尚未关闭。[浏览器检查](https://github.com/mattpocock/course-video-manager/actions/runs/52341035771/job/161891472974) 有 299 项通过、1 项失败，失败点是[撤销章节间移动的断言](https://github.com/mattpocock/course-video-manager/blob/4c11f2a40cf1637fd109c6189c723e175703309b/apps/local/app/features/planning-diagram/planning-tray-order-preview.browser.test.tsx#L313-L318)。单凭这条日志，无法判定失败与复制改动的因果关系。
+[修复 PR #3142](https://github.com/mattpocock/course-video-manager/pull/3142) 报告在验证环境成功了。截至本文记录时间，它仍是草稿，[#3141](https://github.com/mattpocock/course-video-manager/issues/3141) 尚未关闭。[浏览器检查](https://github.com/mattpocock/course-video-manager/actions/runs/52341035771/job/161891472974) 有 299 项通过、1 项失败，失败点是[撤销章节间移动的断言](https://github.com/mattpocock/course-video-manager/blob/4c11f2a40cf1637fd109c6189c723e175703309b/apps/local/app/features/planning-diagram/planning-tray-order-preview.browser.test.tsx#L313-L318)。单凭这条日志，无法判定失败与复制改动的因果关系。
 
 > 下次用 [`/code-review`](https://github.com/mattpocock/skills/blob/558baad362af1352fb24c7998d758ba15ed8d581/skills/engineering/code-review/SKILL.md) 看类似改动，可以追问一句，**测试助手替用户做了哪些选择？** 这次只差一个默认分支，测试复制的是草稿，用户读到的却是空主线。
 
