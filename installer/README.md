@@ -49,6 +49,10 @@ npx --offline --yes "file:$HOME/Downloads/potato-skills-1.11.0.tgz"
 npx --yes "file:../potato-skills"
 ```
 
+### npm 提示找不到刚发布的版本
+
+如果 npx 已显示新版本，确认后却报 `ETARGET`，可能是本地两份版本缓存更新时间不同。先运行 `npm view potato-skills@latest version --prefer-online` 刷新这个包的版本信息，核对 `npx potato-skills --version` 后再重试。无需清空全部 npm 缓存。
+
 ### 如何确认装对了
 
 1. 看终端列出的 48 个入口。项目 `.claude/skills/` 另有 3 个内部依赖。`.claude/agents/` 有两个 pstack 助手，`.claude/potato-support/` 保存内部文件、清单和许可。

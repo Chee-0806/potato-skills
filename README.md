@@ -6,7 +6,7 @@
 
 ## 安装
 
-使用 **Claude Code** 时，在目标项目根目录打开终端，运行下面这条命令。需要 Node.js 18+ 和 npm。
+使用 **Claude Code** 时，在目标项目根目录打开终端，运行下面这条命令。需要 Node.js 18+ 和 npm。安装器在用户主目录（`~`）会停止，请先进入项目目录。
 
 ```bash
 npx potato-skills
@@ -40,7 +40,7 @@ npx potato-skills
 
 ### ZIP 下载
 
-[下载 v1.10.0 中文技能包](https://github.com/Chee-0806/potato-skills/releases/download/v1.10.0/potato-skills-only-1.10.0.zip)，解压后把所需文件夹并排放进助手的技能目录，保留子目录。只想选技能就装 `potato-router/`，验收开发成果可加 `potato-verify/`。完整写作流程需要 `potato-writing/` 和五个 `potato-writing-*/` 目录。
+[下载 v1.11.0 中文技能包](https://github.com/Chee-0806/potato-skills/releases/download/v1.11.0/potato-skills-only-1.11.0.zip)，解压后把所需文件夹并排放进助手的技能目录，保留子目录。只想选技能就装 `potato-router/`，验收开发成果可加 `potato-verify/`。完整写作流程需要 `potato-writing/` 和五个 `potato-writing-*/` 目录。
 
 ### Claude Code 插件
 
