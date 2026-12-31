@@ -1,0 +1,69 @@
+{
+  "target": "claude-code-project",
+  "potato": {
+    "skills": [
+      "potato-router", "potato-interview", "potato-restate", "potato-reframe",
+      "potato-sharpen", "potato-delusional", "potato-blindspots", "potato-simplify",
+      "potato-plain-first", "potato-no-patch", "potato-no-prose", "potato-save-skill",
+      "potato-verify", "potato-project-goals", "potato-design-principles",
+      "potato-empirical-research", "potato-writing", "potato-writing-interview",
+      "potato-writing-outline", "potato-writing-write", "potato-writing-review",
+      "potato-writing-rewrite"
+    ]
+  },
+  "matt": {
+    "repo": "mattpocock/skills",
+    "commit": "558baad362af1352fb24c7998d758ba15ed8d581",
+    "skills": [
+      "grill-me", "grill-with-docs", "to-spec", "to-tickets", "implement",
+      "implement-spec", "improve-codebase-architecture", "codebase-design",
+      "domain-modeling", "diagnosing-bugs", "tdd", "code-review", "handoff"
+    ],
+    "manual": ["ask-matt", "setup-matt-pocock-skills"],
+    "internal": ["grilling"],
+    "productivity": ["grill-me", "grilling", "handoff"],
+    "callers": {
+      "grilling": ["grill-me", "grill-with-docs", "improve-codebase-architecture"],
+      "domain-modeling": ["grill-with-docs", "improve-codebase-architecture"],
+      "codebase-design": ["improve-codebase-architecture", "tdd"],
+      "tdd": ["implement", "implement-spec"],
+      "code-review": ["implement", "implement-spec"]
+    }
+  },
+  "ce": {
+    "repo": "EveryInc/compound-engineering-plugin",
+    "commit": "0352f7cf2ca479365503629f964d7b67432e6375",
+    "skills": ["ce-compound", "ce-plan"],
+    "internal": ["ce-doc-review", "ce-bakeoff"],
+    "callers": {
+      "ce-doc-review": ["ce-plan"],
+      "ce-bakeoff": ["ce-plan"]
+    }
+  },
+  "pstack": {
+    "repo": "cursor/plugins",
+    "commit": "aa9d1dfec8a1e0a24e6cd71fb4f85d8ce66e75cb",
+    "root": "harness/pstack/claude-code",
+    "skills": ["how", "why", "blast-radius", "arena", "interrogate", "swarm", "poteto-mode"],
+    "manual": ["setup-pstack", "poteto-help"],
+    "agents": ["comment-sicko", "poteto-agent"],
+    "references": [
+      "architect", "benchmark-checklist", "bro", "figure-it-out", "in-your-own-words",
+      "ketchup", "no-comments", "show-me-your-work", "tdd", "technical-writing",
+      "unslop",
+      "principle-attack-the-premise", "principle-boundary-discipline",
+      "principle-build-the-lever", "principle-encode-lessons-in-structure",
+      "principle-exhaust-the-design-space", "principle-experience-first",
+      "principle-explain-the-number", "principle-fix-root-causes",
+      "principle-foundational-thinking", "principle-guard-the-context-window",
+      "principle-laziness-protocol", "principle-make-operations-idempotent",
+      "principle-migrate-callers-then-delete-legacy-apis", "principle-minimize-reader-load",
+      "principle-model-the-domain", "principle-never-block-on-the-human",
+      "principle-outcome-oriented-execution", "principle-prove-it-works",
+      "principle-redesign-from-first-principles",
+      "principle-separate-before-serializing-shared-state",
+      "principle-sequence-verifiable-units", "principle-subtract-before-you-add",
+      "principle-test-behavior-not-implementation", "principle-type-system-discipline"
+    ]
+  }
+}

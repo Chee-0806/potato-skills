@@ -1,0 +1,74 @@
+# 一次安装 Router 选过的技能
+
+在目标项目里运行 `npx potato-skills` 即可安装。第一次使用请先看[安装示例](../README.md#安装)和[按场景分组的精选清单](../README.md#精选清单)。
+
+## 怎么选出这些入口
+
+我们从 [Router 的选用边界](../skills/potato-router/SKILL.md) 和此前 pstack 共存试验中选取入口。[catalog.json](catalog.json) 逐项列出公开命令、内部依赖和上游版本。上游增加技能时，精选清单不会自动扩容。
+
+| 来源 | 公开入口 | 保留的工作流 |
+| --- | ---: | --- |
+| [Potato](../skills/) | 22 | 中文 Router、15 个协作技能、写作总入口和 5 个单步技能 |
+| [Matt Pocock](https://github.com/mattpocock/skills/tree/558baad362af1352fb24c7998d758ba15ed8d581) | 15 | 从方案讨论、规格、拆票到实现、测试、审查，保留步骤间的调用 |
+| [Lauren Tan · pstack](https://github.com/cursor/plugins/tree/aa9d1dfec8a1e0a24e6cd71fb4f85d8ce66e75cb/harness/pstack/claude-code) | 9 | 原有 8 个共存入口，加上 Router 已收录的 `blast-radius` |
+| [Compound Engineering](https://github.com/EveryInc/compound-engineering-plugin/tree/0352f7cf2ca479365503629f964d7b67432e6375/skills) | 2 | 记录已验证的判断，下次计划时查阅历史经验 |
+
+### 哪里容易撞车
+
+- 说不清想要什么时用 `potato-interview`。已有方案，想找漏洞时选 Matt 的 `grill-me` 或 `grill-with-docs`。
+- 要先对齐理解时用 `potato-restate`。授权自主推进后才考虑 `poteto-mode`。同一个任务从 Matt 和 pstack 中选一条交付流程。
+- 复用已跑通的步骤用 `potato-save-skill`，精简常驻规则用 `potato-no-prose`，保留经过验证的经验才用 `ce-compound`。根据历史经验做计划用 `ce-plan`，已有规格要拆票用 `to-tickets`。
+- 只注册 Matt 的 `tdd`。pstack 的同名方法和 `in-your-own-words` 只留在它的内部资料中。两家的 `teach` 都不装。pstack 的 `reframe`、`sharpen`、`no-prose`，以及 CE 的 `ce-work`、`ce-noslop` 等也不装。
+- `ask-matt` 和 `poteto-help` 只在点名时打开。原作者的导航涉及完整上游目录，其中一些命令在精选版里不可用。
+
+### 为什么还有内部文件
+
+- Matt 的 `grilling` 供采访使用。CE 的 `ce-doc-review` 和 `ce-bakeoff` 供规划时按条件调用。这 3 项对用户隐藏，仍能通过 Claude Code 的 Skill 工具调用。
+- Matt 的 `tdd`、`code-review`、`domain-modeling` 和 `codebase-design` 兼作依赖。收窄这 4 项和上述 3 个依赖的触发描述，保留原文正文。其他外部入口要求手动调用。描述只能引导模型，不能保证每种说法都不会误触发。
+- pstack 的 9 个入口只负责读取项目内对应原文。原文、配套指南、原则和内部流程保留上游的相对路径。Claude Code 适配说明使用项目命令名，两个项目级 Agent 只供 pstack 流程调用。安装时不会执行专家脚本。
+
+## 安装方式
+
+Claude Code 项目使用 Node.js 18+ 和 npm。安装器操作当前目录的 `.claude/`，在用户主目录运行时会停止。以下命令任选一种，末尾加 `--dry-run` 可预览。
+
+**通过 npm 安装**时，在目标项目根目录执行。
+
+```bash
+npx potato-skills
+```
+
+**离线安装**时，先在有网络的电脑上运行 `npm pack potato-skills`。把得到的 `.tgz` 文件复制到目标电脑，在项目根目录使用实际的文件路径。以下以 1.11.0 版放在下载目录为例。
+
+```bash
+npx --offline --yes "file:$HOME/Downloads/potato-skills-1.11.0.tgz"
+```
+
+**从源码安装**时，需要 Git 和 GitHub 网络连接。将路径换成本仓库的实际位置。即便仅预览也会拉取固定版本的专家仓库。
+
+```bash
+npx --yes "file:../potato-skills"
+```
+
+### 如何确认装对了
+
+1. 看终端列出的 48 个入口。项目 `.claude/skills/` 另有 3 个内部依赖。`.claude/agents/` 有两个 pstack 助手，`.claude/potato-support/` 保存内部文件、清单和许可。
+2. 在该项目新开 Claude Code 会话，试试 `/potato-router 已经写好规格，想拆成能独立验收的任务，只从项目已装入口中选，先别执行。` 应推荐 `/to-tickets`。手动技能未必出现在模型的自动技能列表里。
+3. 也可以试 `/why 这个项目为什么选了现在的存储方案？只查证据，不改文件。` 核对实际读取的项目内 `.claude/potato-support/pstack/skills/why/SKILL.md`。核对加载来源和行为之后，才算在这台机器上验证了这个入口。
+4. 首次使用 Matt 工程流程前核对项目任务系统，使用 pstack 前核对模型。需要时再主动调用 `/setup-matt-pocock-skills` 和 `/setup-pstack`。前者可能写项目配置，后者可能改用户级模型规则。安装命令不会执行它们。
+
+### 已经装过怎么办
+
+- 同版本重跑会保留相同文件。遇到项目内同名不同内容、链接占用目标或同名命令时，在写入前退出并提示冲突路径。请先比较本地改动。
+- 项目里是原版 v1.10.0 中文包时，在上述命令末尾加 `--upgrade` 即可一次升级并安装。安装器核对旧 Router 的 5 个文件，全部与发布包一致才把整个目录备份到 `.claude/potato-support/backup-v1.10.0/potato-router/`，随后装入新版。可以先用 `--upgrade --dry-run` 预览。任何本地修改、其他版本、用户级安装或插件升级均不自动处理。
+- 安装器只检查当前项目 `.claude/` 中相关的入口和目标目录。不会卸载或改动用户级技能、其他插件、上层目录的配置。另有同名插件时，请在新会话核对实际命令前缀和加载路径。
+- 这些入口经过人工筛选和抽样验证。完整上游还包含其他分支，例如 CE 的实现阶段、pstack 的外部插件和多个模型配置。选择调用这些分支前另行检查依赖、授权和费用。
+
+## 维护清单
+
+先对照 Router 和对应专家的工作流修改 `catalog.json`。公开项放在 `skills`，配置和作者导航放在 `manual`，模型需调用的隐藏依赖放在 `internal` 并注明 `callers`。pstack 只供内部读取的资料列在 `references`。不要根据上游目录自动增加公开命令。
+
+## 打包与发布
+
+在本仓库运行 `npm run bundle`，再运行 `npm test`。打包会按清单拉取固定提交，把入口、配套文件和许可证一起写入 `installer/dist/` 下的 `.tgz` 文件。测试会在临时项目中离线安装该包。没有先打包时，离线安装测试会跳过。
+
+根目录的 `package.json` 标记为 `private`，避免误发只有源码的目录。发布对象是经过测试的 `.tgz` 文件。发布后用全新的 npm 缓存，在空项目运行 `npx potato-skills`，再用未修改的 v1.10.0 项目测试 `npx potato-skills --upgrade`。分别核对新版 Router 的实际加载路径和推荐结果。

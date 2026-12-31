@@ -1,0 +1,22 @@
+{
+  "name": "potato-skills",
+  "version": "1.11.0",
+  "private": true,
+  "license": "MIT",
+  "author": "Chee-0806",
+  "description": "一键安装 Potato 中文技能和 Matt Pocock、pstack、Compound Engineering 精选入口，支持 Claude Code 项目。",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Chee-0806/potato-skills.git"
+  },
+  "homepage": "https://github.com/Chee-0806/potato-skills#readme",
+  "bugs": { "url": "https://github.com/Chee-0806/potato-skills/issues" },
+  "keywords": ["claude-code", "agent-skills", "potato-skills", "pstack", "compound-engineering"],
+  "bin": { "potato-skills": "installer/cli.mjs" },
+  "engines": { "node": ">=18" },
+  "files": ["skills", "installer/*.mjs", "installer/catalog.json", "installer/README.md"],
+  "scripts": {
+    "test": "node --test installer/tests/*.test.mjs",
+    "bundle": "node installer/pack.mjs"
+  }
+}

@@ -1,55 +1,46 @@
 # Potato Skills
 
-**不知道该用哪个 Skill？用中文说说你卡在哪一步。**
+用中文告诉 `/potato-router` 你卡在哪一步。它会结合项目里的代码和约定，推荐一个适合当前阶段的技能，解释为什么选它，再给你一句能直接用的开场话。
 
-把问题交给 **`/potato-router`**。它会结合你的项目，推荐一个适合当前阶段的技能，解释为什么选它，再给你一句可以直接发给助手的中文指令。如果已装技能都不合适，也能用普通对话继续。
-
-v1.10.0 包含 22 个中文技能，涵盖 Lauren Tan（土豆姐）的 AI 协作方法和[写作与审稿](#写作与审稿)。另附 Matt Pocock 开发流程和 Compound Engineering 项目经验复用的中文指南。专家原版技能需另行安装。
-
-[下载 v1.10.0 技能包](https://github.com/Chee-0806/potato-skills/releases/download/v1.10.0/potato-skills-only-1.10.0.zip) · [安装](#安装) · [按问题找技能](#按问题找技能) · [读专家工作流](#读专家工作流)
-
-## 测试都过了，能交付了吗？
-
-假设你刚修完课程复制功能，已安装 Router 和 Verify，拿不准该让助手审查代码，还是再测一遍。直接告诉 Router 你的顾虑。
-
-```text
-/potato-router 我修好了课程复制，测试都过了。
-我想确认用户打开副本后还能看到原来的视频。该用哪个技能？先别改代码。
-```
-
-**Router 的建议示例**
-
-> 推荐 **`/potato-verify`**，按用户的实际操作验收。
->
-> 这个项目中，提交后弹窗关闭只说明任务已入队。还要等后台完成，打开副本，核对视频有没有跟过来。
-
-如果认同这个建议，就把它给出的开场话发给助手。
-
-```text
-/potato-verify 在隔离环境里，选一门主线为空、开放的 draft 分支里有一个视频的课程。
-从主线页面发起复制，等任务完成后打开副本，确认只有一个视频，名称和原视频一致。
-附上证据，没法验证的地方请标明。先别改代码。
-```
-
-这个例子改编自 Matt Pocock 的 [Course Video Manager](skills/potato-router/references/matt-course-video-manager.md#gap)。当时，测试工具替用户选好了草稿分支，真实的后台任务却读到了空主线。
+[安装](#安装) · [精选清单](#精选清单) · [按问题找中文技能](#按问题找技能) · [读专家工作流](#读专家工作流)
 
 ## 安装
 
-1. [下载 v1.10.0 技能包](https://github.com/Chee-0806/potato-skills/releases/download/v1.10.0/potato-skills-only-1.10.0.zip)，解压后按用途挑选文件夹。
-   - **写作**。完整流程需要 `potato-writing/` 和五个 `potato-writing-*/` 文件夹。只想审稿可单装 `potato-writing-review/`。
-   - **选技能**。安装 `potato-router/`。想用它推荐写作技能，可以和上面的写作目录一起装。
-   - **验收开发成果**。安装 `potato-verify/`。
-2. 把选中的文件夹并排放进助手的技能目录（例如 Claude Code 的 `~/.claude/skills/`），保留各自的子目录。重新加载，在新会话里确认能看到所选技能。
-3. 写作可以直接用[写作与审稿示例](#写作与审稿)。装了 Router，也可以先说你卡在哪里。
+使用 **Claude Code** 时，在目标项目根目录打开终端，运行下面这条命令。需要 Node.js 18+ 和 npm。
 
-```text
-/potato-router 我想重构这个项目，但不知道先动哪块。结合最近改动和测试，帮我选一个起点。
+```bash
+npx potato-skills
 ```
 
-Router 在权限允许时会查看相关代码、README、CLAUDE.md 和近期提交。它只给建议，**不会替你安装技能或动手改项目**。无法确认安装情况时，它会标明状态未知。如果推荐的是尚未安装的专家原作，它会给出来源和使用前提。想沿用现有工具，就加一句「只从已装技能里选」。
+首次运行时，npx 可能会询问是否下载 `potato-skills`。确认后，安装器把 **22 个中文技能和 26 个精选专家入口** 放进当前项目的 `.claude/`。专家文件已经打进 npm 包，无需另外安装三个上游仓库。安装器不会改动用户级技能目录，也不会运行专家脚本。
+
+在同一个项目里新开 Claude Code 会话，试试这句话。
+
+```text
+/potato-router 规格已经评审通过，想把它拆成能独立验收的任务。
+只从项目已装的技能里选一个，先别建票。
+```
+
+预期会推荐 Matt Pocock 的 `/to-tickets`，并提示先确认任务系统。Router 只给建议。你决定继续后，再把它给出的开场话发给助手。
+
+### 预览和升级
+
+| 你想做什么 | 在项目根目录运行 |
+| --- | --- |
+| 先看清单和冲突，不写项目文件 | `npx potato-skills --dry-run` |
+| 查看本次运行的安装器版本 | `npx potato-skills --version` |
+| 从未修改的项目级 v1.10.0 中文包升级 | `npx potato-skills --upgrade` |
+
+同版本重复运行会跳过相同文件。发现同名不同内容时，安装器在写入前停止并指出路径。`--upgrade` 只会备份并替换与 v1.10.0 发布包一致的 Router，其他本地修改会保留。用户级安装和插件请沿用原渠道升级。[查看备份位置、离线安装和加载检查](installer/README.md)
 
 <details>
-<summary>其他安装方式（Claude Code、skills CLI、Magpie、Git）</summary>
+<summary>只装中文技能，或在其他助手中使用</summary>
+
+下面的方式提供 Potato 的 22 个中文技能。Router 仍能推荐外部专家，缺少对应命令时会说明安装前提。
+
+### ZIP 下载
+
+[下载 v1.10.0 中文技能包](https://github.com/Chee-0806/potato-skills/releases/download/v1.10.0/potato-skills-only-1.10.0.zip)，解压后把所需文件夹并排放进助手的技能目录，保留子目录。只想选技能就装 `potato-router/`，验收开发成果可加 `potato-verify/`。完整写作流程需要 `potato-writing/` 和五个 `potato-writing-*/` 目录。
 
 ### Claude Code 插件
 
@@ -78,19 +69,67 @@ mkdir -p ~/.claude/skills
 cp -R potato-skills/skills/potato-router potato-skills/skills/potato-verify potato-skills/skills/potato-writing* ~/.claude/skills/
 ```
 
-</details>
-
 **从 v1.9.1 或更早版本升级**时，先备份本地修改，沿用原安装方式，避免留下多个副本。
 
 - **ZIP 或 Git** 版请用新版完整替换原位置的 `potato-router/`，保留新版的 `references/`。如需写作，按上面的步骤添加六个写作文件夹。已试用过写作分支的用户请一并替换这六个目录。
 - **Claude Code 插件**用户在终端依次运行 `claude plugin marketplace update potato-skills` 和 `claude plugin update potato-skills@potato-skills`。
 - **skills CLI** 用户重新运行安装命令，选择原来的助手和安装范围，勾选 Router 及需要的写作技能，确认覆盖。
 
-安装或升级后，重启助手并打开新会话，按[跨平台发布验收清单](bench/release-checklist.md)核对助手实际加载的版本，再用一条真实请求验证新功能。
+安装或升级后，新开会话按[跨平台发布验收清单](bench/release-checklist.md)核对加载来源，再用一条真实请求验证。
+
+</details>
+
+## 精选清单
+
+**48 个用户入口**中，[22 个中文技能](#按问题找技能)涵盖 Router、需求澄清、项目决策、交付验收、经验复用和写作。其余 26 个来自三套专家工作流。碰到同一个问题时，按这次要交付的结果选一个起点。
+
+| 你现在要做什么 | 专家 | 可用命令 |
+| --- | --- | --- |
+| 已有方案，想把关键问题问透 | Matt Pocock | `/grill-me`、`/grill-with-docs` |
+| 把决定写成规格，或按已有规格拆票 | Matt Pocock | `/to-spec`、`/to-tickets` |
+| 实现一张票或一整份规格 | Matt Pocock | `/implement`、`/implement-spec` |
+| 写测试、审查改动、交接进度 | Matt Pocock | `/tdd`、`/code-review`、`/handoff` |
+| 排查并修复故障，或找重构切入点 | Matt Pocock | `/diagnosing-bugs`、`/improve-codebase-architecture` |
+| 讨论模块接口，统一领域术语 | Matt Pocock | `/codebase-design`、`/domain-modeling` |
+| 了解 Matt 的流程，配置项目 | Matt Pocock | `/ask-matt`、`/setup-matt-pocock-skills` |
+| 看代码怎么跑、当年为什么这样设计、改动影响哪里 | Lauren Tan · pstack | `/how`、`/why`、`/blast-radius` |
+| 比较多路方案，做对抗审查 | Lauren Tan · pstack | `/arena`、`/swarm`、`/interrogate` |
+| 选择调查或交付流程 | Lauren Tan · pstack | `/poteto-mode` |
+| 了解 pstack，配置模型 | Lauren Tan · pstack | `/poteto-help`、`/setup-pstack` |
+| 留下已验证的经验，或把旧经验带进新计划 | Compound Engineering | `/ce-compound`、`/ce-plan` |
+
+**同名和相近的技能怎么处理？** 比如输入 `/tdd` 会使用 Matt 的版本。pstack 的同名方法只供它自己的流程读取。想复用一套跑顺的步骤，选 `/potato-save-skill`。想记下已验证的故障判断，选 `/ce-compound`。同一项开发任务只走一条交付流程。
+
+首次使用 Matt 工程技能前，核对任务系统和文档位置。首次使用 pstack 前，核对模型和费用。两个 `setup` 命令都由你按需执行。[查看筛选依据、内部依赖和上游版本](installer/README.md)
+
+## 使用示例
+
+测试都过了，能交付了吗？假设你刚修完课程复制功能，拿不准该审查代码还是再测一遍。
+
+```text
+/potato-router 我修好了课程复制，测试都过了。
+我想确认用户打开副本后还能看到原来的视频。该用哪个技能？先别改代码。
+```
+
+**Router 的建议示例**
+
+> 推荐 **`/potato-verify`**，按用户的实际操作验收。
+>
+> 这个项目中，提交后弹窗关闭只说明任务已入队。还要等后台完成，打开副本，核对视频有没有跟过来。
+
+如果认同这个建议，就把它给出的开场话发给助手。
+
+```text
+/potato-verify 在隔离环境里，选一门主线为空、开放的 draft 分支里有一个视频的课程。
+从主线页面发起复制，等任务完成后打开副本，确认只有一个视频，名称和原视频一致。
+附上证据，没法验证的地方请标明。先别改代码。
+```
+
+这个例子改编自 Matt Pocock 的 [Course Video Manager](skills/potato-router/references/matt-course-video-manager.md#gap)。当时，测试工具替用户选好了草稿分支，真实的后台任务却读到了空主线。
 
 ## 按问题找技能
 
-知道想解决什么时，可以直接调用对应命令。点开技能名就能看到具体做法、中文提示词和来源。
+以下是完整的 22 个中文技能。点开技能名就能看到具体做法、中文提示词和来源。
 
 ### 需求还没说清楚
 
@@ -175,7 +214,7 @@ cp -R potato-skills/skills/potato-router potato-skills/skills/potato-verify pota
 | 有了规格，还要不要追问？什么时候拆任务？ | [根据手头的材料选下一步](skills/potato-router/references/matt-guide.md) |
 | 开头那个复制故障，为什么测试没发现？ | [从课程复制的规格、任务票追到代码和测试](skills/potato-router/references/matt-course-video-manager.md) |
 
-三篇文章随 Router 一起提供，也可以直接在线阅读。要调用专家的原版命令，请分别查看 [Matt 的安装说明](https://github.com/mattpocock/skills/blob/558baad362af1352fb24c7998d758ba15ed8d581/README.md#installation-30-second-setup) 和 [pstack 的安装说明](https://github.com/cursor/plugins/tree/aa9d1dfec8a1e0a24e6cd71fb4f85d8ce66e75cb/pstack#install)。
+三篇文章随 Router 一起提供。需要完整上游流程时，请分别查看 [Matt 的安装说明](https://github.com/mattpocock/skills/blob/558baad362af1352fb24c7998d758ba15ed8d581/README.md#installation-30-second-setup) 和 [pstack 的安装说明](https://github.com/cursor/plugins/tree/aa9d1dfec8a1e0a24e6cd71fb4f85d8ce66e75cb/pstack#install)。
 
 ### Compound Engineering · Kieran Klaassen 和 Trevin Chow
 

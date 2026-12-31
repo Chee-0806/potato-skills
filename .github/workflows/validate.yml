@@ -16,6 +16,10 @@ jobs:
       - name: Negative tests (breakage must be caught)
         run: python3 scripts/negative_test.py
 
+      - name: Build the self-contained npm archive
+        run: npm run bundle
+      - name: Check the curated catalog and install safeguards
+        run: npm test
       - name: Check manual skill boundaries
         run: python3 bench/run.py trigger --policy-only
       - name: Bench regression tests

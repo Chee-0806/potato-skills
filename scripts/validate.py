@@ -127,7 +127,7 @@ def check_skill_counts():
 
 def documentation_files():
     # 评测输入可能故意写错路径，运行产物也不属于项目文档。
-    for folder in (ROOT, ROOT / ".github", ROOT / "bench", ROOT / "bench/trigger"):
+    for folder in (ROOT, ROOT / ".github", ROOT / "installer", ROOT / "bench", ROOT / "bench/trigger"):
         yield from folder.glob("*.md")
     yield from SKILLS.rglob("*.md")
 

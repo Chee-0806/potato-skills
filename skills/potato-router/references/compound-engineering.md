@@ -2,7 +2,7 @@
 
 同事修好了插件版本不一致的问题。一个月后，你要给另一个平台接入插件。你需要知道的可能只有一件事：**两个清单的版本对不上，能不能直接把数字大的那个改小？**
 
-[Compound Engineering（CE）](https://github.com/EveryInc/compound-engineering-plugin/blob/0352f7cf2ca479365503629f964d7b67432e6375/README.md) 的做法是让解决问题的人留下必要的判断依据，让制定下一份计划的人主动查找这些依据。以下是 Potato 的中文选用指南。命令来自 Kieran Klaassen 和 Trevin Chow 共同维护的 CE 3.43.0，需[另行安装原作](https://github.com/EveryInc/compound-engineering-plugin/blob/0352f7cf2ca479365503629f964d7b67432e6375/README.md#install)，命令前缀以宿主显示为准。
+[Compound Engineering（CE）](https://github.com/EveryInc/compound-engineering-plugin/blob/0352f7cf2ca479365503629f964d7b67432e6375/README.md) 的做法是让解决问题的人留下必要的判断依据，让制定下一份计划的人主动查找这些依据。以下是 Potato 的中文选用指南。命令来自 Kieran Klaassen 和 Trevin Chow 共同维护的 CE 3.43.0。Claude Code 精选安装已包含 `/ce-compound` 和 `/ce-plan`。需要完整插件时可[另行安装原作](https://github.com/EveryInc/compound-engineering-plugin/blob/0352f7cf2ca479365503629f964d7b67432e6375/README.md#install)，命令前缀以宿主显示为准。
 
 ## 先看你手头有什么
 

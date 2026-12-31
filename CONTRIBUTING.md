@@ -27,6 +27,10 @@ python3 bench/run.py trigger
    `python3 scripts/validate.py --only bench-coverage` 直到通过；数量门槛以该检查为准。
 6. 更新 `.claude-plugin/marketplace.json` 的插件次版本号和介绍，同步 README 的技能总数和「按问题找技能」表格。开发分支允许清单领先最近标签一个 minor。发布时标签必须与清单完全一致。
 
+## 修改精选安装器
+
+[精选清单](installer/catalog.json)应与[首页入口](README.md#精选清单)一致。修改清单、安装代码或 npm 包时，先执行 `npm run bundle`，再执行 `npm test`，确认离线安装用例没有跳过。[打包和发布说明](installer/README.md#打包与发布)涵盖 npm 包与独立项目验收。
+
 ## 发布前核对
 
 - 核对 README 的安装示例、技能索引和版本下载链接。方法来源有变化时，更新 [方法对照](bench/COMMUNITY.md)，保留历史评测的版本和原始数字。
