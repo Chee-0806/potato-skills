@@ -4,18 +4,18 @@
     "name": "Chee-0806"
   },
   "metadata": {
-    "description": "用中文选用 AI 编程技能，了解 Lauren Tan 的协作方法、Matt Pocock 的开发流程和 Compound Engineering 的经验复用方法。"
+    "description": "用中文选用 AI 编程与写作技能，了解 Lauren Tan 的协作方法、Matt Pocock 的开发流程和 Compound Engineering 的经验复用方法。"
   },
   "plugins": [
     {
       "name": "potato-skills",
       "source": "./",
-      "description": "用中文描述开发难题，Router 结合项目推荐技能和开场话。含 16 个中文技能，涵盖 Lauren Tan（@poteto）的协作方法，附 Matt Pocock 工作流、实战案例和 Compound Engineering 中文指南。",
-      "version": "1.9.1",
+      "description": "用中文描述任务，Router 推荐技能和开场话。含 17 个中文技能，涵盖 Lauren Tan（@poteto）的协作方法和写作搭档，附 Matt Pocock 工作流、实战案例和 Compound Engineering 中文指南。",
+      "version": "1.10.0",
       "author": {
         "name": "Chee-0806"
       },
-      "keywords": ["skills", "prompts", "potato", "poteto", "pstack", "matt-pocock", "compound-engineering", "workflow"]
+      "keywords": ["skills", "prompts", "potato", "poteto", "pstack", "matt-pocock", "compound-engineering", "workflow", "writing"]
     }
   ]
 }

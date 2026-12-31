@@ -61,18 +61,19 @@ description: /potato-router 用户明确请你从技能中选一个或不知道�
 
 指定多路方案时，从已安装的 `/arena`、`/swarm` 中按说明选一项。明确要求多模型对抗审查时核对 `/interrogate`。只想在特定作者的技能包里继续探索，可用该包自带的导航（Matt 的 `/ask-matt` 或 pstack 的 `/poteto-help`）。核对 [pstack 原作与安装方式](https://github.com/cursor/plugins/tree/aa9d1dfec8a1e0a24e6cd71fb4f85d8ce66e75cb/pstack#install)。
 
-下表均为 Potato 中文技能。说明来源时沿用仓库分类。只有 Router 和 `potato-save-skill` 是项目原创，`potato-reframe` 和 `potato-sharpen` 是原版翻译，`potato-delusional` 是社区扩展，其余（含 `potato-verify`）均为方法提炼。不要把作者原作和 Potato 版本混称。
+下表均为 Potato 中文技能。说明来源时沿用仓库分类。Router、`potato-save-skill` 和 `potato-writing` 是项目原创，`potato-reframe` 和 `potato-sharpen` 是原版翻译，`potato-delusional` 是社区扩展，其余（含 `potato-verify`）均为方法提炼。不要把作者原作和 Potato 版本混称。
 
 | 用户说的情况 | 走哪个 | 说明 |
 | --- | --- | --- |
 | 知道想要什么，但叫不出名字 | `/potato-reframe` | 先补术语，再用新词重写需求 |
+| 想写文章、整理口述、审改简历或换读者写手册 | `/potato-writing` | 新稿先采访，旧稿先审阅。开场话保留只审不改等限制。仅受项飙观点启发，不能称为项飙原作 |
 | 有想法，但说不清 | `/potato-interview` | AI 反过来采访，一次一问 |
 | 交代了流程，怕跑偏 | `/potato-restate` | 先复述理解，等确认再动手 |
 | 准备自动化、长期交给 AI | `/potato-blindspots` | 把没说的判断依据、验收方式问出来 |
 | 方案太保守，想要量级提升 | `/potato-delusional` | 按基线设挑战目标和验收条件 |
 | 还没稳定流程，想先试试 | `/potato-plain-first` | 用最笨的办法先跑通 |
 | 全靠临时绕过，越改越乱 | `/potato-no-patch` | 按证据选最小根因修复 |
-| 写得太浅，一眼是通用套路 | `/potato-sharpen` | 按领域专家会做的事做深 |
+| 想按领域专家的问题深化提示词 | `/potato-sharpen` | 按领域专家会做的事做深 |
 | 给 AI 的规则文档越写越长、同一个错反复纠正 | `/potato-no-prose` | 三类判定，能机械化的落成检查，盲测后删文字 |
 | 流程跑顺了，想以后复用 | `/potato-save-skill` | 存成标准 SKILL.md |
 | 交付完要按原要求核验 | `/potato-verify` | 对照验收条件逐条找证据 |

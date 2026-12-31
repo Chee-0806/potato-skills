@@ -30,6 +30,14 @@ Potato Skills 独立维护。技能表中的「原版翻译」保留上游工作
 
 Lauren 的 `/poteto-mode` 有多种流程，其中 [Investigation](https://github.com/cursor/plugins/blob/aa9d1dfec8a1e0a24e6cd71fb4f85d8ce66e75cb/pstack/skills/poteto-mode/playbooks/investigation.md) 只读代码，交付带出处的解释或建议。不能仅凭安装列表里的技能名推断每次都会修改代码或提交 PR。使用前核对所装版本和具体流程。
 
+## 写作与署名
+
+[写作搭档](../skills/potato-writing/SKILL.md)为项目原创。项飙在[与刘博的访谈](https://m.huxiu.com/article/4838030.html?type=text)和[与后浪的对谈](https://www.thepaper.cn/newsDetail_forward_31271753)里讨论写作怎样让个人经验、思考和表达互相校准。我们把这个观察用在两处。起草前让作者有机会修正编辑的理解，审稿时检查一句话是否替作者多下了结论。不要用固定句式推断文章出自人还是 AI。
+
+采访和提纲确认参考 [Stacy Ennis 的代笔流程](https://stacyennis.com/hiring-a-ghostwriter/)和 [byline-skill 的访谈方法](https://github.com/linjiejim/byline-skill/blob/7f4aa73bf1d0e941ce8faf0df5bd6d7cb66626f3/references/interview-method.md)。场景分流、复核顺序、简历贡献归属与手册操作条件由 Potato 设计。可独立运行，不依赖外部技能或个人档案。
+
+[写作用例](tasks/potato-writing.json)是构造的场景。重点看助手是否在该停时停下、收到更正后能否清除旧假设，以及是否保住署名者能负责的事实。文风是否合适仍由作者判断。
+
 ## v1.7.0 的方法与评测来源
 
 以下是 2026-12-18 的审阅记录。

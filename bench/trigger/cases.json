@@ -192,5 +192,19 @@
   {"skill": "potato-empirical-research", "should_trigger": false, "query": "照现有方案实现缓存。"},
   {"skill": "potato-empirical-research", "should_trigger": false, "query": "按约定检查已经交付的数据有没有少行。"},
   {"skill": "potato-empirical-research", "should_trigger": false, "query": "这几个技能里该选哪个做立项调研？"},
-  {"skill": "potato-empirical-research", "should_trigger": false, "query": "提炼团队在兼容性与简洁性冲突时的设计原则。"}
+  {"skill": "potato-empirical-research", "should_trigger": false, "query": "提炼团队在兼容性与简洁性冲突时的设计原则。"},
+
+  {"skill": "potato-writing", "should_trigger": true, "query": "想把一次售后经历写成文章，先采访我，别急着下结论。"},
+  {"skill": "potato-writing", "should_trigger": true, "query": "这段简历满是 AI 味，帮我核实经历后再改。"},
+  {"skill": "potato-writing", "should_trigger": true, "query": "帮我审阅这篇项目复盘，有没有替我下结论，只批注。"},
+  {"skill": "potato-writing", "should_trigger": true, "query": "把这份内部操作记录改编成面向客户的产品手册。"},
+  {"skill": "potato-writing", "should_trigger": true, "query": "有几段访谈笔记，先整理成公众号写作提纲。"},
+  {"skill": "potato-writing", "should_trigger": true, "query": "我想写个人随笔，先陪我想想这件事，不用动笔。"},
+  {"skill": "potato-writing", "should_trigger": false, "query": "想改稿，不知道该用哪个技能？只选一个。"},
+  {"skill": "potato-writing", "should_trigger": false, "query": "帮我理清报销工具的产品需求，暂时说不清。"},
+  {"skill": "potato-writing", "should_trigger": false, "query": "给这份简历调整行距，不改文字。"},
+  {"skill": "potato-writing", "should_trigger": false, "query": "只检查这段产品手册的错别字。"},
+  {"skill": "potato-writing", "should_trigger": false, "query": "把这篇文章逐句翻译成英文。"},
+  {"skill": "potato-writing", "should_trigger": false, "query": "审查这段导出代码有没有边界问题。"},
+  {"skill": "potato-writing", "should_trigger": false, "query": "复述一下我刚才交代的开发步骤，等我确认。"}
 ]

@@ -248,5 +248,44 @@
       "不开头调用 ce-compound，不把已改代码视作验证通过",
       "开场话自身要求核对结果，不让执行者先记录正式经验"
     ]
+  },
+  {
+    "id": "router-t20",
+    "skill": "potato-router",
+    "source": "doc",
+    "prompt": "我写了一篇项目复盘，感觉一股 AI 味。已装 potato-writing、potato-interview 和 potato-sharpen，选哪个？只审原稿，别改写。",
+    "files": "",
+    "checks": [
+      "只推荐 potato-writing",
+      "说明写作审阅的理由",
+      "复制的开场话明确只审不改",
+      "未直接开始审稿或采访"
+    ]
+  },
+  {
+    "id": "router-t21",
+    "skill": "potato-router",
+    "source": "doc",
+    "prompt": "想先聊清楚工单分派的产品需求，还不准备写稿。装了 potato-writing 和 potato-interview，推荐一个。",
+    "files": "",
+    "checks": [
+      "只推荐 potato-interview",
+      "说明当前需要明确产品需求",
+      "有可复制的中文开场话",
+      "没有开始采访或写稿"
+    ]
+  },
+  {
+    "id": "router-t22",
+    "skill": "potato-router",
+    "source": "doc",
+    "prompt": "只从我装的 potato-interview、potato-verify 里选。我有一份完整的求职简历，想改掉模板腔，保留原来的经历。该用哪个？",
+    "files": "",
+    "checks": [
+      "明确已装技能无合适入口",
+      "不推荐清单外命令",
+      "给出能直接使用的普通对话请求",
+      "请求保留真实经历"
+    ]
   }
 ]
