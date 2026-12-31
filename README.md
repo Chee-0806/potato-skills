@@ -16,15 +16,19 @@
 curl -fsSL https://raw.githubusercontent.com/Chee-0806/potato-skills/main/install.sh | bash
 ```
 
-已下载仓库时，直接运行 `bash install.sh`。脚本调用 `npx skills add`，只装[精选清单](#精选清单)和必要依赖。遇到同名旧副本会停止，不会替你覆盖。想先看冲突，可运行 `bash install.sh --dry-run`。
+脚本按[精选清单](#精选清单)分别调用四次 `npx skills add`，从 Potato、Matt、pstack 和 Compound Engineering 原仓库点名安装。文件放在 `~/.agents/skills/`，Claude Code 通过 `~/.claude/skills/` 下的符号链接使用。遇到其他来源的同名技能会先停下。
 
-**以后更新**用下面的命令。如果提示选择范围，选全局。
+已下载仓库时用 `bash install.sh`，只看清单和冲突用 `bash install.sh --dry-run`。
+
+**以后更新**运行下面的命令，提示选择范围时选 `Global`。
 
 ```bash
 npx skills update
 ```
 
-它会检查已安装的技能。只想更新本仓库的全局技能，用 `npx skills update -g --source Chee-0806/potato-skills`。[查看脚本](install.sh) · [安装位置、更新范围和冲突处理](installer/README.md#全局安装与更新)
+也可以直接运行 `npx skills update -g`。这会检查所有全局技能，按各自的上游更新。只想更新一个技能可用 `npx skills update -g potato-router`。
+
+全局版保留上游原文和触发条件。pstack 的 `/how` 等入口还依赖技能目录外的文档或 Agent，需要完整配套时选下面的项目版。[查看脚本](install.sh) · [安装来源、依赖和冲突处理](installer/README.md#全局安装与更新)
 
 ### 只在当前项目用
 
@@ -34,7 +38,7 @@ npx skills update
 npx potato-skills
 ```
 
-项目版使用 npm 包（v1.11.0），只写入当前项目的 `.claude/`。它有独立的升级方式，`npx skills update` 不会更新这个副本。
+项目版使用 npm 包（v1.11.0），只写入当前项目的 `.claude/`。它固定专家版本，收窄部分自动触发条件，并带上精选流程所需的 pstack 资料和两个 Agent。`npx skills update` 不会更新这个副本。
 
 ### 试一条中文需求
 
@@ -105,7 +109,7 @@ cp -R potato-skills/skills/potato-router potato-skills/skills/potato-verify pota
 
 ## 精选清单
 
-**48 个用户入口**中，[22 个中文技能](#按问题找技能)涵盖 Router、需求澄清、项目决策、交付验收、经验复用和写作。其余 26 个来自三套专家工作流。碰到同一个问题时，按这次要交付的结果选一个起点。
+**48 个用户入口**中，[22 个中文技能](#按问题找技能)涵盖 Router、需求澄清、项目决策、交付验收、经验复用和写作。其余 26 个来自三套专家工作流。算上 3 个流程依赖，全局脚本会为 Claude Code 建立 51 个符号链接。
 
 | 你现在要做什么 | 专家 | 可用命令 |
 | --- | --- | --- |
@@ -122,7 +126,7 @@ cp -R potato-skills/skills/potato-router potato-skills/skills/potato-verify pota
 | 了解 pstack，配置模型 | Lauren Tan · pstack | `/poteto-help`、`/setup-pstack` |
 | 留下已验证的经验，或把旧经验带进新计划 | Compound Engineering | `/ce-compound`、`/ce-plan` |
 
-**同名和相近的技能怎么处理？** 比如输入 `/tdd` 会使用 Matt 的版本。pstack 的同名方法只供它自己的流程读取。想复用一套跑顺的步骤，选 `/potato-save-skill`。想记下已验证的故障判断，选 `/ce-compound`。同一项开发任务只走一条交付流程。
+**同名和相近的技能怎么处理？** 比如输入 `/tdd` 会使用 Matt 的版本。全局脚本不选 pstack 的同名技能，项目版只将它作为内部资料。想复用一套跑顺的步骤，选 `/potato-save-skill`。想记下已验证的故障判断，选 `/ce-compound`。同一项开发任务只走一条交付流程。
 
 首次使用 Matt 工程技能前，核对任务系统和文档位置。首次使用 pstack 前，核对模型和费用。两个 `setup` 命令都由你按需执行。[查看筛选依据、内部依赖和上游版本](installer/README.md)
 

@@ -4,7 +4,7 @@
 
 ## 怎么选出这些入口
 
-我们从 [Router 的选用边界](../skills/potato-router/SKILL.md) 和此前 pstack 共存试验中选取入口。[catalog.json](catalog.json) 逐项列出公开命令、内部依赖和上游版本。上游增加技能时，精选清单不会自动扩容。
+我们从 [Router 的选用边界](../skills/potato-router/SKILL.md) 和此前 pstack 共存试验中选取入口。[catalog.json](catalog.json) 逐项列出推荐入口、工作流依赖和项目版固定的上游版本。上游增加技能时，精选清单不会自动扩容。
 
 | 来源 | 公开入口 | 保留的工作流 |
 | --- | ---: | --- |
@@ -18,10 +18,10 @@
 - 说不清想要什么时用 `potato-interview`。已有方案，想找漏洞时选 Matt 的 `grill-me` 或 `grill-with-docs`。
 - 要先对齐理解时用 `potato-restate`。授权自主推进后才考虑 `poteto-mode`。同一个任务从 Matt 和 pstack 中选一条交付流程。
 - 复用已跑通的步骤用 `potato-save-skill`，精简常驻规则用 `potato-no-prose`，保留经过验证的经验才用 `ce-compound`。根据历史经验做计划用 `ce-plan`，已有规格要拆票用 `to-tickets`。
-- 只注册 Matt 的 `tdd`。pstack 的同名方法和 `in-your-own-words` 只留在它的内部资料中。两家的 `teach` 都不装。pstack 的 `reframe`、`sharpen`、`no-prose`，以及 CE 的 `ce-work`、`ce-noslop` 等也不装。
+- 只注册 Matt 的 `tdd`。全局脚本不选 pstack 的同名方法和 `in-your-own-words`，项目版只将它们作为内部资料。两家的 `teach` 都不装。pstack 的 `reframe`、`sharpen`、`no-prose`，以及 CE 的 `ce-work`、`ce-noslop` 等也不装。
 - `ask-matt` 和 `poteto-help` 只在点名时打开。原作者的导航涉及完整上游目录，其中一些命令在精选版里不可用。
 
-### 为什么还有内部文件
+### 项目版为什么还有内部文件
 
 - Matt 的 `grilling` 供采访使用。CE 的 `ce-doc-review` 和 `ce-bakeoff` 供规划时按条件调用。这 3 项对用户隐藏，仍能通过 Claude Code 的 Skill 工具调用。
 - Matt 的 `tdd`、`code-review`、`domain-modeling` 和 `codebase-design` 兼作依赖。收窄这 4 项和上述 3 个依赖的触发描述，保留原文正文。其他外部入口要求手动调用。描述只能引导模型，不能保证每种说法都不会误触发。
@@ -31,12 +31,20 @@
 
 在仓库根目录运行 `bash install.sh`（默认全局，也可加 `--global`）。没有下载仓库时，用[首页的一行命令](../README.md#安装)。需要 Bash、Git、Node.js 22.20+、npx，以及访问 GitHub 和 npm 公共包的网络权限。安装和更新都无需登录 npm。
 
-1. 先看冲突可用 `bash install.sh --dry-run`。已存在其他来源的同名技能、命令、链接或更新记录时，脚本会列出冲突并停止。用 `npx skills list -g` 核对来源，保留需要的版本和本地修改。脚本不会自动迁移原来的安装。
-2. 脚本调用 `npx skills add`，从 [curated 分支](https://github.com/Chee-0806/potato-skills/tree/curated/skills)安装 48 个用户入口和 3 个内部依赖。默认安装到 `~/.claude/skills/`。设置过 `CLAUDE_CONFIG_DIR` 时使用其下的 `skills/`。两个 Agent 通过 `agents/` 下的链接指向 `poteto-mode` 内的文件，更新技能时随之更新。
-3. 在不同项目新开 Claude Code 会话试用。Router 读取自身 `references/curated.json`。若项目也有同名入口，核对加载路径再判断用的是哪份。安装器不会改你的其他项目。
-4. 运行 `npx skills update`，有范围提示时选全局。只核对本仓库用 `npx skills check -g --source Chee-0806/potato-skills`，确认后运行 `npx skills update -g --source Chee-0806/potato-skills`。该筛选按仓库生效，同仓库的其他全局技能也可能被选中。
+先用 `bash install.sh --dry-run` 看待安装项和冲突。脚本调用四次 `npx skills add`，用 `--skill` 明确选中名称，使用 `--global --agent claude-code --symlink`。已在同一来源安装且链接完整的技能会跳过。四组都装过时不会重复下载。
 
-更新由 skills CLI 管理，跟随 Potato 筛选过的版本。新增入口时再跑一次安装脚本，只补缺项。已移除的入口需要自行核对。如果只装了中文版或上游专家原作，它们不会自动迁移到精选分支。请勿对存在本地修改的技能直接批量覆盖。
+| 官方仓库 | 全局选中的目录 | 数量 |
+| --- | --- | ---: |
+| [Chee-0806/potato-skills](https://github.com/Chee-0806/potato-skills) | 22 个中文技能 | 22 |
+| [mattpocock/skills](https://github.com/mattpocock/skills) | 15 个入口及 `grilling`，只从这里选 `tdd` | 16 |
+| [cursor/plugins](https://github.com/cursor/plugins/tree/main/harness/pstack/claude-code) | 只在 pstack 的 Claude Code 子目录中选择 | 9 |
+| [EveryInc/compound-engineering-plugin](https://github.com/EveryInc/compound-engineering-plugin) | `ce-plan`、`ce-compound` 及 `ce-doc-review`、`ce-bakeoff` | 4 |
+
+**安装位置。** skills CLI 将 51 个目录放到 `~/.agents/skills/`，并在 `~/.claude/skills/` 建符号链接。设置了 `CLAUDE_CONFIG_DIR` 时链接位于该目录的 `skills/` 下。遇到同名副本、断链、来源不一致等冲突，脚本会在第一次安装前停止。用 `npx skills list -g` 核对并保留需要的文件。中途网络出错时，已装好的组会保留，重跑只补缺项。
+
+**更新。** 用 `npx skills check -g` 查看变化。运行 `npx skills update` 选 `Global`，或直接运行 `npx skills update -g`，会更新所有受管的全局技能。只更新 Matt 这一来源可以用 `npx skills update -g --source mattpocock/skills`。上游可能改变触发条件或依赖。清单新增入口后重跑安装脚本。请勿用 `--discover` 代替重跑，它还会发现未精选的技能。
+
+**工作流差异。** 全局安装直接使用各家当前的原版，三个流程依赖也可能出现在技能列表里。脚本避免同名安装冲突，无法限制上游的自动触发。skills CLI 只安装技能目录，pstack 的 `/why`、`/blast-radius` 不引用 Claude Code 适配文档，其他七个入口会引用目录外的 [Claude Code 适配说明](https://github.com/cursor/plugins/blob/main/harness/pstack/claude-code/docs/harness/claude-code.md)。例如运行 `/how` 时可能找不到 `../../docs/harness/claude-code.md`。完整的 pstack 配套资料和 Agent 不随全局脚本安装。需要这些配套时可选项目版，并在新会话确认实际加载路径。
 
 ## 项目安装
 
@@ -84,11 +92,9 @@ npx --yes "file:../potato-skills"
 
 ## 打包与发布
 
-### 全局版走 GitHub
+### 维护全局安装清单
 
-调整精选清单时同步修改 [install.sh](../install.sh) 的技能名。合并到 `main` 后，[GitHub Actions](../.github/workflows/validate.yml) 会在检查通过后从源码和固定的专家提交生成 `curated` 分支内容。全局版不依赖 Potato 的 npm 包，也不用登录 npm 或手动发包。原来直接安装 `main` 的用户仍只会看到 22 个中文技能。
-
-本地预览可运行 `node installer/export-global.mjs <新目录>`。不要把生成的分支合回 `main`。更新后用隔离的主目录分别测试脚本新装和 `npx skills update`，核对记录中的 `ref`、技能路径与文件内容，再在两个项目里检查实际加载的技能。
+调整 [catalog.json](catalog.json) 后同步修改 [install.sh](../install.sh) 顶部的四组名称。测试会对照每个来源、数量、同名冲突和重复安装。提交到 `main` 即可更新公开脚本，不用登录或发布 npm。上游技能的更新直接由 skills CLI 处理。
 
 ### 项目版走 npm
 

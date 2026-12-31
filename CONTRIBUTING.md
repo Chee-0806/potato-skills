@@ -29,7 +29,7 @@ python3 bench/run.py trigger
 
 ## 修改精选安装器
 
-[精选清单](installer/catalog.json)应与[首页入口](README.md#精选清单)一致。修改清单、安装代码或 npm 包时，先执行 `npm run bundle`，再执行 `npm test`，确认离线安装用例没有跳过。[打包和发布说明](installer/README.md#打包与发布)涵盖全局版 GitHub 自动同步和项目版 npm 包的独立验收。修改全局版无需发布 npm 包。
+[精选清单](installer/catalog.json)应与[首页入口](README.md#精选清单)一致。修改清单、安装代码或 npm 包时，先执行 `npm run bundle`，再执行 `npm test`，确认离线安装用例没有跳过。[打包和发布说明](installer/README.md#打包与发布)涵盖全局脚本的四个官方来源和项目版 npm 包的独立验收。修改全局版无需发布 npm 包。
 
 ## 发布前核对
 
