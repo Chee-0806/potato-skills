@@ -1,0 +1,4 @@
+interface:
+  display_name: "写作"
+  short_description: "根据已经确认的材料和作者口吻起草新稿，写到指定位置停笔"
+  default_prompt: "用 $potato-writing-write 按刚才确认的提纲写一篇短文，只给正文。"

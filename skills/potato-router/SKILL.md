@@ -23,6 +23,21 @@ description: /potato-router 用户明确请你从技能中选一个或不知道�
 
 ## 选入口时看什么
 
+### 写作专家 · 按本轮交付物选一个入口
+
+写作系列由 Potato 设计，受项飙的观点启发。要确认产品需求走原有需求采访。先看作者允许做到哪一步。“想写故事”只说明用途。请你提问且明确不列提纲、先不动笔，就选写作采访。已委托确认后成稿或审读，才按连续流程推荐。
+
+| 本轮要什么 | 入口 |
+| --- | --- |
+| 从采访写到审稿、先审再问再改，或不确定写作从哪开始 | `/potato-writing` |
+| 只采访、挖素材或试口吻 | `/potato-writing-interview` |
+| 从笔记或口述里选材、排结构，不写正文 | `/potato-writing-outline` |
+| 依据已确认材料直接写新稿 | `/potato-writing-write` |
+| 只审现稿，找出替作者下的结论 | `/potato-writing-review` |
+| 已有原稿，按要求改动或换读者 | `/potato-writing-rewrite` |
+
+单步优先推荐对应技能。只有总入口可用时，可让它只完成这一步。开场话写清作者允许的终点，特别是只审不改、只改指定句子。
+
 ### Matt Pocock 的开发流程
 
 沿用已有材料，跳过已完成的步骤。首次使用工程组先核实任务系统、标签和文档位置是否已配置，参见 [Matt 原作与安装说明](https://github.com/mattpocock/skills/blob/558baad362af1352fb24c7998d758ba15ed8d581/README.md#installation-30-second-setup)。下表是该版本的入口，实际以已安装说明为准。
@@ -61,7 +76,7 @@ description: /potato-router 用户明确请你从技能中选一个或不知道�
 
 指定多路方案时，从已安装的 `/arena`、`/swarm` 中按说明选一项。明确要求多模型对抗审查时核对 `/interrogate`。只想在特定作者的技能包里继续探索，可用该包自带的导航（Matt 的 `/ask-matt` 或 pstack 的 `/poteto-help`）。核对 [pstack 原作与安装方式](https://github.com/cursor/plugins/tree/aa9d1dfec8a1e0a24e6cd71fb4f85d8ce66e75cb/pstack#install)。
 
-下表均为 Potato 中文技能。说明来源时沿用仓库分类。只有 Router 和 `potato-save-skill` 是项目原创，`potato-reframe` 和 `potato-sharpen` 是原版翻译，`potato-delusional` 是社区扩展，其余（含 `potato-verify`）均为方法提炼。不要把作者原作和 Potato 版本混称。
+下表均为 Potato 中文技能。说明来源时沿用仓库分类。Router、`potato-save-skill` 和写作系列是项目原创，`potato-reframe` 和 `potato-sharpen` 是原版翻译，`potato-delusional` 是社区扩展，其余（含 `potato-verify`）均为方法提炼。不要把作者原作和 Potato 版本混称。
 
 | 用户说的情况 | 走哪个 | 说明 |
 | --- | --- | --- |
@@ -72,7 +87,7 @@ description: /potato-router 用户明确请你从技能中选一个或不知道�
 | 方案太保守，想要量级提升 | `/potato-delusional` | 按基线设挑战目标和验收条件 |
 | 还没稳定流程，想先试试 | `/potato-plain-first` | 用最笨的办法先跑通 |
 | 全靠临时绕过，越改越乱 | `/potato-no-patch` | 按证据选最小根因修复 |
-| 写得太浅，一眼是通用套路 | `/potato-sharpen` | 按领域专家会做的事做深 |
+| 想按领域专家的问题深化提示词 | `/potato-sharpen` | 按领域专家会做的事做深 |
 | 给 AI 的规则文档越写越长、同一个错反复纠正 | `/potato-no-prose` | 三类判定，能机械化的落成检查，盲测后删文字 |
 | 流程跑顺了，想以后复用 | `/potato-save-skill` | 存成标准 SKILL.md |
 | 交付完要按原要求核验 | `/potato-verify` | 对照验收条件逐条找证据 |

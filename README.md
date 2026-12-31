@@ -4,7 +4,7 @@
 
 把问题交给 **`/potato-router`**。它会结合你的项目，推荐一个适合当前阶段的技能，解释为什么选它，再给你一句可以直接发给助手的中文指令。如果已装技能都不合适，也能用普通对话继续。
 
-Potato Skills 提供 16 个中文技能，涵盖 Lauren Tan（土豆姐）的 AI 协作方法，另附 Matt Pocock 开发流程和 Compound Engineering 项目经验复用的中文指南。专家原版技能需另行安装。
+当前源码包含 22 个中文技能，涵盖 Lauren Tan（土豆姐）的 AI 协作方法和[写作与审稿](#写作与审稿)。另附 Matt Pocock 开发流程和 Compound Engineering 项目经验复用的中文指南。专家原版技能需另行安装。
 
 [下载 v1.9.1 技能包](https://github.com/Chee-0806/potato-skills/releases/download/v1.9.1/potato-skills-only-1.9.1.zip) · [安装](#安装) · [按问题找技能](#按问题找技能) · [读专家工作流](#读专家工作流)
 
@@ -35,9 +35,11 @@ Potato Skills 提供 16 个中文技能，涵盖 Lauren Tan（土豆姐）的 AI
 
 ## 安装
 
+> **试用写作功能**　已发布的 v1.9.1 不含写作技能。只想审稿，可以单独复制 [`potato-writing-review/`](skills/potato-writing-review)。要用完整流程，把 [`skills/`](skills) 下的 `potato-writing/` 和五个 `potato-writing-*/` 文件夹并排放进助手的技能目录，再重新加载。需要中文推荐时一并更新 `potato-router/`。已有同名目录请先备份。
+
 第一次试用，可以先装负责推荐的 Router 和负责验收的 Verify。[v1.9.1](https://github.com/Chee-0806/potato-skills/releases/tag/v1.9.1) 的 Router 已包含 Compound Engineering 推荐和中文指南，执行原版命令需另装插件。
 
-1. [下载技能包](https://github.com/Chee-0806/potato-skills/releases/download/v1.9.1/potato-skills-only-1.9.1.zip)，解压后找到 `potato-router/` 和 `potato-verify/`。
+1. [下载 v1.9.1 技能包](https://github.com/Chee-0806/potato-skills/releases/download/v1.9.1/potato-skills-only-1.9.1.zip)，解压后找到 `potato-router/` 和 `potato-verify/`。
 2. 把这两个文件夹完整放进助手的技能目录（例如 Claude Code 的 `~/.claude/skills/`），保留 `references/`。重新加载后确认能看到这两个技能。
 3. 打开自己的项目，输入 `/potato-router`，接着用中文说你做到了哪一步、还有什么拿不准。命令前缀以助手里显示的为准。
 
@@ -101,6 +103,35 @@ cp -R potato-skills/skills/potato-router potato-skills/skills/potato-verify ~/.c
 | 已经写了要求，得到的总是泛泛而谈的回答 | [`/potato-sharpen`](skills/potato-sharpen/SKILL.md) | 原版翻译 | 明确调用 |
 | 任务步骤多，想先听助手复述它打算怎么做 | [`/potato-restate`](skills/potato-restate/SKILL.md) | 方法提炼 | 按需协作 |
 
+### 写作与审稿
+
+有一段经历，想写成文章，可以这样开头。
+
+```text
+/potato-writing 我想写一篇项目复盘。有人开始用我的工具了，我高兴又有点怕。
+先采访我，等我确认主线再写。写完帮我检查有没有替我加感悟。
+```
+
+如果你说“先问我，不用列提纲”，Router 会推荐写作采访。说“等我确认后写成稿并审读”，它会推荐总入口。
+
+用总入口写新稿，助手在动笔这一轮读取起草和审稿方法。只要正文时，审稿意见不会附在文末。已有初稿想改时，先审原文，问清影响改法的疑点，再按你的回答改写、复核。
+
+| 我遇到的问题 | 用哪个技能 | 来源 | 调用方式 |
+| --- | --- | --- | --- |
+| 想一起写完并审稿，或先审再问再改 | [`/potato-writing`](skills/potato-writing/SKILL.md) | 项目原创 | 按需协作 |
+| 只想聊聊经历、读者和口吻 | [`/potato-writing-interview`](skills/potato-writing-interview/SKILL.md) | 项目原创 | 按需协作 |
+| 有口述和笔记，想选材料、排结构 | [`/potato-writing-outline`](skills/potato-writing-outline/SKILL.md) | 项目原创 | 按需协作 |
+| 材料已确认，直接写一份新稿 | [`/potato-writing-write`](skills/potato-writing-write/SKILL.md) | 项目原创 | 按需协作 |
+| 找出稿子里替我下的结论，只审不改 | [`/potato-writing-review`](skills/potato-writing-review/SKILL.md) | 项目原创 | 按需协作 |
+| 按确认的分工改简历，或把内部记录改成客户手册 | [`/potato-writing-rewrite`](skills/potato-writing-rewrite/SKILL.md) | 项目原创 | 按需协作 |
+
+五个环节都能单独用。在同一段对话里接着做，助手会沿用前面确认过的事实、可公开的原话和仍没想明白的地方。
+
+```text
+/potato-writing-review 简历写着“我主导改造，效率提升 40%”。
+我只整理了工单，40% 是团队估算。帮我看哪里写过头了，先别改。
+```
+
 ### 项目需要做决定
 
 | 我遇到的问题 | 用哪个技能 | 来源 | 调用方式 |
@@ -155,6 +186,12 @@ cp -R potato-skills/skills/potato-router potato-skills/skills/potato-verify ~/.c
 /potato-router 我们在做新平台适配，想把以前发布踩过的坑变成这次的验收项。
 项目里有 docs/solutions，允许写计划，先别实施。推荐一个入口。
 ```
+
+### 项飙谈写作与经验
+
+[项飙与刘博的访谈](https://m.huxiu.com/article/4838030.html?type=text)谈到，文字很流畅，读者却可能看不出写作者为什么要说这些话。举个写作练习的例子。作者只说过“上线时间还没定”，编辑希望突出担当，稿子就写成了“从那天起，我下定决心……”。这句决心需要问过作者。
+
+Potato 据此设计了写作搭档。五个环节的具体做法由项目维护，项飙没有发布这套技能。[看方法来源](bench/COMMUNITY.md#写作与署名) · [看写作场景用例](bench/tasks/potato-writing.json)
 
 ## 验证与反馈
 
