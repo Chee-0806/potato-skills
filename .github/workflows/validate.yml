@@ -11,6 +11,9 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
       - name: Run repository checks
         run: python3 scripts/validate.py
       - name: Negative tests (breakage must be caught)
@@ -39,3 +42,34 @@ jobs:
       - name: Trigger tests skipped (no API key)
         if: env.HAS_API_KEY != 'true'
         run: echo "::notice::ANTHROPIC_API_KEY 未配置，跳过触发测试。在 Settings → Secrets 里添加后即可启用。"
+
+  curated:
+    needs: [validate, trigger]
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && github.repository == 'Chee-0806/potato-skills'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    concurrency: sync-curated
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Sync reviewed skills for npx skills update
+        run: |
+          set -euo pipefail
+          tree="$RUNNER_TEMP/curated"
+          git worktree add --detach "$tree" origin/curated
+          node installer/export-global.mjs "$RUNNER_TEMP/export"
+          rsync -a --delete --exclude=.git "$RUNNER_TEMP/export/" "$tree/"
+          cd "$tree"
+          git add -- README.md licenses skills
+          if git diff --cached --quiet; then exit 0; fi
+          # A delayed run must not publish an older version over a newer main.
+          git fetch origin main
+          if [ "$(git rev-parse FETCH_HEAD)" != "$GITHUB_SHA" ]; then exit 0; fi
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
+            commit -m "同步全局精选技能（${GITHUB_SHA:0:12}）"
+          git push origin HEAD:refs/heads/curated

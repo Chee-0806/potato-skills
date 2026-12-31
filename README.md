@@ -6,32 +6,56 @@
 
 ## 安装
 
-使用 **Claude Code** 时，在目标项目根目录打开终端，运行下面这条命令。需要 Node.js 18+ 和 npm。安装器在用户主目录（`~`）会停止，请先进入项目目录。
+在 Claude Code 里用中文选技能，可以一次装好 **22 个中文技能和 26 个精选专家入口**。
+
+### 全局安装，所有项目共用
+
+在任意目录运行。需要 Bash、Git 和 Node.js 22.20+（含 npx）。无需登录 npm。
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/Chee-0806/potato-skills/main/install.sh | bash
+```
+
+已下载仓库时，直接运行 `bash install.sh`。脚本调用 `npx skills add`，只装[精选清单](#精选清单)和必要依赖。遇到同名旧副本会停止，不会替你覆盖。想先看冲突，可运行 `bash install.sh --dry-run`。
+
+**以后更新**用下面的命令。如果提示选择范围，选全局。
+
+```bash
+npx skills update
+```
+
+它会检查已安装的技能。只想更新本仓库的全局技能，用 `npx skills update -g --source Chee-0806/potato-skills`。[查看脚本](install.sh) · [安装位置、更新范围和冲突处理](installer/README.md#全局安装与更新)
+
+### 只在当前项目用
+
+需要 Node.js 18+ 和 npm。先进入项目根目录，项目版在主目录 `~` 下会停止。
 
 ```bash
 npx potato-skills
 ```
 
-首次运行时，npx 可能会询问是否下载 `potato-skills`。确认后，安装器把 **22 个中文技能和 26 个精选专家入口** 放进当前项目的 `.claude/`。专家文件已经打进 npm 包，无需另外安装三个上游仓库。安装器不会改动用户级技能目录，也不会运行专家脚本。
+项目版使用 npm 包（v1.11.0），只写入当前项目的 `.claude/`。它有独立的升级方式，`npx skills update` 不会更新这个副本。
 
-在同一个项目里新开 Claude Code 会话，试试这句话。
+### 试一条中文需求
+
+在目标项目里新开 Claude Code 会话，试试这句话。
 
 ```text
 /potato-router 规格已经评审通过，想把它拆成能独立验收的任务。
-只从项目已装的技能里选一个，先别建票。
+只从已装的技能里选一个，先别建票。
 ```
 
 预期会推荐 Matt Pocock 的 `/to-tickets`，并提示先确认任务系统。Router 只给建议。你决定继续后，再把它给出的开场话发给助手。
 
-### 预览和升级
+### 项目版预览和升级
 
 | 你想做什么 | 在项目根目录运行 |
 | --- | --- |
-| 先看清单和冲突，不写项目文件 | `npx potato-skills --dry-run` |
+| 预览项目级安装和冲突 | `npx potato-skills --dry-run` |
 | 查看本次运行的安装器版本 | `npx potato-skills --version` |
 | 从未修改的项目级 v1.10.0 中文包升级 | `npx potato-skills --upgrade` |
 
-同版本重复运行会跳过相同文件。发现同名不同内容时，安装器在写入前停止并指出路径。`--upgrade` 只会备份并替换与 v1.10.0 发布包一致的 Router，其他本地修改会保留。用户级安装和插件请沿用原渠道升级。[查看备份位置、离线安装和加载检查](installer/README.md)
+项目版同版本重复运行会跳过相同文件。发现同名不同内容时，安装器在写入前停止并指出路径。`--upgrade` 只会备份并替换与 v1.10.0 发布包一致的 Router，其他本地修改会保留。插件安装请沿用插件渠道升级。[查看备份位置、离线安装和加载检查](installer/README.md)
 
 <details>
 <summary>只装中文技能，或在其他助手中使用</summary>
@@ -40,7 +64,7 @@ npx potato-skills
 
 ### ZIP 下载
 
-[下载 v1.11.0 中文技能包](https://github.com/Chee-0806/potato-skills/releases/download/v1.11.0/potato-skills-only-1.11.0.zip)，解压后把所需文件夹并排放进助手的技能目录，保留子目录。只想选技能就装 `potato-router/`，验收开发成果可加 `potato-verify/`。完整写作流程需要 `potato-writing/` 和五个 `potato-writing-*/` 目录。
+[下载 v1.12.0 中文技能包](https://github.com/Chee-0806/potato-skills/releases/download/v1.12.0/potato-skills-only-1.12.0.zip)，解压后把所需文件夹并排放进助手的技能目录，保留子目录。只想选技能就装 `potato-router/`，验收开发成果可加 `potato-verify/`。完整写作流程需要 `potato-writing/` 和五个 `potato-writing-*/` 目录。
 
 ### Claude Code 插件
 
