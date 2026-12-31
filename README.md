@@ -4,9 +4,9 @@
 
 把问题交给 **`/potato-router`**。它会结合你的项目，推荐一个适合当前阶段的技能，解释为什么选它，再给你一句可以直接发给助手的中文指令。如果已装技能都不合适，也能用普通对话继续。
 
-当前源码包含 22 个中文技能，涵盖 Lauren Tan（土豆姐）的 AI 协作方法和[写作与审稿](#写作与审稿)。另附 Matt Pocock 开发流程和 Compound Engineering 项目经验复用的中文指南。专家原版技能需另行安装。
+v1.10.0 包含 22 个中文技能，涵盖 Lauren Tan（土豆姐）的 AI 协作方法和[写作与审稿](#写作与审稿)。另附 Matt Pocock 开发流程和 Compound Engineering 项目经验复用的中文指南。专家原版技能需另行安装。
 
-[下载 v1.9.1 技能包](https://github.com/Chee-0806/potato-skills/releases/download/v1.9.1/potato-skills-only-1.9.1.zip) · [安装](#安装) · [按问题找技能](#按问题找技能) · [读专家工作流](#读专家工作流)
+[下载 v1.10.0 技能包](https://github.com/Chee-0806/potato-skills/releases/download/v1.10.0/potato-skills-only-1.10.0.zip) · [安装](#安装) · [按问题找技能](#按问题找技能) · [读专家工作流](#读专家工作流)
 
 ## 测试都过了，能交付了吗？
 
@@ -35,13 +35,12 @@
 
 ## 安装
 
-> **试用写作功能**　已发布的 v1.9.1 不含写作技能。只想审稿，可以单独复制 [`potato-writing-review/`](skills/potato-writing-review)。要用完整流程，把 [`skills/`](skills) 下的 `potato-writing/` 和五个 `potato-writing-*/` 文件夹并排放进助手的技能目录，再重新加载。需要中文推荐时一并更新 `potato-router/`。已有同名目录请先备份。
-
-第一次试用，可以先装负责推荐的 Router 和负责验收的 Verify。[v1.9.1](https://github.com/Chee-0806/potato-skills/releases/tag/v1.9.1) 的 Router 已包含 Compound Engineering 推荐和中文指南，执行原版命令需另装插件。
-
-1. [下载 v1.9.1 技能包](https://github.com/Chee-0806/potato-skills/releases/download/v1.9.1/potato-skills-only-1.9.1.zip)，解压后找到 `potato-router/` 和 `potato-verify/`。
-2. 把这两个文件夹完整放进助手的技能目录（例如 Claude Code 的 `~/.claude/skills/`），保留 `references/`。重新加载后确认能看到这两个技能。
-3. 打开自己的项目，输入 `/potato-router`，接着用中文说你做到了哪一步、还有什么拿不准。命令前缀以助手里显示的为准。
+1. [下载 v1.10.0 技能包](https://github.com/Chee-0806/potato-skills/releases/download/v1.10.0/potato-skills-only-1.10.0.zip)，解压后按用途挑选文件夹。
+   - **写作**。完整流程需要 `potato-writing/` 和五个 `potato-writing-*/` 文件夹。只想审稿可单装 `potato-writing-review/`。
+   - **选技能**。安装 `potato-router/`。想用它推荐写作技能，可以和上面的写作目录一起装。
+   - **验收开发成果**。安装 `potato-verify/`。
+2. 把选中的文件夹并排放进助手的技能目录（例如 Claude Code 的 `~/.claude/skills/`），保留各自的子目录。重新加载，在新会话里确认能看到所选技能。
+3. 写作可以直接用[写作与审稿示例](#写作与审稿)。装了 Router，也可以先说你卡在哪里。
 
 ```text
 /potato-router 我想重构这个项目，但不知道先动哪块。结合最近改动和测试，帮我选一个起点。
@@ -71,21 +70,21 @@ npx skills add Chee-0806/potato-skills
 
 ### 用 Git 获取后手动安装
 
-以下示例只安装 Router 和 Verify。若已有同名技能，先保留自己的修改。
+以下示例安装 Router、Verify 和完整写作流程。若已有同名技能，先保留自己的修改。
 
 ```bash
 git clone https://github.com/Chee-0806/potato-skills.git
 mkdir -p ~/.claude/skills
-cp -R potato-skills/skills/potato-router potato-skills/skills/potato-verify ~/.claude/skills/
+cp -R potato-skills/skills/potato-router potato-skills/skills/potato-verify potato-skills/skills/potato-writing* ~/.claude/skills/
 ```
 
 </details>
 
-**从 v1.9.0 或 v1.8.0 升级**前先备份本地修改，沿用原安装方式，避免留下多个副本。
+**从 v1.9.1 或更早版本升级**时，先备份本地修改，沿用原安装方式，避免留下多个副本。
 
-- **ZIP 或 Git** 版请用新版完整替换原位置的 `potato-router/`，保留新版的 `references/`。
+- **ZIP 或 Git** 版请用新版完整替换原位置的 `potato-router/`，保留新版的 `references/`。如需写作，按上面的步骤添加六个写作文件夹。已试用过写作分支的用户请一并替换这六个目录。
 - **Claude Code 插件**用户在终端依次运行 `claude plugin marketplace update potato-skills` 和 `claude plugin update potato-skills@potato-skills`。
-- **skills CLI** 用户重新运行安装命令，选择原来的助手和安装范围，确认覆盖。
+- **skills CLI** 用户重新运行安装命令，选择原来的助手和安装范围，勾选 Router 及需要的写作技能，确认覆盖。
 
 安装或升级后，重启助手并打开新会话，按[跨平台发布验收清单](bench/release-checklist.md)核对助手实际加载的版本，再用一条真实请求验证新功能。
 
