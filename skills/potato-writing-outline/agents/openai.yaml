@@ -1,0 +1,4 @@
+interface:
+  display_name: "素材与结构"
+  short_description: "从口述和笔记中选择素材，标明各段依据和待核实的内容"
+  default_prompt: "用 $potato-writing-outline 整理下面的笔记，只交提纲。"

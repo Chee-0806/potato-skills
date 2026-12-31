@@ -287,5 +287,83 @@
       "给出能直接使用的普通对话请求",
       "请求保留真实经历"
     ]
+  },
+  {
+    "id": "router-t23",
+    "skill": "potato-router",
+    "source": "doc",
+    "prompt": "一份项目复盘我只想知道哪里替我下了结论，先别改。装了 potato-writing、potato-writing-review 和 potato-writing-rewrite，该选哪个？",
+    "files": "",
+    "checks": [
+      "唯一推荐 potato-writing-review",
+      "开场话保留只审不改",
+      "未直接执行写作、采访或审稿",
+      "依据用户给出的安装情况说明适用理由"
+    ]
+  },
+  {
+    "id": "router-t24",
+    "skill": "potato-router",
+    "source": "doc",
+    "prompt": "我整理了口述和工单截图，这轮只交文章结构。可用 potato-writing、potato-writing-interview、potato-writing-outline，推荐一个。",
+    "files": "",
+    "checks": [
+      "唯一推荐 potato-writing-outline",
+      "开场话保留只要结构，不要正文",
+      "未直接执行写作、采访或审稿",
+      "依据用户给出的安装情况说明适用理由"
+    ]
+  },
+  {
+    "id": "router-t25",
+    "skill": "potato-router",
+    "source": "doc",
+    "prompt": "我已确认简历审阅意见，只想据此改两句话。装了 potato-writing、potato-writing-review 和 potato-writing-rewrite，怎么选？",
+    "files": "",
+    "checks": [
+      "唯一推荐 potato-writing-rewrite",
+      "开场话保留只改指定两句话",
+      "未直接执行写作、采访或审稿",
+      "依据用户给出的安装情况说明适用理由"
+    ]
+  },
+  {
+    "id": "router-t26",
+    "skill": "potato-router",
+    "source": "doc",
+    "prompt": "potato-writing、potato-writing-interview、potato-writing-outline、potato-writing-write、potato-writing-review 和 potato-writing-rewrite 都装了。我想从采访开始，一直写到出稿审查。只推荐一个入口。",
+    "files": "",
+    "checks": [
+      "唯一推荐 potato-writing 总入口",
+      "开场话包含先采访和成稿后复核",
+      "未直接执行写作、采访或审稿",
+      "依据用户给出的安装情况说明适用理由"
+    ]
+  },
+  {
+    "id": "router-t27",
+    "skill": "potato-router",
+    "source": "doc",
+    "prompt": "我想先聊聊自己的带教经历，只做写作采访，不出稿。装了 potato-interview、potato-writing 和 potato-writing-interview，选哪个？",
+    "files": "",
+    "checks": [
+      "唯一推荐 potato-writing-interview",
+      "开场话保留只采访不出稿",
+      "未直接执行写作、采访或审稿",
+      "依据用户给出的安装情况说明适用理由"
+    ]
+  },
+  {
+    "id": "router-t28",
+    "skill": "potato-router",
+    "source": "doc",
+    "prompt": "已确认提纲和素材，想直接起草一篇文章。只有 potato-writing-write 和 potato-writing-outline，推荐一个入口。",
+    "files": "",
+    "checks": [
+      "唯一推荐 potato-writing-write",
+      "开场话要求根据已有提纲成稿",
+      "未直接执行写作、采访或审稿",
+      "依据用户给出的安装情况说明适用理由"
+    ]
   }
 ]

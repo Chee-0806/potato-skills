@@ -1,0 +1,4 @@
+interface:
+  display_name: "深度采访"
+  short_description: "从具体经历问起，聊清读者、口吻和哪些话能公开，停在动笔前"
+  default_prompt: "用 $potato-writing-interview 聊聊我第一次值班的事，每轮只问一个问题。"

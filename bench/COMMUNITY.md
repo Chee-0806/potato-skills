@@ -34,7 +34,7 @@ Lauren 的 `/poteto-mode` 有多种流程，其中 [Investigation](https://githu
 
 [写作搭档](../skills/potato-writing/SKILL.md)为项目原创。项飙在[与刘博的访谈](https://m.huxiu.com/article/4838030.html?type=text)和[与后浪的对谈](https://www.thepaper.cn/newsDetail_forward_31271753)里讨论写作怎样让个人经验、思考和表达互相校准。我们把这个观察用在两处。起草前让作者有机会修正编辑的理解，审稿时检查一句话是否替作者多下了结论。不要用固定句式推断文章出自人还是 AI。
 
-采访和提纲确认参考 [Stacy Ennis 的代笔流程](https://stacyennis.com/hiring-a-ghostwriter/)和 [byline-skill 的访谈方法](https://github.com/linjiejim/byline-skill/blob/7f4aa73bf1d0e941ce8faf0df5bd6d7cb66626f3/references/interview-method.md)。场景分流、复核顺序、简历贡献归属与手册操作条件由 Potato 设计。可独立运行，不依赖外部技能或个人档案。
+采访和提纲确认参考 [Stacy Ennis 的代笔流程](https://stacyennis.com/hiring-a-ghostwriter/)和 [byline-skill 的访谈方法](https://github.com/linjiejim/byline-skill/blob/7f4aa73bf1d0e941ce8faf0df5bd6d7cb66626f3/references/interview-method.md)。场景分流、复核顺序、简历贡献归属与手册操作条件由 Potato 设计。[采访](../skills/potato-writing-interview/SKILL.md)、[提纲](../skills/potato-writing-outline/SKILL.md)、[起草](../skills/potato-writing-write/SKILL.md)、[审读](../skills/potato-writing-review/SKILL.md)和[改写](../skills/potato-writing-rewrite/SKILL.md)可独立使用，也可由总入口按需串联。
 
 [写作用例](tasks/potato-writing.json)是构造的场景。重点看助手是否在该停时停下、收到更正后能否清除旧假设，以及是否保住署名者能负责的事实。文风是否合适仍由作者判断。
 

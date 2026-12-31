@@ -23,6 +23,21 @@ description: /potato-router 用户明确请你从技能中选一个或不知道�
 
 ## 选入口时看什么
 
+### 写作专家 · 按本轮交付物选一个入口
+
+写作系列由 Potato 设计，受项飙的观点启发。要确认产品需求走原有需求采访。要找文章里能用的亲身经历走写作采访。
+
+| 本轮要什么 | 入口 |
+| --- | --- |
+| 从采访写到审稿、先审再问再改，或不确定写作从哪开始 | `/potato-writing` |
+| 只聊经历、读者和口吻 | `/potato-writing-interview` |
+| 从笔记或口述里选材、排结构，不写正文 | `/potato-writing-outline` |
+| 依据已确认材料直接写新稿 | `/potato-writing-write` |
+| 只审现稿，找出替作者下的结论 | `/potato-writing-review` |
+| 已有原稿，按要求改动或换读者 | `/potato-writing-rewrite` |
+
+单步优先推荐对应技能。只有总入口可用时，可让它只完成这一步。开场话写清作者允许的终点，特别是只审不改、只改指定句子。
+
 ### Matt Pocock 的开发流程
 
 沿用已有材料，跳过已完成的步骤。首次使用工程组先核实任务系统、标签和文档位置是否已配置，参见 [Matt 原作与安装说明](https://github.com/mattpocock/skills/blob/558baad362af1352fb24c7998d758ba15ed8d581/README.md#installation-30-second-setup)。下表是该版本的入口，实际以已安装说明为准。
@@ -61,12 +76,11 @@ description: /potato-router 用户明确请你从技能中选一个或不知道�
 
 指定多路方案时，从已安装的 `/arena`、`/swarm` 中按说明选一项。明确要求多模型对抗审查时核对 `/interrogate`。只想在特定作者的技能包里继续探索，可用该包自带的导航（Matt 的 `/ask-matt` 或 pstack 的 `/poteto-help`）。核对 [pstack 原作与安装方式](https://github.com/cursor/plugins/tree/aa9d1dfec8a1e0a24e6cd71fb4f85d8ce66e75cb/pstack#install)。
 
-下表均为 Potato 中文技能。说明来源时沿用仓库分类。Router、`potato-save-skill` 和 `potato-writing` 是项目原创，`potato-reframe` 和 `potato-sharpen` 是原版翻译，`potato-delusional` 是社区扩展，其余（含 `potato-verify`）均为方法提炼。不要把作者原作和 Potato 版本混称。
+下表均为 Potato 中文技能。说明来源时沿用仓库分类。Router、`potato-save-skill` 和写作系列是项目原创，`potato-reframe` 和 `potato-sharpen` 是原版翻译，`potato-delusional` 是社区扩展，其余（含 `potato-verify`）均为方法提炼。不要把作者原作和 Potato 版本混称。
 
 | 用户说的情况 | 走哪个 | 说明 |
 | --- | --- | --- |
 | 知道想要什么，但叫不出名字 | `/potato-reframe` | 先补术语，再用新词重写需求 |
-| 想写文章、整理口述、审改简历或换读者写手册 | `/potato-writing` | 新稿先采访，旧稿先审阅。开场话保留只审不改等限制。仅受项飙观点启发，不能称为项飙原作 |
 | 有想法，但说不清 | `/potato-interview` | AI 反过来采访，一次一问 |
 | 交代了流程，怕跑偏 | `/potato-restate` | 先复述理解，等确认再动手 |
 | 准备自动化、长期交给 AI | `/potato-blindspots` | 把没说的判断依据、验收方式问出来 |

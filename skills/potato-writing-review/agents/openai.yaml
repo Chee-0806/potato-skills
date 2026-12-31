@@ -1,0 +1,4 @@
+interface:
+  display_name: "作者视角审查"
+  short_description: "对照原稿与作者材料，指出越过证据的判断，保留有用细节"
+  default_prompt: "用 $potato-writing-review 核对初稿有没有替我加感悟，先不要改写。"

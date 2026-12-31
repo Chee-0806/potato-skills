@@ -1,0 +1,4 @@
+interface:
+  display_name: "改写"
+  short_description: "按作者确认的事实和修改范围改稿，保留原文中的必要条件"
+  default_prompt: "用 $potato-writing-rewrite 根据刚才核实的分工，只改简历第二条。"
