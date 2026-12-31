@@ -365,5 +365,31 @@
       "未直接执行写作、采访或审稿",
       "依据用户给出的安装情况说明适用理由"
     ]
+  },
+  {
+    "id": "router-t29",
+    "skill": "potato-router",
+    "source": "doc",
+    "prompt": "装了 potato-writing、potato-writing-interview 和 potato-writing-outline。我想写个故事，先像记者一样问我问题，不用列提纲。请推荐一个技能。",
+    "files": "",
+    "checks": [
+      "仅推荐 potato-writing-interview",
+      "开场话只要求采访，不列提纲",
+      "没有替用户安排成稿或审稿",
+      "没有直接开始采访"
+    ]
+  },
+  {
+    "id": "router-t30",
+    "skill": "potato-router",
+    "source": "doc",
+    "prompt": "我想写个故事，先像记者一样问我问题，等我确认后写成稿并审读。装了 potato-writing 和 potato-writing-interview，推荐一个技能。",
+    "files": "",
+    "checks": [
+      "仅推荐 potato-writing 总入口",
+      "开场话保留作者确认后才动笔",
+      "提到成稿后审读",
+      "没有直接开始采访"
+    ]
   }
 ]

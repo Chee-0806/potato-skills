@@ -261,5 +261,9 @@
   {"skill": "potato-writing-rewrite", "should_trigger": false, "query": "把这篇文章翻译成法语。"},
   {"skill": "potato-writing-rewrite", "should_trigger": false, "query": "先采访我再决定这篇要怎么改。"},
   {"skill": "potato-writing-rewrite", "should_trigger": false, "query": "修复程序错误。"},
-  {"skill": "potato-writing-rewrite", "should_trigger": false, "query": "按提纲起草新文章。"}
+  {"skill": "potato-writing-rewrite", "should_trigger": false, "query": "按提纲起草新文章。"},
+  {"skill": "potato-writing", "should_trigger": false, "query": "我想写个故事，先像记者一样问我问题，不用列提纲。"},
+  {"skill": "potato-writing", "should_trigger": true, "query": "我想写个故事，先像记者一样问我问题，等我确认后写成稿并审读。"},
+  {"skill": "potato-writing-interview", "should_trigger": true, "query": "想写一篇人物稿，今天只聊素材，别替我安排结构。"},
+  {"skill": "potato-writing-interview", "should_trigger": false, "query": "我想写个故事，先像记者一样问我问题，等我确认后写成稿并审读。"}
 ]

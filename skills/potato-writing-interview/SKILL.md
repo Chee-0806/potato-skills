@@ -1,6 +1,6 @@
 ---
 name: potato-writing-interview
-description: /potato-writing-interview 仅为写文章、简历或手册做访谈、挖经历、想清楚表达或试口吻，一次问一个问题。要连续采访并写稿用 potato-writing。产品需求澄清和只问选哪个技能时跳过。
+description: /potato-writing-interview 写作单步采访。只聊经历、挖素材、试口吻或想清写作立场，尤其明确不列提纲、问完就停或暂不动笔时使用。委托把经历写成文章且先做采访时用 potato-writing。产品需求澄清和选技能时跳过。
 ---
 
 # /potato-writing-interview 写作采访
