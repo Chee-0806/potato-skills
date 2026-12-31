@@ -6,7 +6,7 @@ body:
     id: scenario
     attributes:
       label: 你遇到的真实场景
-      description: 用你自己的原话写，越具体越好。不要写「希望 AI 更聪明」这类笼统描述。
+      description: 可以贴出当时发给助手的那句话。请先去掉个人信息、密钥和私有代码。
     validations:
       required: true
   - type: textarea

@@ -1,6 +1,8 @@
 # 参与 potato-skills
 
-补充中文指南时，请链接到原作者的具体版本，标明安装前提、会改动什么、何时需要用户确认。教学示例和真实项目记录要分开写。引用工单或提交时，只描述记录能证明的事。
+补充专家指南时，链接到原作的具体版本。对照[精选清单](installer/catalog.json)，标明哪些命令需另装，哪些只是内部依赖。写清调用前要配置什么、会改动什么、何时需要用户确认。
+
+教学推演和项目记录分开写。工单里有验收条件，能说明团队提过这个要求。要说它已经通过，还需要测试结果或其他交付证据。
 
 ## 提交前必须通过
 
@@ -52,8 +54,7 @@ tag=$(git describe --tags --exact-match HEAD) &&
 
 ## 改技能内容
 
-只能由 bench 数据驱动：先跑 `python3 bench/run.py bench --mode full` 拿到基线，
-改动后重跑，同一任务的检查项通过数不能倒退。回滚用 `git revert`，不要硬重置。
+改技能前，先用 `python3 bench/run.py bench --mode full` 记录基线。根据评测结果修改，改后重跑同一组题。逐题核对，检查项通过数不能倒退。需要回滚时用 `git revert`，不要硬重置。
 
 只改 Router 时，可在修改前后用 `python3 bench/run.py bench --mode full --skills potato-router` 跑同一组题。改题后先用旧技能重建基线，逐题核对回答与判分理由。详见[评测说明](bench/README.md)。
 

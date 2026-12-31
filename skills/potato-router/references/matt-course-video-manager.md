@@ -6,13 +6,13 @@
 
 在 Matt 的课程管理工具里，测试课 Tiny Course 有一个视频。可从课程主线点“复制”，后台却说找不到可以复制的内容。视频去哪儿了？
 
-**空的是主线。视频还在草稿里。**
+**主线是空的，视频还在草稿里。**
 
 要解释这次失败，得回到 2026 年 12 月 16 日的一份规格。Matt 想让几个人和各自的 AI 同时编辑一门课，还能决定哪些改动可以发布。这就引出了一个新问题。有人想复制这门课时，应该给他哪一版？
 
 ## 从一条决定，读到两份代码改动
 
-| 读到这里，你能回答 | 在项目里看什么 | 跳转 |
+| 问题 | 在项目里看什么 | 跳转 |
 | --- | --- | --- |
 | 为什么允许主线为空？ | 父规格里的两条用户故事 | [02　规格](#spec) |
 | 为什么不能直接关掉旧写法？ | 一张任务票的三个前置条件 | [03　拆票](#tickets) |
@@ -23,6 +23,8 @@
 | 哪些工作可以说做完了？ | 合并记录、检查和未决项 | [08　复核](#audit) |
 
 **版本与来源**　依据 [Course Video Manager](https://github.com/mattpocock/course-video-manager) 截至 2026 年 12 月 30 日的公开记录。开头把[缺陷票](https://github.com/mattpocock/course-video-manager/issues/3141)与[修复 PR 的验证记录](https://github.com/mattpocock/course-video-manager/pull/3142)放在一起讲。Tiny Course 是验证用课。文中区分代码、提交者报告和 GitHub 检查，未在本地重跑该项目。
+
+文中提到的 Matt 命令都在 Potato 的精选清单中。只读案例无需安装。只装了中文包的读者，调用这些命令前需[另装 Matt 技能](https://github.com/mattpocock/skills/blob/558baad362af1352fb24c7998d758ba15ed8d581/README.md#installation-30-second-setup)。
 
 ---
 
@@ -45,7 +47,7 @@
 
 ### 一次追问留下了什么？
 
-规格末尾 Further Notes 记下了 12 月 16 日的讨论。第 15 问（Q15）留下的决定是，命令行写入课程时必须显式传 `--branch`。同一处还标出哪些旧决定已经被取代。接手的人可以从这里分辨哪些结论仍然有效。
+规格末尾 Further Notes 记下了 12 月 16 日的讨论。第 15 问（Q15）留下的决定是，命令行写入课程时必须显式传 `--branch`。同一处还标出哪些旧决定已经被取代。
 
 > 对照[工作流解读](matt-workflow.md)和[选用指南](matt-guide.md)里的 [`/grill-with-docs`](https://github.com/mattpocock/skills/blob/558baad362af1352fb24c7998d758ba15ed8d581/skills/engineering/grill-with-docs/SKILL.md) 和 [`/to-spec`](https://github.com/mattpocock/skills/blob/558baad362af1352fb24c7998d758ba15ed8d581/skills/engineering/to-spec/SKILL.md)，这里能看到的是追问留下的决定及其写进规格后的样子。公开材料没有逐句问答，也无法据此还原 Matt 调用了哪些命令。
 
@@ -77,7 +79,7 @@
 
 这张票把验收分成六项，覆盖旧数据、命令行、浏览器、发布、草稿查询和配套技能。由于涉及已有数据，票上还明确了谁来把关。提交者要在 PR 里报告迁移演练的数字，由 Matt 亲自合并。
 
-> 对照 [`/to-tickets`](https://github.com/mattpocock/skills/blob/558baad362af1352fb24c7998d758ba15ed8d581/skills/engineering/to-tickets/SKILL.md) 读这张票，最有用的是末尾的依赖。试着逐条问一句，“今天删掉旧写法，哪项操作会先用不了？”
+> 对照 [`/to-tickets`](https://github.com/mattpocock/skills/blob/558baad362af1352fb24c7998d758ba15ed8d581/skills/engineering/to-tickets/SKILL.md) 读这张票，可以从末尾的依赖倒推。今天删掉旧写法，哪项操作会先用不了？
 
 [↑ 返回案例索引](#start)
 
@@ -87,7 +89,7 @@
 
 ## 04　从第 15 问追到一次视频改名
 
-[实现 PR #3140](https://github.com/mattpocock/course-video-manager/pull/3140) 改了 191 个文件。先挑一个能看见结果的动作。Agent 从主线读到了一个视频的 ID，想把它从 `intro.mp4` 改为 `renamed.mp4`。它没说要改哪一版，系统应该替它选吗？
+[实现 PR #3140](https://github.com/mattpocock/course-video-manager/pull/3140) 改了 191 个文件。以其中一条改名测试为例。Agent 从主线读到了一个视频的 ID，想把它从 `intro.mp4` 改为 `renamed.mp4`。它没说要改哪一版，系统应该替它选吗？
 
 ### 沿着 Q15 看三种结果
 
@@ -105,7 +107,7 @@
 
 [读取测试](https://github.com/mattpocock/course-video-manager/blob/d0f34ec798fd023a0ee14a2da69031c7440b3bb1/apps/local/app/cli/cli-branch-writes.test.ts#L214-L243) 保留了一个方便的默认值。没选分支，就看主线当前版本。浏览器里，[建分支的测试](https://github.com/mattpocock/course-video-manager/blob/d0f34ec798fd023a0ee14a2da69031c7440b3bb1/apps/local/app/features/branch-bar/name-your-branch.browser.test.tsx#L123-L136) 也会检查建好后仍在同一门课，地址多了 `?branch=rework`。
 
-> 留意这个差别。改名时，系统要求你说清写到哪里。复制课程时，后台第一步恰好是**读出原课程**。它会读到哪一版？
+> 改名时，系统要求你说清写到哪里。复制课程时，后台第一步恰好是**读出原课程**。它会读到哪一版？
 
 [↑ 返回案例索引](#start)
 
@@ -115,9 +117,9 @@
 
 ## 05　移走 30 份草稿，留下 25 条空主线
 
-[迁移脚本 0092](https://github.com/mattpocock/course-video-manager/blob/d0f34ec798fd023a0ee14a2da69031c7440b3bb1/packages/core/db/migrations/0092_main_has_no_draft.sql#L36-L73) 做了一件很具体的事。它给旧草稿建分支，然后修改草稿记录指向的分支 ID。原来那份草稿还在，里面的视频也不需要重新复制。
+[迁移脚本 0092](https://github.com/mattpocock/course-video-manager/blob/d0f34ec798fd023a0ee14a2da69031c7440b3bb1/packages/core/db/migrations/0092_main_has_no_draft.sql#L36-L73) 给旧草稿建分支，然后修改草稿记录指向的分支 ID。原来那份草稿还在，里面的视频也不需要重新复制。
 
-这里有两个容易看混的词。**Draft** 是可编辑的内容，**`draft`** 是接收旧内容的分支名。若这个名字已被占用，脚本另取 `main-draft`。这次演练没有遇到重名。
+**Draft** 是可编辑的内容，**`draft`** 是接收旧内容的分支名。若这个名字已被占用，脚本另取 `main-draft`。这次演练没有遇到重名。
 
 ### Matt 合并前，PR 交出了哪些数字？
 
@@ -145,11 +147,11 @@
 
 [缺陷票 #3141](https://github.com/mattpocock/course-video-manager/issues/3141) 写明，负责 #3040 的 Agent 在实现时发现了复制故障。按 12 月 28 日的记录（UTC），12:51 开出 [#3140](https://github.com/mattpocock/course-video-manager/pull/3140)，14:23 开出缺陷票，16:23 Matt 合并原改动，16:39 才有[修复 PR](https://github.com/mattpocock/course-video-manager/pull/3142)。
 
-也就是说，合并之前问题就已经记录在案。新票还明确写了它依赖 #3140。至于为什么决定拆成两个 PR，公开记录里没有完整的讨论。
+新票还明确写了它依赖 #3140。至于为什么决定拆成两个 PR，公开记录里没有完整的讨论。
 
 ### 同一门课，同一个复制任务，两条路径
 
-假设主线为空，`draft` 分支里有一个视频。这正是 Tiny Course 的情况。打开合并时的代码，从两处调用分别往下读。
+Tiny Course 的主线为空，`draft` 分支里有一个视频。同一份数据，走两条路径会得到不同的结果。
 
 | 从哪里进来 | 实际读到了什么 |
 | --- | --- |

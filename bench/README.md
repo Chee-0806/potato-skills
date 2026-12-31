@@ -2,7 +2,7 @@
 
 使用 Python 3.10+，脚本只依赖标准库。在带标签的 Git 仓库根目录运行下列命令。GitHub 的源码压缩包可以跑单元测试和手动命令检查。只含技能的安装包不含评测脚本。
 
-想看各版本测了什么，先读[验证记录](VALIDATION.md)。`tasks/files/` 下的 README 等文件是给模型的题目材料，可能刻意包含过时说法。
+想知道新版安装脚本遇到冲突会怎么处理，先看 [v1.12.1 安装验收](https://github.com/Chee-0806/potato-skills/releases/download/v1.12.1/acceptance-v1.12.1.md)。想看技能在各轮对照里表现如何，读[验证记录](VALIDATION.md)。`tasks/files/` 下的 README 等文件是给模型的题目材料，可能刻意包含过时说法。
 
 ```bash
 python3 -m unittest discover -s bench -p 'test_*.py'
@@ -15,7 +15,7 @@ python3 bench/run.py trigger --policy-only
 
 1. 方法忠实度：手动技能看显式命令和相似普通问题是否被区别对待。离线模式只检查标签与调用标记。带模型的触发测试分开标注显式命令和自然请求。
 2. 实际结果：看程序验证器、逐项理由和未满足的条件。技能专属流程题会把命令同时展示给两组，只有 s0 附上对应的 `SKILL.md` 全文。它不会自动展开 `references/`，也不会扫描真实项目。两组都没有网页工具，requires_web 指定的检查项（序号从 1 开始）一律记未通过，单列原因为 capability。
-3. 成本：看时间、token 和工具调用，不能用便宜替代结果或规定步骤。
+3. 成本：看时间、token 和工具调用，比较成本前，先核对两组是否完成了相同的任务和规定步骤。
 
 ## 在 Claude Code 中验证自动审稿
 

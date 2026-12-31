@@ -1,8 +1,8 @@
 # 下次开发，怎么用上这次踩过的坑？
 
-同事修好了插件版本不一致的问题。一个月后，你要给另一个平台接入插件。你需要知道的可能只有一件事：**两个清单的版本对不上，能不能直接把数字大的那个改小？**
+假设两个平台的插件清单写了不同的版本号。**能不能直接把数字大的那个改小？** 在 Compound Engineering 项目里，做决定前要先查有没有人可能装过高版本。
 
-[Compound Engineering（CE）](https://github.com/EveryInc/compound-engineering-plugin/blob/0352f7cf2ca479365503629f964d7b67432e6375/README.md) 的做法是让解决问题的人留下必要的判断依据，让制定下一份计划的人主动查找这些依据。以下是 Potato 的中文选用指南。命令来自 Kieran Klaassen 和 Trevin Chow 共同维护的 CE 3.43.0。Claude Code 精选安装已包含 `/ce-compound` 和 `/ce-plan`。需要完整插件时可[另行安装原作](https://github.com/EveryInc/compound-engineering-plugin/blob/0352f7cf2ca479365503629f964d7b67432e6375/README.md#install)，命令前缀以宿主显示为准。
+[Compound Engineering（CE）](https://github.com/EveryInc/compound-engineering-plugin/blob/0352f7cf2ca479365503629f964d7b67432e6375/README.md) 的做法是让解决问题的人留下必要的判断依据，让制定下一份计划的人主动查找这些依据。以下是 Potato 的中文选用指南。命令来自 Kieran Klaassen 和 Trevin Chow 共同维护的 CE 3.43.0。全局版和项目版都选了 `/ce-compound` 和 `/ce-plan`。只装中文包或需要完整插件时可[另行安装原作](https://github.com/EveryInc/compound-engineering-plugin/blob/0352f7cf2ca479365503629f964d7b67432e6375/README.md#install)，命令前缀以宿主显示为准。
 
 ## 先看你手头有什么
 
@@ -33,10 +33,10 @@ CE 仓库里有一份[版本恢复记录](https://github.com/EveryInc/compound-e
 
 [`/ce-plan`](https://github.com/EveryInc/compound-engineering-plugin/blob/0352f7cf2ca479365503629f964d7b67432e6375/skills/ce-plan/SKILL.md) 可能写入计划文件。默认经验目录是 `docs/solutions/`，计划目录是 `docs/plans/`。[项目配置](https://github.com/EveryInc/compound-engineering-plugin/blob/0352f7cf2ca479365503629f964d7b67432e6375/docs/guides/configuration.md)可以更改根目录。外部知识库需要单独确认访问能力。
 
-**验收时看一条具体变化。** 假设未来有人只改了某个平台的版本，哪项检查会失败，会留下什么证据？过去记录中的版本号、数量和适用平台都要重新核对。
+假设未来有人只改了某个平台的版本，哪项检查会失败，会留下什么证据？过去记录中的版本号、数量和适用平台都要重新核对。
 
 ## 在完整流程里处于哪一步
 
-[原作工作流](https://github.com/EveryInc/compound-engineering-plugin/blob/0352f7cf2ca479365503629f964d7b67432e6375/docs/guides/README.md)允许从已有成果开始。方向不明时可先探索，用 `/ce-brainstorm` 明确需求，`/ce-plan` 补实施与验收，`/ce-work` 执行、审查并按权限交付。解决了值得保留的问题，再用 `/ce-compound` 评估。这些步骤由用户按需启动。Router 每次只推荐一个入口，不安装、不自动串联。
+[原作工作流](https://github.com/EveryInc/compound-engineering-plugin/blob/0352f7cf2ca479365503629f964d7b67432e6375/docs/guides/README.md)允许从已有成果开始。方向不明时可先探索，用 `/ce-brainstorm`（需另装）明确需求，`/ce-plan` 补实施与验收，`/ce-work`（需另装）执行、审查并按权限交付。解决了值得保留的问题，再用 `/ce-compound` 评估。这些步骤由用户按需启动。Router 每次只推荐一个入口，不安装、不自动串联。
 
 中文示例由 Potato 编写。原作记录和代码能证明历史经验被后续计划引用，无法证明当时具体调用过哪些命令。

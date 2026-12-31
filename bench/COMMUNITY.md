@@ -16,7 +16,7 @@ Potato Skills 独立维护。技能表中的「原版翻译」保留上游工作
 
 ### 从中文问题找到 Matt Pocock 的原版技能
 
-[Router](../skills/potato-router/SKILL.md) 参考 [Matt 的工作流](https://github.com/mattpocock/skills/blob/558baad362af1352fb24c7998d758ba15ed8d581/skills/engineering/ask-matt/SKILL.md) 区分讨论、规格、拆票与交付。例如，已有规格、需要分次完成但还没拆票，先用 `/to-tickets`。如果已经有一张就绪票，只打算做这一张，则考虑 `/implement`。原版需要另行安装。
+[Router](../skills/potato-router/SKILL.md) 参考 [Matt 的工作流](https://github.com/mattpocock/skills/blob/558baad362af1352fb24c7998d758ba15ed8d581/skills/engineering/ask-matt/SKILL.md) 区分讨论、规格、拆票与交付。例如，已有规格、需要分次完成但还没拆票，先用 `/to-tickets`。如果已经有一张就绪票，只打算做这一张，则考虑 `/implement`。[两种精选安装](../installer/README.md)都选了这两个命令。只装中文包时，需另装对应原作。
 
 例如，Matt 的 [diagnosing-bugs](https://github.com/mattpocock/skills/blob/558baad362af1352fb24c7998d758ba15ed8d581/skills/engineering/diagnosing-bugs/SKILL.md) 会从复现走到修复和验证。用户只允许读代码时，Router 可以直接给一句只读排查请求。[对照题](tasks/potato-router.json)分别检查只读排查与授权修复。
 
@@ -24,7 +24,7 @@ Potato Skills 独立维护。技能表中的「原版翻译」保留上游工作
 
 ### Compound Engineering 的项目经验
 
-[CE 原作](https://github.com/EveryInc/compound-engineering-plugin/blob/0352f7cf2ca479365503629f964d7b67432e6375/docs/guides/README.md)分别用 [ce-compound](https://github.com/EveryInc/compound-engineering-plugin/blob/0352f7cf2ca479365503629f964d7b67432e6375/skills/ce-compound/SKILL.md) 评估已验证的经验和 [ce-plan](https://github.com/EveryInc/compound-engineering-plugin/blob/0352f7cf2ca479365503629f964d7b67432e6375/skills/ce-plan/SKILL.md) 规划下一项任务。Potato 提供[中文选用说明](../skills/potato-router/references/compound-engineering.md)和跨作者推荐，不分发 CE 插件。只需保存步骤或审计文字时仍使用现有 Potato 入口。[独立会话对照](ce-history.md)检验了相关记录对计划的影响。
+[CE 原作](https://github.com/EveryInc/compound-engineering-plugin/blob/0352f7cf2ca479365503629f964d7b67432e6375/docs/guides/README.md)分别用 [ce-compound](https://github.com/EveryInc/compound-engineering-plugin/blob/0352f7cf2ca479365503629f964d7b67432e6375/skills/ce-compound/SKILL.md) 评估已验证的经验和 [ce-plan](https://github.com/EveryInc/compound-engineering-plugin/blob/0352f7cf2ca479365503629f964d7b67432e6375/skills/ce-plan/SKILL.md) 规划下一项任务。Potato 提供[中文选用说明](../skills/potato-router/references/compound-engineering.md)。两种精选安装都选了这两个入口和两个规划依赖。只装中文包或要使用 CE 的其他流程时，需另装相应原作。只需保存步骤或审计文字时仍使用现有 Potato 入口。[独立会话对照](ce-history.md)检验了相关记录对计划的影响。
 
 ### pstack 的只读调查
 

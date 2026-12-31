@@ -6,9 +6,9 @@
 
 同事发来一份规格，说“照这个做”。你需要重新问一轮需求吗？有了规格，能不能直接用 `/implement-spec`？
 
-**一份规格，可能对应三种不同的起点。**
+计划已明确，一次能做完且允许提交，用 `/implement`。跨会话又没拆票，先 `/to-tickets`。规格和任务依赖都齐了，想整组交给 Agent，才考虑 `/implement-spec`。
 
-一次能做完，直接 `/implement`。跨会话又没拆票，先 `/to-tickets`。规格和任务依赖都齐了，想整组交给 Agent，才考虑 `/implement-spec`。
+**安装范围**　Potato 的全局版和项目版都选了 Matt 的 15 个入口。标有「需另装」的命令不在精选清单里，使用前请看 [Matt 的安装说明](https://github.com/mattpocock/skills/blob/558baad362af1352fb24c7998d758ba15ed8d581/README.md#installation-30-second-setup)。只装 Potato 中文包时，文中的 Matt 命令都需另装。
 
 ## 选一句最像你现在的话
 
@@ -28,7 +28,7 @@
 
 [`/ask-matt`](https://github.com/mattpocock/skills/blob/558baad362af1352fb24c7998d758ba15ed8d581/docs/engineering/ask-matt.md) 只推荐 Matt 这套技能中的入口，不会替你调用下一条命令，也不检查本机是否装齐。第一次在仓库里用工程流程，先看 [`/setup-matt-pocock-skills`](https://github.com/mattpocock/skills/blob/558baad362af1352fb24c7998d758ba15ed8d581/skills/engineering/setup-matt-pocock-skills/SKILL.md)，确认任务系统、标签和文档位置。
 
-**使用说明**　点击索引跳到对应章节，点击带链接的命令查看原文。开场话由 Potato 编写，沿用[上一篇](matt-workflow.md)的虚构试读场景。请把示例中的票号和分支换成自己的。命令前缀以宿主为准。
+**使用说明**　开场话由 Potato 编写，沿用[上一篇](matt-workflow.md)的虚构试读场景。请把示例中的票号和分支换成自己的。命令前缀以宿主为准。
 
 ---
 
@@ -36,7 +36,7 @@
 
 ## 02　有了想法，哪些选择还没定？
 
-**先判断要花几次会话才能把问题谈清楚。** 哪怕开发要做一个月，今天就能定下来的事，也不必先建一张跨会话的决策清单。
+有些功能要做一个月，规则却能在今天谈清。选择追问方式时，先估计讨论本身需要几次会话。
 
 ### 没有项目目录，想请人挑战一下想法
 
@@ -52,7 +52,7 @@
 
 ### 规则彼此牵连，一次连问题都列不完
 
-用 [`/wayfinder`](https://github.com/mattpocock/skills/blob/558baad362af1352fb24c7998d758ba15ed8d581/docs/engineering/wayfinder.md)。例如要把个人写作工具改成多人协作系统，发布权限、版本归属、旧内容迁移互相影响。把待定事项记录在任务系统中，逐个决定。
+用 [`/wayfinder`](https://github.com/mattpocock/skills/blob/558baad362af1352fb24c7998d758ba15ed8d581/docs/engineering/wayfinder.md)（需另装）。例如要把个人写作工具改成多人协作系统，发布权限、版本归属、旧内容迁移互相影响。把待定事项记录在任务系统中，逐个决定。
 
 > `/wayfinder` 我们要支持多人编辑。先梳理哪些决定会影响后续选择，从最先需要拍板的一项开始。当前只做规划。
 
@@ -68,16 +68,16 @@
 
 ## 03　继续问我，我也答不上来
 
-**答案可能在代码里、资料里、另一个人那里，或者只有实际操作才看得出来。** 先找对来源，避免把一个能查证的事实变成一轮意见征询。
+“旧链接现在指向哪一稿”可以查代码。“是否允许撤回送审稿”得问编辑部。
 
 | 卡住的问题 | 先做什么 |
 | --- | --- |
 | 现在的链接究竟读取哪个版本？ | 让 Agent 查当前代码、测试或运行结果 |
-| 上游接口是否承诺保留旧版本？ | [`/research`](https://github.com/mattpocock/skills/blob/558baad362af1352fb24c7998d758ba15ed8d581/skills/engineering/research/SKILL.md) 查一手材料 |
-| 编辑部允许撤回已经送审的版本吗？ | [`/to-questionnaire`](https://github.com/mattpocock/skills/blob/558baad362af1352fb24c7998d758ba15ed8d581/skills/productivity/to-questionnaire/SKILL.md) 整理给负责人确认的问题 |
-| 两种按钮排法，哪种更不容易发错版本？ | [`/prototype`](https://github.com/mattpocock/skills/blob/558baad362af1352fb24c7998d758ba15ed8d581/skills/engineering/prototype/SKILL.md) 做一次性原型 |
+| 上游接口是否承诺保留旧版本？ | [`/research`](https://github.com/mattpocock/skills/blob/558baad362af1352fb24c7998d758ba15ed8d581/skills/engineering/research/SKILL.md)（需另装）查一手材料 |
+| 编辑部允许撤回已经送审的版本吗？ | [`/to-questionnaire`](https://github.com/mattpocock/skills/blob/558baad362af1352fb24c7998d758ba15ed8d581/skills/productivity/to-questionnaire/SKILL.md)（需另装）整理给负责人确认的问题 |
+| 两种按钮排法，哪种更不容易发错版本？ | [`/prototype`](https://github.com/mattpocock/skills/blob/558baad362af1352fb24c7998d758ba15ed8d581/skills/engineering/prototype/SKILL.md)（需另装）做一次性原型 |
 
-### 明确要带回来什么
+### 查资料、问同事和跑原型
 
 **查资料**　Matt 的研究技能会委派调查，并把带出处的结论写成项目里的 Markdown。只想读一段现有代码时，直接提问就够了。
 
@@ -91,7 +91,7 @@
 
 > `/prototype` 在独立目录里用假数据做两种版本选择界面。我要让同事试着找回周一发过的稿件，观察他能否选对。不要接生产系统。
 
-**带回主线**　结果改变了需求，回到 [02　澄清方向](#decide)。已能决定，去 [04　整理交接](#spec)。如果唯一问题是没听懂上一段回答，用 [`/wait-what`](https://github.com/mattpocock/skills/blob/558baad362af1352fb24c7998d758ba15ed8d581/skills/productivity/wait-what/SKILL.md) 请 Agent 换种说法。
+**带回主线**　结果改变了需求，回到 [02　澄清方向](#decide)。已能决定，去 [04　整理交接](#spec)。如果唯一问题是没听懂上一段回答，用 [`/wait-what`](https://github.com/mattpocock/skills/blob/558baad362af1352fb24c7998d758ba15ed8d581/skills/productivity/wait-what/SKILL.md)（需另装）请 Agent 换种说法。
 
 [↑ 返回场景索引](#start)
 
@@ -163,11 +163,9 @@
 
 ## 06　同样一句“链接错了”，三种入口
 
-**先分清你在处理一份报告、追查一次故障，还是执行已经确定的修复。** 看见“Bug”这个词，还不足以选命令。
-
 ### 收到外部反馈，事实还不清楚
 
-反馈里只有“昨天发的打不开”。可能是链接失效，也可能是访问者换了账号。用 [`/triage`](https://github.com/mattpocock/skills/blob/558baad362af1352fb24c7998d758ba15ed8d581/docs/engineering/triage.md) 查看原始报告，核对现状，判断应补信息、交给人还是交给 Agent。它依赖已配置的任务系统和标签。
+反馈里只有“昨天发的打不开”。可能是链接失效，也可能是访问者换了账号。用 [`/triage`](https://github.com/mattpocock/skills/blob/558baad362af1352fb24c7998d758ba15ed8d581/docs/engineering/triage.md)（需另装）查看原始报告，核对现状，判断应补信息、交给人还是交给 Agent。它依赖已配置的任务系统和标签。
 
 > `/triage` 看一下外部反馈 #204。先判断缺什么复现条件，给我建议和理由。暂不改标签，也不要回复报告人。
 
@@ -197,25 +195,25 @@
 
 ## 07　“帮我看看代码”，到底要看什么？
 
-**把要看的对象说出来。** 一份改动、一整个仓库、一个模块，或一次开发会话，分别需要不同的材料。
+审查一个分支和找出整个仓库最值得重构的模块，需要的材料不同。
 
 | 要看的对象 | 入口 | 应该拿到的结果 |
 | --- | --- | --- |
 | 某次提交以来的改动 | [`/code-review`](https://github.com/mattpocock/skills/blob/558baad362af1352fb24c7998d758ba15ed8d581/docs/engineering/code-review.md) | 分开报告工程规范与需求符合性 |
 | 整个仓库，尚不清楚从哪里改 | [`/improve-codebase-architecture`](https://github.com/mattpocock/skills/blob/558baad362af1352fb24c7998d758ba15ed8d581/docs/engineering/improve-codebase-architecture.md) | 临时目录中的 HTML 报告，列出候选位置和理由 |
 | 已锁定的一个模块 | [`/codebase-design`](https://github.com/mattpocock/skills/blob/558baad362af1352fb24c7998d758ba15ed8d581/docs/engineering/codebase-design.md) | 讨论接口暴露什么、隐藏什么、从哪里测试 |
-| 已审查的改动，需要写合并请求正文 | [`/pr`](https://github.com/mattpocock/skills/blob/558baad362af1352fb24c7998d758ba15ed8d581/docs/engineering/pr.md) | 变更摘要、前后证据、回退风险 |
-| 刚完成、仍保留上下文的一次开发过程 | [`/retro`](https://github.com/mattpocock/skills/blob/558baad362af1352fb24c7998d758ba15ed8d581/docs/engineering/retro.md) | 下次能减少同类失误的环境改进建议 |
+| 已审查的改动，需要写合并请求正文 | [`/pr`](https://github.com/mattpocock/skills/blob/558baad362af1352fb24c7998d758ba15ed8d581/docs/engineering/pr.md)（需另装）| 变更摘要、前后证据、回退风险 |
+| 刚完成、仍保留上下文的一次开发过程 | [`/retro`](https://github.com/mattpocock/skills/blob/558baad362af1352fb24c7998d758ba15ed8d581/docs/engineering/retro.md)（需另装）| 下次能减少同类失误的环境改进建议 |
 
-### 两句话，分别回答两个问题
+### 旧链接的要求漏了，怎么审查和复盘
 
 > `/code-review` 对照 main 的共同祖先和规格 #120 审查本分支。特别检查是否遗漏“旧链接仍有效”。只列发现，不修改。
 
-这里要查的是**这次改动有没有满足要求**。给出比较基准和原始规格。没有规格时，规范审查仍能继续，需求是否满足则缺少依据。若已经看到具体故障，想知道为何发生，转到 [06　处理故障](#bug)。
+审查时要给出比较基准和原始规格。没有规格时，规范审查仍能继续，需求是否满足则缺少依据。若已经看到具体故障，想知道为何发生，转到 [06　处理故障](#bug)。
 
 > `/retro` 回看本次会话。我们讨论过旧链接，但它怎么从任务票和测试里消失了？引用当时的记录，建议下次从哪里防止遗漏。
 
-这里要查的是**下次怎样避免再漏**。尽量在清空对话前复盘。事后再做，提供原会话记录，单看代码很难知道当初谈过什么。
+复盘要用到当时的讨论记录。只看代码，很难知道旧链接的要求在哪一步丢了。
 
 **容易混淆**　Matt 的 `/code-review` 与有些宿主的同名审查命令用途不同。调用前看说明里是否明确分别核对 Standards 和 Spec。
 
@@ -227,7 +225,7 @@
 
 ## 08　做到一半，要不要开新会话？
 
-**试着关掉聊天记录，问自己下一步会丢掉什么。** 如果“重发后旧链接仍有效”只在对话里出现，先让这项决定跟着规格或任务走，再考虑清空。
+如果“重发后旧链接仍有效”只在对话里出现，换会话前先把这条约束写进规格或任务票。
 
 ### 到了阶段交界处，按顺序判断
 

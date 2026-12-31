@@ -8,7 +8,7 @@
 
 如果他在帮你改稿，看到最新内容很方便。如果他在确认送审版本，看到后来改过的内容就麻烦了。两种实现都能通过“点击链接能打开文章”这条测试。
 
-这就是把“加个试读链接”交给 AI 时，最容易漏掉的决定。我们跟着 Matt Pocock 的开发流程，看看这个决定怎样从一句问话，变成下一次会话读得懂、程序验得出的要求。
+如果只告诉 AI “加个试读链接”，这两种做法都说得通。下面沿着 Matt Pocock 的工作流，看看作者选定的那条规则怎么写进规格、任务票和测试。
 
 ## 开发中有两处分岔，交付前还有一次核对
 
@@ -18,15 +18,17 @@
 | 准备实施 | 一次会话够用吗？ | 能就直接实现。跨会话时通常先写规格、拆任务 |
 | 交付之前 | 交付符合约定吗？ | 分开审查需求和代码规范，展示验证证据 |
 
-Matt 在 [工作流总览](https://github.com/mattpocock/skills/blob/558baad362af1352fb24c7998d758ba15ed8d581/skills/engineering/ask-matt/SKILL.md) 里把这些入口组织到了一起。先看这两处分岔，再看命令，就能理解他为什么有时直接动手，有时花时间写一份规格。
+Matt 在 [工作流总览](https://github.com/mattpocock/skills/blob/558baad362af1352fb24c7998d758ba15ed8d581/skills/engineering/ask-matt/SKILL.md) 里把这些入口组织到了一起。
 
-**阅读说明**　本文由 Potato Skills 独立编写，依据 Matt 的[仓库快照](https://github.com/mattpocock/skills/blob/558baad362af1352fb24c7998d758ba15ed8d581/README.md)（2026-12-28，`558baad`）。草稿试读、人物对话和任务均为教学推演。文中的命令名可点击查看上游原文。
+**阅读说明**　本文由 Potato Skills 独立编写，依据 Matt 的[仓库快照](https://github.com/mattpocock/skills/blob/558baad362af1352fb24c7998d758ba15ed8d581/README.md)（2026-12-28，`558baad`）。草稿试读、人物对话和任务均为教学推演。
+
+**安装范围**　Potato 的全局版和项目版都选了 Matt 的 15 个入口。标有「需另装」的命令不在精选清单里，使用前请看 [Matt 的安装说明](https://github.com/mattpocock/skills/blob/558baad362af1352fb24c7998d758ba15ed8d581/README.md#installation-30-second-setup)。只装 Potato 中文包时，文中的 Matt 命令都需另装。
 
 ---
 
 ## 01　先问那个会让实现改变的问题
 
-在已有代码仓库里，Matt 用 [`/grill-with-docs`](https://github.com/mattpocock/skills/blob/558baad362af1352fb24c7998d758ba15ed8d581/skills/engineering/grill-with-docs/SKILL.md) 开始讨论。它组合了两件事。一件是 [`/grilling`](https://github.com/mattpocock/skills/blob/558baad362af1352fb24c7998d758ba15ed8d581/skills/productivity/grilling/SKILL.md)，把彼此依赖的决定分开问。另一件是 [`/domain-modeling`](https://github.com/mattpocock/skills/blob/558baad362af1352fb24c7998d758ba15ed8d581/skills/engineering/domain-modeling/SKILL.md)，把谈清楚的术语和重要设计选择留在项目里。
+在已有代码仓库里，可以用 [`/grill-with-docs`](https://github.com/mattpocock/skills/blob/558baad362af1352fb24c7998d758ba15ed8d581/skills/engineering/grill-with-docs/SKILL.md) 开始讨论。它会用 [`/grilling`](https://github.com/mattpocock/skills/blob/558baad362af1352fb24c7998d758ba15ed8d581/skills/productivity/grilling/SKILL.md)（项目版内部依赖）把彼此依赖的决定分开问，再用 [`/domain-modeling`](https://github.com/mattpocock/skills/blob/558baad362af1352fb24c7998d758ba15ed8d581/skills/engineering/domain-modeling/SKILL.md)，把谈清楚的术语和重要设计选择留在项目里。
 
 ### 第一轮能问什么
 
@@ -46,7 +48,7 @@ Matt 在 [工作流总览](https://github.com/mattpocock/skills/blob/558baad362a
 
 “试读版”可以写进术语表，指生成链接时选定的文章版本。重要架构决定只有在难以撤回、后人不容易理解、确实权衡过替代方案时，才值得单独写成架构决策记录（ADR）。
 
-“旧链接还要能用”既不是新术语，也未必需要一份架构记录。**这句话得让下一位开发者看见。** 否则，下一位开发者可能做出一个每次重发都会作废旧链接的功能。
+“旧链接还要能用”可以直接写进验收条件。否则，下一位开发者可能让每次重发都作废旧链接。
 
 **首次使用**　Matt 建议先运行 [`/setup-matt-pocock-skills`](https://github.com/mattpocock/skills/blob/558baad362af1352fb24c7998d758ba15ed8d581/skills/engineering/setup-matt-pocock-skills/SKILL.md)，确定任务放在哪里、如何分流、文档写到哪。尚无工作目录时，可用 [`/grill-me`](https://github.com/mattpocock/skills/blob/558baad362af1352fb24c7998d758ba15ed8d581/skills/productivity/grill-me/SKILL.md) 单独讨论，不会留下项目术语表。
 
@@ -60,28 +62,28 @@ Matt 在 [工作流总览](https://github.com/mattpocock/skills/blob/558baad362a
 
 ### 原型只回答一个问题
 
-Matt 的 [`/prototype`](https://github.com/mattpocock/skills/blob/558baad362af1352fb24c7998d758ba15ed8d581/skills/engineering/prototype/SKILL.md) 用来做可以丢弃的试验。下面是这个例子里值得试的两种界面。
+Matt 的 [`/prototype`](https://github.com/mattpocock/skills/blob/558baad362af1352fb24c7998d758ba15ed8d581/skills/engineering/prototype/SKILL.md)（需另装）用来做可以丢弃的试验。下面是这个例子里值得试的两种界面。
 
 | 方案 | 作者会看到什么 | 观察什么 |
 | --- | --- | --- |
 | A | 一个“复制链接”按钮，复制后才显示版本 | 点击前能说出会发哪一稿吗？ |
 | B | 每个版本旁都有“复制此版链接” | 能否一次选对周一那一版？ |
 
-让试用者完成同一个动作。“文章改过了，请把周一那版再发一遍。”观察他选了哪个入口，最后打开哪一版。这里没有实际试用数据，不能提前宣布哪种设计更好。
+给两组试用者同一个任务：“文章改过了，请把周一那版再发一遍。”记录他们点了哪个按钮，最后打开哪一版。这里没有实际试用数据。
 
-**如果团队早已有清楚的版本选择界面，这一步可以跳过。** 后文只采用上一节已经确认的送审规则，不假设原型得出了结论。
+如果现有界面已经能让作者选对版本，可以跳过原型。下文只采用作者已确认的送审规则。
 
 ### 怎么把结果带回去
 
 在独立目录做原型时，Matt 用 [`/handoff`](https://github.com/mattpocock/skills/blob/558baad362af1352fb24c7998d758ba15ed8d581/skills/productivity/handoff/SKILL.md) 带走待验证的问题，完成后把观察、结论和仍未确定的部分带回原会话。原型代码通常可以扔掉。若某个状态转换用几行代码表达得更准确，规格里可以保留这一小段，并说明来源。
 
-如果讨论卡住的原因是资料不够，先用 [`/research`](https://github.com/mattpocock/skills/blob/558baad362af1352fb24c7998d758ba15ed8d581/skills/engineering/research/SKILL.md) 查一手材料。如果需要另一位同事提供信息，可用 [`/to-questionnaire`](https://github.com/mattpocock/skills/blob/558baad362af1352fb24c7998d758ba15ed8d581/skills/productivity/to-questionnaire/SKILL.md) 把要问对方的问题整理出来。
+如果讨论卡住的原因是资料不够，先用 [`/research`](https://github.com/mattpocock/skills/blob/558baad362af1352fb24c7998d758ba15ed8d581/skills/engineering/research/SKILL.md)（需另装）查一手材料。如果需要另一位同事提供信息，可用 [`/to-questionnaire`](https://github.com/mattpocock/skills/blob/558baad362af1352fb24c7998d758ba15ed8d581/skills/productivity/to-questionnaire/SKILL.md)（需另装）把要问对方的问题整理出来。
 
 ---
 
 ## 03　什么时候值得写一份规格
 
-给原有按钮补上版本日期，双方已经明确要显示哪个时间，当前会话就能改完并验证。按 Matt 的[实现说明](https://github.com/mattpocock/skills/blob/558baad362af1352fb24c7998d758ba15ed8d581/docs/engineering/implement.md)，这时可以直接进入 `/implement`。
+给原有按钮补上版本日期，双方已经明确要显示哪个时间，当前会话就能改完并验证。按 Matt 的[实现说明](https://github.com/mattpocock/skills/blob/558baad362af1352fb24c7998d758ba15ed8d581/docs/engineering/implement.md)，这时可以直接用 `/implement`，它会提交到当前分支。
 
 如果要同时处理版本选择、历史链接和发送记录，工作就可能跨过多次会话。今天讨论过的“旧链接留着”到了明天，下一位 Agent 从哪里知道？
 
@@ -112,7 +114,7 @@ Matt 把能从外部观察行为的接口称为 *seam*。选测试入口时，�
 
 ## 04　拆到每张票都能演示一个结果
 
-有人把试读功能拆成三张票，分别建表、写接口、做页面。前两张票都关了，编辑问“现在我能把周一那稿再发一遍吗？”仍然没人能演示。
+假设把试读功能拆成三张票，分别建表、写接口、做页面。前两张票都关了，编辑问“现在我能把周一那稿再发一遍吗？”仍然没人能演示。
 
 Matt 在 [`/to-tickets`](https://github.com/mattpocock/skills/blob/558baad362af1352fb24c7998d758ba15ed8d581/skills/engineering/to-tickets/SKILL.md) 里采用另一种切法。沿着一个很窄的用户动作，把数据库、接口、页面和测试里相关的那一小部分一起做完。每张任务票（ticket）都写出能验收的结果，也写出它必须等谁先完成。
 
@@ -148,7 +150,7 @@ Matt 通常让追问、规格和拆票留在同一次会话里。等关键决定
 
 **逐张执行**　用 [`/implement`](https://github.com/mattpocock/skills/blob/558baad362af1352fb24c7998d758ba15ed8d581/skills/engineering/implement/SKILL.md) 做 A。完成后开新会话，引用 B 和父规格。执行者读取约定、实现、跑检查，提交到当前分支，审查本次提交，再修正发现的问题。适合希望逐张参与的开发者。
 
-**整组执行**　把规格和关联票交给 [`/implement-spec`](https://github.com/mattpocock/skills/blob/558baad362af1352fb24c7998d758ba15ed8d581/skills/engineering/implement-spec/SKILL.md)。协调者先安排 A。A 合入集成分支后，B 和 C 都满足前提，可以在独立的 Git 工作区里分别实现。最后合并结果，审查整个集成分支。若任务本来就得依次做，并行安排也省不掉这些等待。
+**整组执行**　把规格和关联票交给 [`/implement-spec`](https://github.com/mattpocock/skills/blob/558baad362af1352fb24c7998d758ba15ed8d581/skills/engineering/implement-spec/SKILL.md)。协调者先安排 A。A 合入集成分支后，B 和 C 都满足前提，可以在独立的 Git 工作区里分别实现。最后合并结果，审查整个集成分支。
 
 后一条路依赖宿主能调度子代理并管理分支和工作区。两种实现命令都会改代码。单票实现会提交，整组实施还会创建工作区和分支，按配置或用户要求可能开草稿 PR。只想讨论方案时，用普通对话核对计划。
 
@@ -183,7 +185,7 @@ Matt 通常让追问、规格和拆票留在同一次会话里。等关键决定
 
 ### 交付时，让别人能够复查
 
-[`/pr`](https://github.com/mattpocock/skills/blob/558baad362af1352fb24c7998d758ba15ed8d581/skills/engineering/pr/SKILL.md) 把改动、前后证据、可否回退和影响范围放进合并请求。对这个功能，最有用的证据可能很短。
+[`/pr`](https://github.com/mattpocock/skills/blob/558baad362af1352fb24c7998d758ba15ed8d581/skills/engineering/pr/SKILL.md)（需另装）把改动、前后证据、可否回退和影响范围放进合并请求。以重发试读链接为例。
 
 > **修复前**　第二次发送后，再打开 L1，读到「修订稿」。
 >
@@ -193,9 +195,7 @@ Matt 通常让追问、规格和拆票留在同一次会话里。等关键决定
 
 ### 复盘时，改进下一次工作的条件
 
-[`/retro`](https://github.com/mattpocock/skills/blob/558baad362af1352fb24c7998d758ba15ed8d581/skills/engineering/retro/SKILL.md) 回看原始会话。若同一错误能稳定复现，可以把“重发后再开旧链接”留成自动检查。若反复出现的是对“送审”和“协作”的不同理解，先把两个词的含义分开。在清空会话前复盘，或保留可供回看的会话记录。
-
-回到开头。一个周三才打开链接的同事，能不能看到周一那一稿？试读链接固定在发出时的版本。没参加最初讨论的人，现在也知道要点开哪条链接、看到哪个标题才算做对了。
+[`/retro`](https://github.com/mattpocock/skills/blob/558baad362af1352fb24c7998d758ba15ed8d581/skills/engineering/retro/SKILL.md)（需另装）回看原始会话。若同一错误能稳定复现，可以把“重发后再开旧链接”留成自动检查。若反复出现的是对“送审”和“协作”的不同理解，先把两个词的含义分开。在清空会话前复盘，或保留可供回看的会话记录。
 
 ---
 
@@ -205,13 +205,13 @@ Matt 通常让追问、规格和拆票留在同一次会话里。等关键决定
 
 ### 一次会话连决定都谈不完
 
-[`/wayfinder`](https://github.com/mattpocock/skills/blob/558baad362af1352fb24c7998d758ba15ed8d581/skills/engineering/wayfinder/SKILL.md) 把不确定的方向拆成一组有联系的问题。例如要从个人写作工具走向多人协作，可能先得决定“谁能代表团队发布”。这类票解决的是一个决定。等方向清楚，通常再把决定整理成规格，交给实施者。
+[`/wayfinder`](https://github.com/mattpocock/skills/blob/558baad362af1352fb24c7998d758ba15ed8d581/skills/engineering/wayfinder/SKILL.md)（需另装）把不确定的方向拆成一组有联系的问题。例如要从个人写作工具走向多人协作，可能先得决定“谁能代表团队发布”。这类票解决的是一个决定。等方向清楚，通常再把决定整理成规格，交给实施者。
 
-**讨论要分几次，和实现要分几次，是两个问题。** 旧链接是否固定版本，也许只用一分钟就能说清。迁移全部历史链接，却可能要做很多批。
+旧链接是否固定版本，也许只用一分钟就能说清。迁移全部历史链接，却可能要做很多批。
 
 ### 收到外部反馈，或者碰上顽固故障
 
-[`/triage`](https://github.com/mattpocock/skills/blob/558baad362af1352fb24c7998d758ba15ed8d581/skills/engineering/triage/SKILL.md) 处理别人送来的原始反馈，核实问题、补齐信息、判断下一步归谁。自己用 `/to-tickets` 拆好的可执行任务通常不需要再分流。
+[`/triage`](https://github.com/mattpocock/skills/blob/558baad362af1352fb24c7998d758ba15ed8d581/skills/engineering/triage/SKILL.md)（需另装）处理别人送来的原始反馈，核实问题、补齐信息、判断下一步归谁。自己用 `/to-tickets` 拆好的可执行任务通常不需要再分流。
 
 [`/diagnosing-bugs`](https://github.com/mattpocock/skills/blob/558baad362af1352fb24c7998d758ba15ed8d581/skills/engineering/diagnosing-bugs/SKILL.md) 处理难以解释的故障。先建立能重复观察失败的办法，缩小复现条件，再检验假设。若有合适的行为测试入口，先补一个能抓到故障的失败测试，再修复、回归并清理调试痕迹。只读调查时不要启动完整流程。若始终无法复现，说明试过什么、还缺什么。
 
