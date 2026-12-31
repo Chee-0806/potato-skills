@@ -31,7 +31,7 @@
 
 在仓库根目录运行 `bash install.sh`（默认全局，也可加 `--global`）。没有下载仓库时，用[首页的一行命令](../README.md#安装)。需要 Bash、Git、Node.js 22.20+、npx，以及访问 GitHub 和 npm 公共包的网络权限。安装和更新都无需登录 npm。
 
-先用 `bash install.sh --dry-run` 看待安装项和冲突。脚本调用四次 `npx skills add`，用 `--skill` 明确选中名称，使用 `--global --agent claude-code --symlink`。已在同一来源安装且链接完整的技能会跳过。四组都装过时不会重复下载。
+先用 `bash install.sh --dry-run` 看待安装项和冲突。全新安装时脚本调用四次 `npx skills add`，用 `--skill` 明确选中名称，使用 `--global --agent claude-code --symlink`。已在同一来源安装且链接完整的技能会跳过。四组都装过时不会重复下载。
 
 | 官方仓库 | 全局选中的目录 | 数量 |
 | --- | --- | ---: |
@@ -40,11 +40,24 @@
 | [cursor/plugins](https://github.com/cursor/plugins/tree/main/harness/pstack/claude-code) | 只在 pstack 的 Claude Code 子目录中选择 | 9 |
 | [EveryInc/compound-engineering-plugin](https://github.com/EveryInc/compound-engineering-plugin) | `ce-plan`、`ce-compound` 及 `ce-doc-review`、`ce-bakeoff` | 4 |
 
-**安装位置。** skills CLI 将 51 个目录放到 `~/.agents/skills/`，并在 `~/.claude/skills/` 建符号链接。设置了 `CLAUDE_CONFIG_DIR` 时链接位于该目录的 `skills/` 下。遇到同名副本、断链、来源不一致等冲突，脚本会在第一次安装前停止。用 `npx skills list -g` 核对并保留需要的文件。中途网络出错时，已装好的组会保留，重跑只补缺项。
+**安装位置。** skills CLI 将 51 个目录放到 `~/.agents/skills/`，并在 `~/.claude/skills/` 建符号链接。设置了 `CLAUDE_CONFIG_DIR` 时链接位于该目录的 `skills/` 下。同源且链接完整的技能会跳过，Magpie 管理的链接单独列出并保留。没有来源记录、来源或分支不同、同名副本等情况会逐项提示。默认保留这些文件，继续补齐其他缺项。可用 `npx skills list -g` 核对。中途网络出错时，已装好的组会保留，重跑只补缺项。
 
 **更新。** 用 `npx skills check -g` 查看变化。运行 `npx skills update` 选 `Global`，或直接运行 `npx skills update -g`，会更新所有受管的全局技能。只更新 Matt 这一来源可以用 `npx skills update -g --source mattpocock/skills`。上游可能改变触发条件或依赖。清单新增入口后重跑安装脚本。请勿用 `--discover` 代替重跑，它还会发现未精选的技能。
 
 **工作流差异。** 全局安装直接使用各家当前的原版，三个流程依赖也可能出现在技能列表里。脚本避免同名安装冲突，无法限制上游的自动触发。skills CLI 只安装技能目录，pstack 的 `/why`、`/blast-radius` 不引用 Claude Code 适配文档，其他七个入口会引用目录外的 [Claude Code 适配说明](https://github.com/cursor/plugins/blob/main/harness/pstack/claude-code/docs/harness/claude-code.md)。例如运行 `/how` 时可能找不到 `../../docs/harness/claude-code.md`。完整的 pstack 配套资料和 Agent 不随全局脚本安装。需要这些配套时可选项目版，并在新会话确认实际加载路径。
+
+### 单独替换
+
+例如已有手动复制的旧 Router，想改用本仓库的版本，在仓库根目录先预览，再确认执行。
+
+```bash
+bash install.sh --dry-run --replace potato-router
+bash install.sh --replace potato-router
+```
+
+每次只处理点名的这一项，不补装其他技能。旧目录、链接和已有来源记录会备份到 `~/.agents/potato-backups/` 下的独立目录。备份中的 `agents`、`claude` 分别对应原来的两个位置。安装失败会尝试还原原目录和该技能的来源记录，随后用 `npx skills list -g` 核对来源记录。同名命令、Magpie 管理的链接和未知外部链接不能用此方式替换。
+
+正常同源升级用 `npx skills update -g potato-router`。安装预览只检查本地来源与链接，不联网比较版本。切换来源会影响共用该目录的其他助手。
 
 ## 项目安装
 

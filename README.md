@@ -16,9 +16,9 @@
 curl -fsSL https://raw.githubusercontent.com/Chee-0806/potato-skills/main/install.sh | bash
 ```
 
-脚本按[精选清单](#精选清单)分别调用四次 `npx skills add`，从 Potato、Matt、pstack 和 Compound Engineering 原仓库点名安装。文件放在 `~/.agents/skills/`，Claude Code 通过 `~/.claude/skills/` 下的符号链接使用。遇到其他来源的同名技能会先停下。
+脚本按[精选清单](#精选清单)分组调用 `npx skills add`，从 Potato、Matt、pstack 和 Compound Engineering 原仓库点名安装。文件放在 `~/.agents/skills/`，Claude Code 通过 `~/.claude/skills/` 下的符号链接使用。已有同源技能会跳过，Magpie 管理的链接保持原样。其他同名冲突会逐项列出，不影响安装缺少的技能。
 
-已下载仓库时用 `bash install.sh`，只看清单和冲突用 `bash install.sh --dry-run`。
+已下载仓库时用 `bash install.sh`，只看清单和冲突用 `bash install.sh --dry-run`。保留原版无需操作。要切换某一项的来源，用[单独替换](installer/README.md#单独替换) 先预览再备份。
 
 **以后更新**运行下面的命令，提示选择范围时选 `Global`。
 
@@ -68,7 +68,7 @@ npx potato-skills
 
 ### ZIP 下载
 
-[下载 v1.12.0 中文技能包](https://github.com/Chee-0806/potato-skills/releases/download/v1.12.0/potato-skills-only-1.12.0.zip)，解压后把所需文件夹并排放进助手的技能目录，保留子目录。只想选技能就装 `potato-router/`，验收开发成果可加 `potato-verify/`。完整写作流程需要 `potato-writing/` 和五个 `potato-writing-*/` 目录。
+[下载 v1.12.1 中文技能包](https://github.com/Chee-0806/potato-skills/releases/download/v1.12.1/potato-skills-only-1.12.1.zip)，解压后把所需文件夹并排放进助手的技能目录，保留子目录。只想选技能就装 `potato-router/`，验收开发成果可加 `potato-verify/`。完整写作流程需要 `potato-writing/` 和五个 `potato-writing-*/` 目录。
 
 ### Claude Code 插件
 

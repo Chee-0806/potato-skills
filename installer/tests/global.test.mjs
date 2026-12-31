@@ -37,7 +37,7 @@ test('preview names each upstream and only the selected skills, without writing 
   assert.deepEqual(fs.readdirSync(home), [])
 })
 
-test('any name collision stops the whole script before the first add', t => {
+test('collisions stay untouched, missing selections still install', t => {
   const { home, env, run } = sandbox(t)
   const dest = path.join(env.CLAUDE_CONFIG_DIR, 'skills')
   fs.mkdirSync(path.join(dest, 'tdd'), { recursive: true })
@@ -46,18 +46,27 @@ test('any name collision stops the whole script before the first add', t => {
   fs.mkdirSync(path.join(home, 'state/skills'), { recursive: true })
   fs.writeFileSync(path.join(home, 'state/skills/.skill-lock.json'),
     JSON.stringify({ skills: { 'ce-plan': { source: 'other/skills' } } }))
-  fs.writeFileSync(path.join(home, 'npx'), '#!/bin/bash\ntouch "$HOME/called"\n', { mode: 0o755 })
+  fs.mkdirSync(path.join(env.CLAUDE_CONFIG_DIR, 'commands'))
+  fs.writeFileSync(path.join(env.CLAUDE_CONFIG_DIR, 'commands/arena.md'), 'custom')
+  stub(home)
   const result = run()
-  assert.notEqual(result.status, 0)
-  for (const name of ['tdd', 'how', 'why', 'ce-plan']) assert.ok(result.stderr.includes(name))
-  assert.equal(fs.existsSync(path.join(home, 'called')), false)
-  assert.deepEqual(fs.readdirSync(dest).sort(), ['how', 'tdd'])
+  assert.equal(result.status, 0, result.stderr)
+  const calls = fs.readFileSync(path.join(home, 'calls'), 'utf8').trim().split('\n').map(s => JSON.parse(s))
+  const added = calls.flatMap(args => args.slice(9, args.indexOf('--yes', 9)))
+  assert.equal(added.length, 46)
+  for (const name of ['tdd', 'how', 'why', 'ce-plan', 'arena']) {
+    assert.ok(result.stdout.includes('保留 ' + name))
+    assert.ok(!added.includes(name))
+  }
+  assert.equal(run('--replace', 'arena').status, 1)
+  assert.equal(run('--replace', 'how').status, 1)
+  assert.deepEqual(fs.readdirSync(path.join(dest, 'tdd')), [])
   assert.equal(fs.readlinkSync(path.join(dest, 'how')), 'missing')
 })
 
 test('four symlink installs use their official repositories and rerunning preserves local edits', t => {
   const { home, env, run } = sandbox(t)
-  fs.writeFileSync(path.join(home, 'npx'), '#!/usr/bin/env node\n' + mockAdd.toString() + '\nmockAdd()\n', { mode: 0o755 })
+  stub(home)
   const first = run()
   assert.equal(first.status, 0, first.stderr)
   const calls = () => fs.readFileSync(path.join(home, 'calls'), 'utf8').trim().split('\n').map(s => JSON.parse(s))
@@ -86,6 +95,10 @@ test('does not report success if the CLI exits without installing anything', t =
   assert.match(result.stderr, /未安装完整/)
 })
 
+function stub(home) {
+  fs.writeFileSync(path.join(home, 'npx'), '#!/usr/bin/env node\n' + mockAdd.toString() + '\nmockAdd()\n', { mode: 0o755 })
+}
+
 // Offline npx stand-in. Never allow a test to write into the developer's home.
 function mockAdd() {
   const fs = require('node:fs')
@@ -101,8 +114,84 @@ function mockAdd() {
     const dir = HOME + '/.agents/skills/' + name
     fs.mkdirSync(dir, { recursive: true })
     fs.writeFileSync(dir + '/SKILL.md', name)
+    fs.rmSync(CLAUDE_CONFIG_DIR + '/skills/' + name, { recursive: true, force: true })
     fs.symlinkSync(dir, CLAUDE_CONFIG_DIR + '/skills/' + name)
     lock.skills[name] = { source, skillPath: (prefix ? prefix + '/' : '') + 'skills/' + name + '/SKILL.md' }
   }
   fs.writeFileSync(file, JSON.stringify(lock))
 }
+
+test('Magpie links at either level are preserved even on explicit replacement', t => {
+  const { home, env, run } = sandbox(t)
+  const magpie = path.join(home, '.config/magpie/library/skills')
+  const dir = path.join(home, '.agents/skills')
+  const dest = path.join(env.CLAUDE_CONFIG_DIR, 'skills')
+  for (const d of [dir, dest]) fs.mkdirSync(d, { recursive: true })
+  for (const name of ['grill-me', 'to-tickets']) {
+    fs.mkdirSync(path.join(magpie, name), { recursive: true })
+    fs.writeFileSync(path.join(magpie, name, 'SKILL.md'), 'my copy')
+  }
+  fs.symlinkSync(path.join(magpie, 'grill-me'), path.join(dir, 'grill-me'))
+  fs.symlinkSync(path.join(dir, 'grill-me'), path.join(dest, 'grill-me'))
+  fs.symlinkSync(path.join(magpie, 'to-tickets'), path.join(dest, 'to-tickets'))
+  stub(home)
+  const result = run()
+  assert.equal(result.status, 0, result.stderr)
+  assert.match(result.stdout, /保留 Magpie 2 项/)
+  for (const name of ['grill-me', 'to-tickets']) {
+    assert.equal(run('--replace', name).status, 1)
+    assert.equal(fs.realpathSync(path.join(dest, name)), fs.realpathSync(path.join(magpie, name)))
+    assert.equal(fs.readFileSync(path.join(dest, name, 'SKILL.md'), 'utf8'), 'my copy')
+  }
+})
+
+test('explicit replacement backs up both old copies, is scoped and can be previewed', t => {
+  const { home, env, run } = sandbox(t)
+  stub(home)
+  const name = 'potato-router'
+  const old = path.join(home, '.agents/skills', name)
+  const other = path.join(env.CLAUDE_CONFIG_DIR, 'skills', name)
+  for (const dir of [old, other]) {
+    fs.mkdirSync(dir, { recursive: true })
+    fs.writeFileSync(path.join(dir, 'SKILL.md'), dir)
+  }
+  assert.equal(run('--replace', name, '--dry-run').status, 0)
+  assert.equal(run('--replace', '../other').status, 1)
+  assert.equal(run('--replace', name, '--replace', 'tdd').status, 2)
+  assert.ok(!fs.existsSync(path.join(home, 'calls')))
+  const result = run('--replace', name)
+  assert.equal(result.status, 0, result.stderr)
+  const backup = result.stdout.match(/备份位置 (.+)/)[1]
+  assert.equal(fs.readFileSync(path.join(backup, 'agents/SKILL.md'), 'utf8'), old)
+  assert.equal(fs.readFileSync(path.join(backup, 'claude/SKILL.md'), 'utf8'), other)
+  assert.equal(fs.readlinkSync(other), old)
+  assert.deepEqual(fs.readdirSync(path.dirname(old)), [name])
+  assert.equal(run('--replace', name).status, 0)
+  assert.equal(fs.readFileSync(path.join(home, 'calls'), 'utf8').trim().split('\n').length, 1)
+})
+
+test('a failed source switch restores the directory and original relative symlink', t => {
+  const { home, env, run } = sandbox(t)
+  const dir = path.join(home, '.agents/skills/tdd')
+  const link = path.join(env.CLAUDE_CONFIG_DIR, 'skills/tdd')
+  fs.mkdirSync(dir, { recursive: true })
+  fs.mkdirSync(path.dirname(link), { recursive: true })
+  fs.writeFileSync(path.join(dir, 'SKILL.md'), 'old')
+  fs.symlinkSync('../../.agents/skills/tdd', link)
+  fs.mkdirSync(path.join(home, 'state/skills'), { recursive: true })
+  fs.writeFileSync(path.join(home, 'state/skills/.skill-lock.json'),
+    JSON.stringify({ skills: { tdd: { source: 'backnotprop/pstack' } } }))
+  // The CLI may have saved the new source before verification fails.
+  fs.writeFileSync(path.join(home, 'npx'), `#!/bin/bash
+echo '{"skills":{"tdd":{"source":"mattpocock/skills"},"other":{"source":"preserve"}}}' > "$XDG_STATE_HOME/skills/.skill-lock.json"
+exit 9
+`, { mode: 0o755 })
+  const result = run('--replace', 'tdd')
+  assert.notEqual(result.status, 0)
+  assert.match(result.stdout, /backnotprop\/pstack/)
+  const restored = JSON.parse(fs.readFileSync(path.join(home, 'state/skills/.skill-lock.json'), 'utf8'))
+  assert.equal(restored.skills.tdd.source, 'backnotprop/pstack')
+  assert.equal(restored.skills.other.source, 'preserve')
+  assert.equal(fs.readlinkSync(link), '../../.agents/skills/tdd')
+  assert.equal(fs.readFileSync(path.join(link, 'SKILL.md'), 'utf8'), 'old')
+})
