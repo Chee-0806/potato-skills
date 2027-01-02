@@ -4,7 +4,7 @@
 | --- | --- | --- |
 | 在多个项目里用 Claude Code | [全局版](#全局安装与更新) | 直接从四个上游安装，保留已有冲突项。部分 pstack 命令还要读目录外的文件 |
 | 只给当前项目装，或需要 pstack 的配套资料 | [项目版](#项目安装) | 固定上游版本，写入项目的 `.claude/`。同名文件有差异时会停止（指定的旧版升级除外） |
-| 只用 Router、写作或其他中文技能 | [中文包](#只装中文技能) | 含中文指南，专家原版命令要另装 |
+| 只用产品发现、Router 或写作 | [单独安装中文技能](#只装中文技能) | 产品发现请从 GitHub 安装，v1.12.1 中文包尚未收录 |
 
 当前源码的两种精选安装都选了 [49 个用户入口](../README.md#精选清单)和 3 个流程依赖。装过其他版本的用户可以先看[怎么核对来源](#核对来源)。
 
@@ -112,7 +112,9 @@ npx --yes "file:../potato-skills"
 
 ## 只装中文技能
 
-这些方式只提供 Potato 的中文技能。只需要部分目录时，可以[下载 ZIP](../README.md#只装中文技能)。插件命令的前缀以助手显示为准。
+这些方式只提供 Potato 的中文技能。插件命令的前缀以助手显示为准。
+
+要用 [`/potato-discovery`](../skills/potato-discovery/SKILL.md)，从 GitHub 主分支安装。[中文 ZIP v1.12.1](../README.md#只装中文技能) 与 npm v1.11.0 都不含该入口。只需要它时，选择下面的 skills CLI 或手动安装方式即可。需要按问题推荐时，再选同一版本的 `potato-router`。
 
 ### Claude Code 插件
 
@@ -122,6 +124,14 @@ npx --yes "file:../potato-skills"
 ```
 
 ### skills CLI
+
+只添加产品发现技能时，在目标项目中运行下面的命令，按提示选择助手和安装范围。
+
+```bash
+npx skills add Chee-0806/potato-skills --skill potato-discovery
+```
+
+想同时挑选多个中文技能时，运行下面的命令。
 
 ```bash
 npx skills add Chee-0806/potato-skills
@@ -138,6 +148,12 @@ npx skills add Chee-0806/potato-skills
 ```bash
 git clone https://github.com/Chee-0806/potato-skills.git
 mkdir -p ~/.claude/skills
+cp -R potato-skills/skills/potato-discovery ~/.claude/skills/
+```
+
+新开会话后可以试试[产品经理的报销制度示例](../README.md#产品发现)。需要 Router、验收和写作技能时，可在同一目录继续执行以下命令。
+
+```bash
 cp -R potato-skills/skills/potato-router potato-skills/skills/potato-verify potato-skills/skills/potato-writing* ~/.claude/skills/
 ```
 
@@ -155,7 +171,7 @@ cp -R potato-skills/skills/potato-router potato-skills/skills/potato-verify pota
 
 | 来源 | 公开入口 | 保留的工作流 |
 | --- | ---: | --- |
-| [Potato](../skills/) | 23 | 中文 Router、16 个协作技能、写作总入口和 5 个单步技能 |
+| [Potato](../skills/) | 23 | 中文 Router、产品发现等 16 个协作技能、写作总入口和 5 个单步技能 |
 | [Matt Pocock](https://github.com/mattpocock/skills/tree/558baad362af1352fb24c7998d758ba15ed8d581) | 15 | 从方案讨论、规格、拆票到实现、测试、审查，保留步骤间的调用 |
 | [Lauren Tan · pstack](https://github.com/cursor/plugins/tree/aa9d1dfec8a1e0a24e6cd71fb4f85d8ce66e75cb/harness/pstack/claude-code) | 9 | 读代码、查设计缘由、评估改动影响、比较方案和选择交付流程 |
 | [Compound Engineering](https://github.com/EveryInc/compound-engineering-plugin/tree/0352f7cf2ca479365503629f964d7b67432e6375/skills) | 2 | 记录已验证的判断，下次计划时查阅历史经验 |

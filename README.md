@@ -1,12 +1,35 @@
 # Potato Skills
 
+**用中文选技能，做产品发现、开发验收和写作审稿。** 看完访谈不知道先做什么，或是代码改完拿不准该怎么验收，都可以从这里开始。
+
+[产品发现](#产品发现) · [开发与验收](#开发与验收) · [写作与审稿](#写作与审稿) · [安装](#安装) · [按问题找技能](#按问题找技能) · [精选清单](#精选清单) · [读专家工作流](#读专家工作流)
+
 我在小红书上刷到别人推荐的 Skill，装了不少，写代码时也挨个试过。说明全是英文，读起来挺费劲。有时候好几个看着都能用，我还是拿不准该选哪个。
 
 所以我做了 `/potato-router`。**用中文说说你做到哪一步、还拿不准什么。** 它可以结合项目里的代码和约定，推荐一个技能，解释理由，再给你一句能直接发给 AI 的话。
 
-[安装](#安装) · [写作与审稿](#写作与审稿) · [按问题找技能](#按问题找技能) · [精选清单](#精选清单) · [读专家工作流](#读专家工作流)
-
 ## 使用示例
+
+### 产品发现
+
+**有人提议在首页加搜索框，产品经理怎么判断值不值得做？**
+
+假设你负责一个团队知识库，手里有三份访谈记录。用 `/potato-discovery` 把功能提议与用户实际做过的事放在一起看。
+
+```text
+/potato-discovery 我们想让新同事第一次就找到有效的报销制度。
+A 搜到两份同名制度，不知道哪份还有效。B 照旧版填单被退回。
+C 没找到财务目录。有人提议在首页加搜索框。
+先解决哪个问题？请标出访谈依据，比较两种做法，设计一个不用开发的验证。
+```
+
+A 和 B 都找到了文件，为什么还是出了问题？可以先查**新同事能否认出有效版本**。C 找不到入口，值得单独验证。
+
+可以画两张界面草图，一张在首页加搜索框，另一张在制度标题旁标明生效日期和替代关系。让新同事用其中一版找出该用的制度，记录第一次选了哪份、为什么。若错误主要发生在找到文件之前，就回头查 C 遇到的入口问题。
+
+[看 Teresa Torres 的方法](#teresa-torres--从用户经历中选问题) · [单独安装产品发现技能](#只装中文技能)
+
+### 开发与验收
 
 **课程复制的测试过了，该让 AI 审代码，还是验收功能？**
 
@@ -29,6 +52,8 @@
 附上证据，没法验证的地方请标明。先别改代码。
 ```
 
+### 写作审稿示例
+
 **改简历时，怎么判断一句话有没有夸大自己的贡献？**
 
 已经知道要审稿，可以跳过 Router，直接用[写作审稿](#写作与审稿)。
@@ -44,7 +69,7 @@
 
 ### 在 Claude Code 里用
 
-全局版和项目版选一种就够了。如果只想用中文写作或先试试 Router，可以直接[下载中文包](#只装中文技能)。
+全局版和项目版选一种就够了。只想试产品发现、写作或 Router，可以[单独安装中文技能](#只装中文技能)。
 
 想在多个项目里用，选**全局版**。需要 Bash、Git 和 Node.js 22.20+（含 npx），无需登录 npm。在任意目录运行一次。
 
@@ -60,7 +85,7 @@ curl -fsSL https://raw.githubusercontent.com/Chee-0806/potato-skills/main/instal
 npx potato-skills
 ```
 
-项目版使用 npm 包 v1.11.0，固定专家版本，写入项目的 `.claude/`。全局版安装时取各家上游的当前版本，其中 `/how` 等 7 个 pstack 入口会引用安装目录外的适配说明。[两种安装方式的差别](installer/README.md)
+项目版使用 npm 包 v1.11.0，固定专家版本，写入项目的 `.claude/`。该版本还没有产品发现入口，需要时可[单独添加](#只装中文技能)。全局版安装时取各家上游的当前版本，其中 `/how` 等 7 个 pstack 入口会引用安装目录外的适配说明。[两种安装方式的差别](installer/README.md)
 
 ### 装好后试一句
 
@@ -75,13 +100,35 @@ npx potato-skills
 
 ### 只装中文技能
 
+**产品发现**已在主分支提供。用 [skills CLI](installer/README.md#skills-cli) 运行下面的命令，选择目标助手和安装范围。它可以独立使用。
+
+```bash
+npx skills add Chee-0806/potato-skills --skill potato-discovery
+```
+
+也可以[从源码手动安装](installer/README.md#用-git-获取后手动安装)。需要 Router 推荐这个入口时，一并使用主分支的 `potato-router`。下方 v1.12.1 中文包不含产品发现技能。
+
 [下载 v1.12.1 中文技能包](https://github.com/Chee-0806/potato-skills/releases/download/v1.12.1/potato-skills-only-1.12.1.zip)，解压后把所需文件夹并排放进助手的技能目录，保留子目录。只想选技能就装 `potato-router/`，验收开发成果可加 `potato-verify/`。完整写作流程需要 `potato-writing/` 和五个 `potato-writing-*/` 目录。
 
 [Claude Code 插件、skills CLI、Magpie 和手动安装](installer/README.md#只装中文技能) · [全局更新与单项替换](installer/README.md#全局安装与更新) · [项目版升级](installer/README.md#已经装过怎么办)
 
 ## 精选清单
 
-当前源码的两种精选安装都选了 **49 个用户入口**，包括 [23 个中文技能](#按问题找技能)和下表的 26 个专家入口。另有 3 个供流程调用的依赖。只装中文包时，表里的专家命令需要另外安装。
+当前源码的两种精选安装都选了 **49 个用户入口**，包括 [23 个中文技能](#按问题找技能)和 26 个外部专家入口。另有 3 个供流程调用的依赖。
+
+### 中文技能中的专家方法
+
+| 你现在要做什么 | 方法来源 | 中文入口 | 来源类别 |
+| --- | --- | --- | --- |
+| 先选出要解决的用户问题，再比较解法 | Teresa Torres · 持续产品发现 | [产品发现 /potato-discovery](skills/potato-discovery/SKILL.md) | 方法提炼 |
+| 判断一个提案有没有证据支持 | Lauren Tan · 项目决策 | [实证研究 /potato-empirical-research](skills/potato-empirical-research/SKILL.md) | 方法提炼 |
+| 从采访写到审稿，保留自己的判断 | 项飙谈写作与经验 | [写作与审稿 /potato-writing](skills/potato-writing/SKILL.md) | 项目原创 |
+
+这三项已计入中文技能。具体来源见[方法与实现对照](bench/COMMUNITY.md)。
+
+### 外部专家入口
+
+只装中文技能时，下面的命令需要另装。
 
 | 你现在要做什么 | 专家 | 选入的命令 |
 | --- | --- | --- |
@@ -183,7 +230,7 @@ B 看不懂两个命令的区别，C 选对了但安装失败。先解决哪个�
 
 A、B 的经历提示我们先查新手能否看懂命令的用途。C 遇到的是安装问题。可以让新手用纸面原型试选，比较原清单、带搜索框和带输出样例的三个版本，记录第一次选择和理由。若新手知道该搜什么，且用搜索更容易选对，就优先试搜索。只有「加搜索框」这条提议时，先问最近一次选错的经过。
 
-[中文技能](skills/potato-discovery/SKILL.md)由 Potato 根据 Teresa Torres 的[机会解决方案树](https://www.producttalk.org/opportunity-solution-trees/)独立编写。已发布的中文包 v1.12.1 和 npm v1.11.0 都不含这个入口。可从当前源码单独复制 `skills/potato-discovery/`，需要路由推荐时一并使用本版 `potato-router/`。
+[中文技能](skills/potato-discovery/SKILL.md)由 Potato 根据 Teresa Torres 的[机会解决方案树](https://www.producttalk.org/opportunity-solution-trees/)独立编写。从访谈中选问题时用它。如果已经选定搜索方案，只想检验现有数据能否支持上线，改用[实证研究](skills/potato-empirical-research/SKILL.md)。
 
 ### Lauren Tan（土豆姐，[@poteto](https://x.com/poteto)）
 
@@ -197,7 +244,7 @@ A、B 的经历提示我们先查新手能否看懂命令的用途。C 遇到的
 | --- | --- |
 | 一句模糊的需求怎样变成能验收的代码？ | [从草稿试读链接看完整开发流程](skills/potato-router/references/matt-workflow.md) |
 | 有了规格，还要不要追问？什么时候拆任务？ | [根据手头的材料选下一步](skills/potato-router/references/matt-guide.md) |
-| 开头那个复制故障，为什么测试没发现？ | [从课程复制的规格、任务票追到代码和测试](skills/potato-router/references/matt-course-video-manager.md) |
+| 课程复制的故障，为什么测试没发现？ | [从课程复制的规格、任务票追到代码和测试](skills/potato-router/references/matt-course-video-manager.md) |
 
 三篇文章随 Router 一起提供，文中标有「需另装」的命令不在精选清单里。完整流程见 [Matt 的安装说明](https://github.com/mattpocock/skills/blob/558baad362af1352fb24c7998d758ba15ed8d581/README.md#installation-30-second-setup) 和 [pstack 的安装说明](https://github.com/cursor/plugins/tree/aa9d1dfec8a1e0a24e6cd71fb4f85d8ce66e75cb/pstack#install)。
 
