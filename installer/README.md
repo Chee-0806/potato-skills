@@ -6,7 +6,7 @@
 | 只给当前项目装，或需要 pstack 的配套资料 | [项目版](#项目安装) | 固定上游版本，写入项目的 `.claude/`。同名文件有差异时会停止（指定的旧版升级除外） |
 | 只用 Router、写作或其他中文技能 | [中文包](#只装中文技能) | 含中文指南，专家原版命令要另装 |
 
-两种精选安装的目标都是 [48 个用户入口](../README.md#精选清单)和 3 个流程依赖。装过其他版本的用户可以先看[怎么核对来源](#核对来源)。
+当前源码的两种精选安装都选了 [49 个用户入口](../README.md#精选清单)和 3 个流程依赖。装过其他版本的用户可以先看[怎么核对来源](#核对来源)。
 
 ## 全局安装与更新
 
@@ -23,12 +23,12 @@ bash install.sh --dry-run
 
 | 官方仓库 | 全局选中的目录 | 数量 |
 | --- | --- | ---: |
-| [Chee-0806/potato-skills](https://github.com/Chee-0806/potato-skills) | 22 个中文技能 | 22 |
+| [Chee-0806/potato-skills](https://github.com/Chee-0806/potato-skills) | 23 个中文技能 | 23 |
 | [mattpocock/skills](https://github.com/mattpocock/skills) | 15 个入口及 `grilling`，只从这里选 `tdd` | 16 |
 | [cursor/plugins](https://github.com/cursor/plugins/tree/main/harness/pstack/claude-code) | 只在 pstack 的 Claude Code 子目录中选择 | 9 |
 | [EveryInc/compound-engineering-plugin](https://github.com/EveryInc/compound-engineering-plugin) | `ce-plan`、`ce-compound` 及 `ce-doc-review`、`ce-bakeoff` | 4 |
 
-**安装位置。** 在空环境成功安装全部四组后，skills CLI 将 51 个目录放到 `~/.agents/skills/`，并在 `~/.claude/skills/` 建符号链接。设置了 `CLAUDE_CONFIG_DIR` 时链接位于该目录的 `skills/` 下。中途网络出错时，已装好的组会保留，重跑只补缺项。
+**安装位置。** 在空环境成功安装全部四组后，skills CLI 将 52 个目录放到 `~/.agents/skills/`，并在 `~/.claude/skills/` 建符号链接。设置了 `CLAUDE_CONFIG_DIR` 时链接位于该目录的 `skills/` 下。中途网络出错时，已装好的组会保留，重跑只补缺项。
 
 ### 更新全局技能
 
@@ -90,7 +90,7 @@ npx --yes "file:../potato-skills"
 
 ### 项目版如何确认装对了
 
-1. 看终端列出的 48 个入口。项目 `.claude/skills/` 另有 3 个内部依赖。`.claude/agents/` 有两个 pstack 助手，`.claude/potato-support/` 保存内部文件、清单和许可。
+1. 当前源码版会列出 49 个入口。已发布的 npm v1.11.0 有 48 个入口，不含 `/potato-discovery`。项目 `.claude/skills/` 另有 3 个内部依赖。`.claude/agents/` 有两个 pstack 助手，`.claude/potato-support/` 保存内部文件、清单和许可。
 2. 在该项目新开 Claude Code 会话，试试 `/potato-router 已经写好规格，想拆成能独立验收的任务，只从项目已装入口中选，先别执行。` 应推荐 `/to-tickets`。手动技能未必出现在模型的自动技能列表里。
 3. 也可以试 `/why 这个项目为什么选了现在的存储方案？只查证据，不改文件。` 核对实际读取的项目内 `.claude/potato-support/pstack/skills/why/SKILL.md`。核对加载来源和行为之后，才算在这台机器上验证了这个入口。
 4. 首次使用 Matt 工程流程前核对项目任务系统，使用 pstack 前核对模型。需要时再主动调用 `/setup-matt-pocock-skills` 和 `/setup-pstack`。前者可能写项目配置，后者可能改用户级模型规则。安装命令不会执行它们。
@@ -155,7 +155,7 @@ cp -R potato-skills/skills/potato-router potato-skills/skills/potato-verify pota
 
 | 来源 | 公开入口 | 保留的工作流 |
 | --- | ---: | --- |
-| [Potato](../skills/) | 22 | 中文 Router、15 个协作技能、写作总入口和 5 个单步技能 |
+| [Potato](../skills/) | 23 | 中文 Router、16 个协作技能、写作总入口和 5 个单步技能 |
 | [Matt Pocock](https://github.com/mattpocock/skills/tree/558baad362af1352fb24c7998d758ba15ed8d581) | 15 | 从方案讨论、规格、拆票到实现、测试、审查，保留步骤间的调用 |
 | [Lauren Tan · pstack](https://github.com/cursor/plugins/tree/aa9d1dfec8a1e0a24e6cd71fb4f85d8ce66e75cb/harness/pstack/claude-code) | 9 | 读代码、查设计缘由、评估改动影响、比较方案和选择交付流程 |
 | [Compound Engineering](https://github.com/EveryInc/compound-engineering-plugin/tree/0352f7cf2ca479365503629f964d7b67432e6375/skills) | 2 | 记录已验证的判断，下次计划时查阅历史经验 |

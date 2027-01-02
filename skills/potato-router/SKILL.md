@@ -96,6 +96,7 @@ description: /potato-router 用户明确请你从技能中选一个或不知道�
 | 要削减复杂度，保留核心价值 | `/potato-simplify` | 比较删减代价 |
 | 全局和子系统怎样算成功 | `/potato-project-goals` | 明确目标和可观察的成功条件 |
 | 冲突反复出现，不知道优先保什么 | `/potato-design-principles` | 从取舍中明确原则 |
+| 手里有访谈或行为记录，想挑出先解决的用户问题 | `/potato-discovery` | 按经历选问题，再比较解法、设计小实验 |
 | 想验证一个新需求值不值得做 | `/potato-empirical-research` | 结合目标、原则和实际证据检验 |
 
 ## 可复制提示词

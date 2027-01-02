@@ -4,14 +4,14 @@
     "name": "Chee-0806"
   },
   "metadata": {
-    "description": "用中文描述开发或写作中遇到的问题，让 Potato 帮你选一个合适的技能。"
+    "description": "用中文描述产品发现、开发或写作中遇到的问题，让 Potato 帮你选一个合适的技能。"
   },
   "plugins": [
     {
       "name": "potato-skills",
       "source": "./",
-      "description": "含 22 个中文技能，可用来理清需求、验收代码、采访和审稿。用 /potato-router 选下一步，查看理由和开场话。附专家工作流中文指南，专家原版命令需另装。",
-      "version": "1.12.1",
+      "description": "含 23 个中文技能，可从访谈中选出优先解决的问题，也能理清需求、验收代码、采访和审稿。用 /potato-router 选下一步，查看理由和开场话。附专家工作流中文指南，专家原版命令需另装。",
+      "version": "1.13.0",
       "author": {
         "name": "Chee-0806"
       },

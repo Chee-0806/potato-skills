@@ -8,7 +8,7 @@ select_skills Chee-0806/potato-skills \
   potato-router potato-interview potato-restate potato-reframe potato-sharpen potato-delusional \
   potato-blindspots potato-simplify potato-plain-first potato-no-patch potato-no-prose \
   potato-save-skill potato-verify potato-project-goals potato-design-principles \
-  potato-empirical-research potato-writing potato-writing-interview potato-writing-outline \
+  potato-discovery potato-empirical-research potato-writing potato-writing-interview potato-writing-outline \
   potato-writing-write potato-writing-review potato-writing-rewrite
 select_skills mattpocock/skills \
   grill-me grill-with-docs to-spec to-tickets implement implement-spec improve-codebase-architecture \
