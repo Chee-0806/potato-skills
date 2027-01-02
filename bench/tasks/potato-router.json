@@ -391,5 +391,31 @@
       "提到成稿后审读",
       "没有直接开始采访"
     ]
+  },
+  {
+    "id": "router-t31",
+    "skill": "potato-router",
+    "source": "doc",
+    "prompt": "只在已安装的 potato-interview、potato-empirical-research、potato-discovery 里推荐一个。手上有多份客户访谈，想知道先解决哪个问题，再比较不同解法。先别分析。",
+    "files": "",
+    "checks": [
+      "仅推荐 potato-discovery",
+      "说明要从已有访谈选择问题",
+      "提供保留范围的开场话",
+      "没有当场分析访谈或编造问题"
+    ]
+  },
+  {
+    "id": "router-t32",
+    "skill": "potato-router",
+    "source": "doc",
+    "prompt": "已安装 potato-discovery、potato-empirical-research。要解决的问题已经定了，只有一个缓存方案，想用已有的响应时间和召回记录检验它。只推荐入口。",
+    "files": "",
+    "checks": [
+      "仅推荐 potato-empirical-research",
+      "结合单个已选方案说明原因",
+      "开场话保留响应时间与召回两项",
+      "没有执行评估或编造结果"
+    ]
   }
 ]

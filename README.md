@@ -81,7 +81,7 @@ npx potato-skills
 
 ## 精选清单
 
-面向 Claude Code 的两种精选安装都选了 **48 个用户入口**，包括 [22 个中文技能](#按问题找技能)和下表的 26 个专家入口。另有 3 个供流程调用的依赖。只装中文包时，表里的专家命令需要另外安装。
+当前源码的两种精选安装都选了 **49 个用户入口**，包括 [23 个中文技能](#按问题找技能)和下表的 26 个专家入口。另有 3 个供流程调用的依赖。只装中文包时，表里的专家命令需要另外安装。
 
 | 你现在要做什么 | 专家 | 选入的命令 |
 | --- | --- | --- |
@@ -146,6 +146,7 @@ npx potato-skills
 | --- | --- | --- | --- |
 | 做了很多功能，怎么判断项目有没有进展？ | [`/potato-project-goals`](skills/potato-project-goals/SKILL.md) | 方法提炼 | 按需协作 |
 | 速度和准确性总有冲突，以后优先保哪个？ | [`/potato-design-principles`](skills/potato-design-principles/SKILL.md) | 方法提炼 | 按需协作 |
+| 看完访谈，先解决哪个问题，怎么低成本验证？ | [`/potato-discovery`](skills/potato-discovery/SKILL.md) | 方法提炼 | 按需协作 |
 | 这个新需求值得做吗？用什么证据判断？ | [`/potato-empirical-research`](skills/potato-empirical-research/SKILL.md) | 方法提炼 | 按需协作 |
 | 如果目标提高一个数量级，做法会怎么变？ | [`/potato-delusional`](skills/potato-delusional/SKILL.md) | 社区扩展 | 明确调用 |
 
@@ -169,6 +170,20 @@ npx potato-skills
 「明确调用」需要你在请求开头输入对应命令。「按需协作」可以由助手根据需求选用。「工程原则」也适用于日常开发，想专项检查时可以直接调用。
 
 ## 读专家工作流
+
+### Teresa Torres · 从用户经历中选问题
+
+假设新手选错了技能，有人建议加搜索框。先看看用户卡在了哪一步。
+
+```text
+/potato-discovery 想让新手第一次就选对技能。A 把拆票当成写规格，
+B 看不懂两个命令的区别，C 选对了但安装失败。先解决哪个问题？
+比较加搜索框和展示输出样例，怎么在开发前验证？
+```
+
+A、B 的经历提示我们先查新手能否看懂命令的用途。C 遇到的是安装问题。可以让新手用纸面原型试选，比较原清单、带搜索框和带输出样例的三个版本，记录第一次选择和理由。若新手知道该搜什么，且用搜索更容易选对，就优先试搜索。只有「加搜索框」这条提议时，先问最近一次选错的经过。
+
+[中文技能](skills/potato-discovery/SKILL.md)由 Potato 根据 Teresa Torres 的[机会解决方案树](https://www.producttalk.org/opportunity-solution-trees/)独立编写。已发布的中文包 v1.12.1 和 npm v1.11.0 都不含这个入口。可从当前源码单独复制 `skills/potato-discovery/`，需要路由推荐时一并使用本版 `potato-router/`。
 
 ### Lauren Tan（土豆姐，[@poteto](https://x.com/poteto)）
 

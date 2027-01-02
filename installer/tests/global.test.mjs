@@ -53,10 +53,11 @@ test('collisions stay untouched, missing selections still install', t => {
   assert.equal(result.status, 0, result.stderr)
   const calls = fs.readFileSync(path.join(home, 'calls'), 'utf8').trim().split('\n').map(s => JSON.parse(s))
   const added = calls.flatMap(args => args.slice(9, args.indexOf('--yes', 9)))
-  assert.equal(added.length, 46)
-  for (const name of ['tdd', 'how', 'why', 'ce-plan', 'arena']) {
+  const conflicts = ['tdd', 'how', 'why', 'ce-plan', 'arena']
+  const missing = [...checkCatalog(catalog)].filter(name => !conflicts.includes(name))
+  assert.deepEqual(added.sort(), missing.sort())
+  for (const name of conflicts) {
     assert.ok(result.stdout.includes('保留 ' + name))
-    assert.ok(!added.includes(name))
   }
   assert.equal(run('--replace', 'arena').status, 1)
   assert.equal(run('--replace', 'how').status, 1)

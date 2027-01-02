@@ -22,7 +22,7 @@ const files = {
 
 test('only one public tdd, no duplicate workflows, and explicit dependencies', () => {
   const names = checkCatalog(catalog)
-  assert.equal(names.size, 51)
+  assert.equal(names.size, 52)
   assert.deepEqual(new Set(catalog.potato.skills), new Set(fs.readdirSync(new URL('../../skills/', import.meta.url)).filter(s => s.startsWith('potato-'))))
   assert.ok(catalog.matt.skills.includes('tdd') && catalog.pstack.references.includes('tdd'))
   for (const name of ['teach', 'reframe', 'sharpen', 'no-prose', 'in-your-own-words', 'ce-work', 'ce-noslop', 'ce-explain']) {

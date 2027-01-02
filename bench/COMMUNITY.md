@@ -4,6 +4,12 @@ Potato Skills 独立维护。技能表中的「原版翻译」保留上游工作
 
 ## 项目决策与开发流程
 
+### Teresa Torres 的持续产品发现
+
+[potato-discovery](../skills/potato-discovery/SKILL.md)从 Teresa Torres 的[机会解决方案树](https://www.producttalk.org/opportunity-solution-trees/)提炼出选择用户问题、比较解法和检验假设的步骤。[她与 Vistaly 的实践](https://www.producttalk.org/behind-the-scenes-ai-osts/)强调由人校正跨访谈归纳。Potato 要求指出每个问题依赖哪份记录，撤回材料时重看相关决定。
+
+[Paweł Huryn 的社区实现](https://github.com/phuryn/pm-skills/blob/9af7bfd0bc47fdad43c2eaa7a43cd13918e7aaef/pm-product-discovery/skills/opportunity-solution-tree/SKILL.md)要求提取 3–7 个机会。Potato 独立编写中文流程，不设机会数量下限，不分发该实现。[评测题](tasks/potato-discovery.json)覆盖有材料、无材料和更正记录的场景。
+
 ### Lauren Tan 的三个项目问题
 
 根据 [Lauren Tan 的公开说明](https://x.com/poteto/status/2137630422595231887)，Potato Skills 独立编写了以下三个技能。操作步骤和中文示例由本项目设计。
