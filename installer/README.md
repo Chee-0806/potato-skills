@@ -114,7 +114,7 @@ npx --yes "file:../potato-skills"
 
 这些方式只提供 Potato 的中文技能。插件命令的前缀以助手显示为准。
 
-要用 [`/potato-discovery`](../skills/potato-discovery/SKILL.md)，从 GitHub 主分支安装。[中文 ZIP v1.12.1](../README.md#只装中文技能) 与 npm v1.11.0 都不含该入口。只需要它时，选择下面的 skills CLI 或手动安装方式即可。需要按问题推荐时，再选同一版本的 `potato-router`。
+要用 [`/potato-discovery`](../skills/potato-discovery/SKILL.md)，从 GitHub 主分支安装。[中文 ZIP v1.12.1](../README.md#只装中文技能) 与 npm v1.11.0 都不含该入口。只需要它时，选择下面的 skills CLI 或手动安装方式即可。要让 Router 推荐产品发现技能，请一并使用 GitHub 主分支的 `potato-router`。
 
 ### Claude Code 插件
 
